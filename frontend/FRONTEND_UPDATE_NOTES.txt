@@ -1,0 +1,27 @@
+SmartShop Frontend Advanced UI Update
+
+Changed only frontend files:
+- src/main.jsx
+- src/pages/Login.jsx
+- src/pages/Register.jsx
+- src/pages/Shop.jsx
+- src/pages/Cart.jsx
+- src/styles.css
+
+Backend logic/API endpoints were not changed.
+Existing API calls were kept:
+- /auth/login
+- /auth/register
+- /products
+- /products/search?name=...
+- /products/category/...
+- /cart
+- /cart/add
+- /cart/remove/...
+- /orders
+
+How to run:
+1. Open frontend folder in VS Code.
+2. Run: npm install
+3. Run: npm run dev
+4. Start backend as before.
