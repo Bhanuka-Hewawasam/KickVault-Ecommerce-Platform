@@ -1,0 +1,14 @@
+# Dependencies & builds
+node_modules/
+dist/
+target/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS / env
+.DS_Store
+.env
+*.local
