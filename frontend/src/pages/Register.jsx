@@ -1,0 +1,126 @@
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import API from '../services/api';
+
+function Register() {
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    password: '',
+    phone: '',
+  });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    try {
+      const res = await API.post('/auth/register', formData);
+      localStorage.setItem('token', res.data.token);
+      localStorage.setItem('role', res.data.role);
+      localStorage.setItem('email', res.data.email);
+      localStorage.setItem('userId', res.data.userId);
+      navigate('/shop');
+    } catch (err) {
+      setError(err.response?.data || 'Registration failed!');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <main className="auth-page register-bg">
+      <div className="orb orb-one" />
+      <div className="orb orb-three" />
+      <section className="auth-shell reverse">
+        <div className="auth-card glass-card reveal-up">
+          <div className="brand-mark">✨</div>
+          <h2>Create Account</h2>
+          <p className="muted">Join KickVault and start shopping today.</p>
+
+          {error && <div className="alert alert-error">{error}</div>}
+
+          <form onSubmit={handleRegister} className="form-stack">
+            <label className="field">
+              <span>Full Name</span>
+              <input
+                type="text"
+                name="fullName"
+                value={formData.fullName}
+                onChange={handleChange}
+                placeholder="Enter your full name"
+                required
+              />
+            </label>
+
+            <label className="field">
+              <span>Email Address</span>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="Enter your email"
+                required
+              />
+            </label>
+
+            <label className="field">
+              <span>Password</span>
+              <input
+                type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Create a password"
+                required
+              />
+            </label>
+
+            <label className="field">
+              <span>Phone</span>
+              <input
+                type="text"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="Enter your phone number"
+              />
+            </label>
+
+            <button type="submit" className="primary-btn shine-btn" disabled={loading}>
+              {loading ? <span className="loader-text">Creating account...</span> : 'Create Account'}
+            </button>
+          </form>
+
+          <p className="switch-link">
+            Already have an account? <Link to="/login">Sign in here</Link>
+          </p>
+        </div>
+
+        <div className="auth-showcase reveal-right">
+          <span className="eyebrow">New Customer</span>
+          <h1>Build your stylish shopping profile</h1>
+          <p>
+            Your current backend endpoints are untouched. This is only a frontend visual upgrade.
+          </p>
+          <div className="timeline-list">
+            <span>01 Register</span>
+            <span>02 Login</span>
+            <span>03 Add to Cart</span>
+            <span>04 Place Order</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default Register;
