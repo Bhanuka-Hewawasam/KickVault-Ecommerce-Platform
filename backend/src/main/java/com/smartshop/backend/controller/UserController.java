@@ -1,0 +1,84 @@
+package com.smartshop.backend.controller;
+
+import com.smartshop.backend.model.User;
+import com.smartshop.backend.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+@RestController
+@RequestMapping("/api/users")
+@RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
+public class UserController {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    @GetMapping("/all")
+    public ResponseEntity<?> getAllUsers() {
+        List<Map<String, Object>> users = userRepository.findAll().stream()
+                .map(this::toMap)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(users);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getUserById(@PathVariable Long id) {
+        return userRepository.findById(id)
+                .map(u -> ResponseEntity.ok(toMap(u)))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody Map<String, String> request) {
+        return userRepository.findById(id)
+                .map(u -> {
+                    if (request.get("fullName") != null) u.setFullName(request.get("fullName"));
+                    if (request.get("phone") != null) u.setPhone(request.get("phone"));
+                    if (request.get("address") != null) u.setAddress(request.get("address"));
+                    userRepository.save(u);
+                    return ResponseEntity.ok(toMap(u));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}/password")
+    public ResponseEntity<?> changePassword(@PathVariable Long id, @RequestBody Map<String, String> request) {
+        return userRepository.findById(id)
+                .map(u -> {
+                    String currentPassword = request.get("currentPassword");
+                    String newPassword = request.get("newPassword");
+
+                    if (currentPassword == null || newPassword == null) {
+                        return ResponseEntity.badRequest().body(Map.of("message", "currentPassword and newPassword are required"));
+                    }
+
+                    if (!passwordEncoder.matches(currentPassword, u.getPassword())) {
+                        return ResponseEntity.badRequest().body(Map.of("message", "Current password is incorrect"));
+                    }
+
+                    u.setPassword(passwordEncoder.encode(newPassword));
+                    userRepository.save(u);
+                    return ResponseEntity.ok(Map.of("message", "Password updated successfully"));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    private Map<String, Object> toMap(User u) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("id", u.getId());
+        map.put("fullName", u.getFullName());
+        map.put("email", u.getEmail());
+        map.put("phone", u.getPhone());
+        map.put("address", u.getAddress());
+        map.put("role", u.getRole().name());
+        return map;
+    }
+}
