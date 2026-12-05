@@ -23,11 +23,14 @@ public class ProductService {
     }
 
     public List<Product> getProductsByCategory(String category) {
-        return productRepository.findByCategory(category);
+        return productRepository.findByCategoryIgnoreCaseAndActiveTrue(category);
     }
 
     public List<Product> searchProducts(String name) {
-        return productRepository.findByNameContainingIgnoreCase(name);
+        if (name == null || name.trim().isEmpty()) {
+            return getAllProducts();
+        }
+        return productRepository.findByNameContainingIgnoreCaseAndActiveTrue(name.trim());
     }
 
     public Product saveProduct(Product product) {

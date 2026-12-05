@@ -101,7 +101,7 @@ function Shop() {
   const handleSearch = async () => {
     if (!search.trim()) { fetchProducts(); return; }
     try {
-      const res = await API.get(`/products/search?name=${search}`);
+      const res = await API.get('/products/search', { params: { name: search } });
       setProducts(res.data);
     } catch (err) { console.error(err); }
   };
@@ -110,7 +110,7 @@ function Shop() {
     setCategory(cat);
     try {
       const res = cat
-        ? await API.get(`/products/category/${cat}`)
+        ? await API.get(`/products/category/${encodeURIComponent(cat)}`)
         : await API.get('/products');
       setProducts(res.data);
     } catch (err) { console.error(err); }
