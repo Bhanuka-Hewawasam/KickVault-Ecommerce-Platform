@@ -6,6 +6,7 @@ function Cart() {
   const [cartItems, setCartItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [orderMsg, setOrderMsg] = useState('');
+  const [orderError, setOrderError] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
   const [placing, setPlacing] = useState(false);
   const navigate = useNavigate();
@@ -60,6 +61,7 @@ function Cart() {
         userId: userId,
         shippingAddress: form.address,
       });
+      setOrderError(false);
       setOrderMsg('Order placed successfully! 🎉');
       setCartItems([]);
       setShowCheckout(false);
@@ -68,8 +70,11 @@ function Cart() {
         navigate('/shop');
       }, 3000);
     } catch (err) {
-      setOrderMsg('Failed to place order ❌');
-      setTimeout(() => setOrderMsg(''), 3000);
+      setOrderError(true);
+      setOrderMsg(`${err.response?.data?.message || 'Failed to place order'} ❌`);
+      setTimeout(() => setOrderMsg(''), 4000);
+      // Stock may have changed, so reload the cart to show the latest state.
+      fetchCart();
     } finally {
       setPlacing(false);
     }
@@ -99,7 +104,9 @@ function Cart() {
         </div>
       </section>
 
-      {orderMsg && <div className="alert alert-success floating-alert">{orderMsg}</div>}
+      {orderMsg && (
+        <div className={`alert ${orderError ? 'alert-error' : 'alert-success'} floating-alert`}>{orderMsg}</div>
+      )}
 
       {loading ? (
         <div className="state-card pulse-state">Loading cart...</div>
