@@ -13,4 +13,20 @@ API.interceptors.request.use((config) => {
   return config;
 });
 
+// If the token is expired or invalid, clear the saved session and send the user to login.
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const isAuthCall = error.config?.url?.startsWith('/auth/');
+    if (status === 401 && !isAuthCall && localStorage.getItem('token')) {
+      ['token', 'role', 'email', 'userId'].forEach((key) => localStorage.removeItem(key));
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login';
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default API;

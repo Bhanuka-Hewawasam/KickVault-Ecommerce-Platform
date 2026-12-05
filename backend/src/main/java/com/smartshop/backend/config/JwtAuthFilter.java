@@ -23,6 +23,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     private final UserDetailsService userDetailsService;
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        // Login, register and OAuth endpoints must work even if the browser still holds an old token.
+        String path = request.getServletPath();
+        return path.startsWith("/api/auth/") || path.startsWith("/oauth2/") || path.startsWith("/login/");
+    }
+
+    @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain)
@@ -49,7 +56,12 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 }
             }
         } catch (Exception e) {
-
+            // Expired or tampered token: tell the client to log in again instead of silently ignoring it.
+            SecurityContextHolder.clearContext();
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"status\":401,\"message\":\"Session expired. Please log in again.\"}");
+            return;
         }
 
         filterChain.doFilter(request, response);
