@@ -1,5 +1,7 @@
 package com.smartshop.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
@@ -16,6 +18,8 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
+    // Accepted when registering, but never written back in API responses.
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false)
     private String password;
 
@@ -28,7 +32,10 @@ public class User {
     private String phone;
     private String address;
 
+    @JsonIgnore
     private String otpCode;
+
+    @JsonIgnore
     private LocalDateTime otpExpiry;
 
 
