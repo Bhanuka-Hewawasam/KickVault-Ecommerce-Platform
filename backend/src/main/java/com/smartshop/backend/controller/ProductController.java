@@ -46,14 +46,25 @@ public class ProductController {
 
     @PostMapping
     public Product createProduct(@RequestBody Product product) {
+        product.setId(null);
+        product.setActive(true);
         return productService.saveProduct(product);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
         return productService.getProductById(id).map(existing -> {
-            product.setId(id);
-            return ResponseEntity.ok(productService.saveProduct(product));
+            // Only overwrite fields that were sent, so a partial update
+            // (e.g. from the admin form) does not wipe colors, status or dates.
+            if (product.getName() != null) existing.setName(product.getName());
+            if (product.getDescription() != null) existing.setDescription(product.getDescription());
+            if (product.getPrice() != null) existing.setPrice(product.getPrice());
+            if (product.getStockQuantity() != null) existing.setStockQuantity(product.getStockQuantity());
+            if (product.getImageUrl() != null) existing.setImageUrl(product.getImageUrl());
+            if (product.getCategory() != null) existing.setCategory(product.getCategory());
+            if (product.getAvailableColors() != null) existing.setAvailableColors(product.getAvailableColors());
+            if (product.getAvailableSizes() != null) existing.setAvailableSizes(product.getAvailableSizes());
+            return ResponseEntity.ok(productService.saveProduct(existing));
         }).orElse(ResponseEntity.notFound().build());
     }
 
