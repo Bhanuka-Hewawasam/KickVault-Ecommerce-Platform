@@ -29,7 +29,7 @@ function Register() {
       localStorage.setItem('userId', res.data.userId);
       navigate('/shop');
     } catch (err) {
-      setError(err.response?.data || 'Registration failed!');
+      setError(err.response?.data?.message || 'Registration failed!');
     } finally {
       setLoading(false);
     }

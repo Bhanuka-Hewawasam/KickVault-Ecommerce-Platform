@@ -35,8 +35,14 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
-        if (userService.emailExists(user.getEmail())) {
-            return ResponseEntity.badRequest().body("Email already exists!");
+        if (isBlank(user.getEmail()) || isBlank(user.getFullName()) || isBlank(user.getPassword())) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Full name, email and password are required"));
+        }
+        if (user.getPassword().length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Password must be at least 6 characters"));
+        }
+        if (userService.emailExists(user.getEmail().trim().toLowerCase())) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Email already exists!"));
         }
         User saved = userService.registerUser(user);
         String token = jwtService.generateToken(saved.getEmail());
@@ -148,6 +154,10 @@ public class AuthController {
         userRepository.save(user);
 
         return ResponseEntity.ok(Map.of("message", "Password reset successfully"));
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     private String generateOtp() {

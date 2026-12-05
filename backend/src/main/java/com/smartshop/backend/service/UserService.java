@@ -32,6 +32,12 @@ public class UserService implements UserDetailsService {
     }
 
     public User registerUser(User user) {
+        // Public sign-ups are always customers. Never trust id/role/OTP values from the request body.
+        user.setId(null);
+        user.setRole(User.Role.CUSTOMER);
+        user.setOtpCode(null);
+        user.setOtpExpiry(null);
+        user.setEmail(user.getEmail().trim().toLowerCase());
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
