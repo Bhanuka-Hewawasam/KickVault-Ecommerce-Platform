@@ -90,8 +90,27 @@ public class OrderService {
         return orderRepository.findAll();
     }
 
+    @Transactional
     public Order updateStatus(Long orderId, Order.OrderStatus status) {
         Order order = orderRepository.findById(orderId).orElseThrow();
+        Order.OrderStatus current = order.getStatus();
+
+        if (current == status) {
+            return order;
+        }
+        if (current == Order.OrderStatus.CANCELLED || current == Order.OrderStatus.DELIVERED) {
+            throw new IllegalStateException("Order #" + orderId + " is already " + current + " and cannot be changed");
+        }
+
+        // Put the items back into stock when an order is cancelled.
+        if (status == Order.OrderStatus.CANCELLED) {
+            for (OrderItem item : order.getOrderItems()) {
+                Product product = item.getProduct();
+                product.setStockQuantity(product.getStockQuantity() + item.getQuantity());
+                productRepository.save(product);
+            }
+        }
+
         order.setStatus(status);
         return orderRepository.save(order);
     }

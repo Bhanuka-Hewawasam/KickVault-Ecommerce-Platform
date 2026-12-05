@@ -48,7 +48,7 @@ function AdminOrders() {
     showToast(`✅ Order #${orderId} → ${newStatus}`);
     setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
    } catch (err) {
-    showToast(`❌ Failed to update Order #${orderId}`);
+    showToast(`❌ ${err.response?.data?.message || `Failed to update Order #${orderId}`}`);
    }
   setUpdatingId(null);
 };
