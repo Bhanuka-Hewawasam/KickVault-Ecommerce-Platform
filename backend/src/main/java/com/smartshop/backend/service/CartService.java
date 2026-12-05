@@ -20,15 +20,26 @@ public class CartService {
     private final UserRepository userRepository;
 
     public CartItem addToCart(Long userId, Long productId, Integer quantity, String selectedSize) {
+        if (quantity == null || quantity < 1) {
+            throw new IllegalArgumentException("Quantity must be at least 1");
+        }
+
         User user = userRepository.findById(userId).orElseThrow();
         Product product = productRepository.findById(productId).orElseThrow();
 
+        if (!Boolean.TRUE.equals(product.getActive())) {
+            throw new IllegalStateException(product.getName() + " is no longer available");
+        }
+
         return cartItemRepository.findByUserAndProductIdAndSelectedSize(user, productId, selectedSize)
                 .map(existing -> {
-                    existing.setQuantity(existing.getQuantity() + quantity);
+                    int newQuantity = existing.getQuantity() + quantity;
+                    ensureInStock(product, newQuantity);
+                    existing.setQuantity(newQuantity);
                     return cartItemRepository.save(existing);
                 })
                 .orElseGet(() -> {
+                    ensureInStock(product, quantity);
                     CartItem cartItem = new CartItem();
                     cartItem.setUser(user);
                     cartItem.setProduct(product);
@@ -36,6 +47,13 @@ public class CartService {
                     cartItem.setSelectedSize(selectedSize);
                     return cartItemRepository.save(cartItem);
                 });
+    }
+
+    private void ensureInStock(Product product, int requestedQuantity) {
+        int available = product.getStockQuantity() != null ? product.getStockQuantity() : 0;
+        if (requestedQuantity > available) {
+            throw new IllegalStateException("Only " + available + " item(s) of " + product.getName() + " left in stock");
+        }
     }
 
     public List<CartItem> getCartItems(Long userId) {

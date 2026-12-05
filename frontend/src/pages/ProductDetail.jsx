@@ -64,8 +64,8 @@ function ProductDetail() {
       setAddedAnimation(true);
       setTimeout(() => { setCartMsg(''); setAddedAnimation(false); }, 2000);
     } catch (err) {
-      setCartMsg('Failed to add to cart ❌');
-      setTimeout(() => setCartMsg(''), 2000);
+      setCartMsg(`${err.response?.data?.message || 'Failed to add to cart'} ❌`);
+      setTimeout(() => setCartMsg(''), 3000);
     }
   };
 
