@@ -3,6 +3,7 @@ package com.smartshop.backend.service;
 import com.smartshop.backend.model.*;
 import com.smartshop.backend.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -16,7 +17,12 @@ public class OrderService {
     private final UserRepository userRepository;
     private final ProductRepository productRepository; // NEW
 
+    @Transactional
     public Order placeOrder(Long userId, String shippingAddress) {
+        if (shippingAddress == null || shippingAddress.trim().isEmpty()) {
+            throw new IllegalArgumentException("Shipping address is required");
+        }
+
         User user = userRepository.findById(userId).orElseThrow();
         List<CartItem> cartItems = cartItemRepository.findByUser(user);
 
@@ -26,6 +32,9 @@ public class OrderService {
 
         for (CartItem item : cartItems) {
             Product product = item.getProduct();
+            if (!Boolean.TRUE.equals(product.getActive())) {
+                throw new IllegalStateException(product.getName() + " is no longer available. Please remove it from your cart.");
+            }
             if (product.getStockQuantity() < item.getQuantity()) {
                 throw new IllegalStateException(
                         "Insufficient stock for " + product.getName() +
@@ -36,7 +45,7 @@ public class OrderService {
 
         Order order = new Order();
         order.setUser(user);
-        order.setShippingAddress(shippingAddress);
+        order.setShippingAddress(shippingAddress.trim());
 
         List<OrderItem> orderItems = cartItems.stream().map(cartItem -> {
             OrderItem item = new OrderItem();
