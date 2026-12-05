@@ -21,13 +21,13 @@ public class OrderService {
         List<CartItem> cartItems = cartItemRepository.findByUser(user);
 
         if (cartItems.isEmpty()) {
-            throw new RuntimeException("Cart is empty!");
+            throw new IllegalStateException("Cart is empty!");
         }
 
         for (CartItem item : cartItems) {
             Product product = item.getProduct();
             if (product.getStockQuantity() < item.getQuantity()) {
-                throw new RuntimeException(
+                throw new IllegalStateException(
                         "Insufficient stock for " + product.getName() +
                                 ". Available: " + product.getStockQuantity()
                 );
