@@ -2,6 +2,7 @@ package com.smartshop.backend.controller;
 
 import com.smartshop.backend.model.User;
 import com.smartshop.backend.repository.UserRepository;
+import com.smartshop.backend.service.AccessGuard;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -20,6 +21,7 @@ public class UserController {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AccessGuard accessGuard;
 
     @GetMapping("/all")
     public ResponseEntity<?> getAllUsers() {
@@ -31,6 +33,7 @@ public class UserController {
 
     @GetMapping("/{id}")
     public ResponseEntity<?> getUserById(@PathVariable Long id) {
+        accessGuard.requireSelfOrAdmin(id);
         return userRepository.findById(id)
                 .map(u -> ResponseEntity.ok(toMap(u)))
                 .orElse(ResponseEntity.notFound().build());
@@ -38,6 +41,7 @@ public class UserController {
 
     @PutMapping("/{id}")
     public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody Map<String, String> request) {
+        accessGuard.requireSelfOrAdmin(id);
         return userRepository.findById(id)
                 .map(u -> {
                     if (request.get("fullName") != null) u.setFullName(request.get("fullName"));
@@ -51,6 +55,7 @@ public class UserController {
 
     @PutMapping("/{id}/password")
     public ResponseEntity<?> changePassword(@PathVariable Long id, @RequestBody Map<String, String> request) {
+        accessGuard.requireSelfOrAdmin(id);
         return userRepository.findById(id)
                 .map(u -> {
                     String currentPassword = request.get("currentPassword");

@@ -61,6 +61,10 @@ public class CartService {
         return cartItemRepository.findByUser(user);
     }
 
+    public Long getItemOwnerId(Long itemId) {
+        return cartItemRepository.findById(itemId).orElseThrow().getUser().getId();
+    }
+
     public void removeItem(Long itemId) {
         cartItemRepository.deleteById(itemId);
     }

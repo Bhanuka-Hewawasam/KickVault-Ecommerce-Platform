@@ -1,6 +1,7 @@
 package com.smartshop.backend.controller;
 
 import com.smartshop.backend.model.CartItem;
+import com.smartshop.backend.service.AccessGuard;
 import com.smartshop.backend.service.CartService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -15,10 +16,12 @@ import java.util.Map;
 public class CartController {
 
     private final CartService cartService;
+    private final AccessGuard accessGuard;
 
     @PostMapping("/add")
     public ResponseEntity<CartItem> addToCart(@RequestBody Map<String, Object> request) {
         Long userId = Long.valueOf(request.get("userId").toString());
+        accessGuard.requireSelfOrAdmin(userId);
         Long productId = Long.valueOf(request.get("productId").toString());
         Integer quantity = request.get("quantity") != null
                 ? Integer.valueOf(request.get("quantity").toString())
@@ -31,17 +34,20 @@ public class CartController {
 
     @GetMapping("/{userId}")
     public ResponseEntity<List<CartItem>> getCart(@PathVariable Long userId) {
+        accessGuard.requireSelfOrAdmin(userId);
         return ResponseEntity.ok(cartService.getCartItems(userId));
     }
 
     @DeleteMapping("/remove/{itemId}")
     public ResponseEntity<Void> removeItem(@PathVariable Long itemId) {
+        accessGuard.requireSelfOrAdmin(cartService.getItemOwnerId(itemId));
         cartService.removeItem(itemId);
         return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/clear/{userId}")
     public ResponseEntity<Void> clearCart(@PathVariable Long userId) {
+        accessGuard.requireSelfOrAdmin(userId);
         cartService.clearCart(userId);
         return ResponseEntity.ok().build();
     }

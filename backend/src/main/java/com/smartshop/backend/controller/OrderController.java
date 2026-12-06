@@ -1,6 +1,7 @@
 package com.smartshop.backend.controller;
 
 import com.smartshop.backend.model.Order;
+import com.smartshop.backend.service.AccessGuard;
 import com.smartshop.backend.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,16 +17,19 @@ import java.util.Map;
 public class OrderController {
 
     private final OrderService orderService;
+    private final AccessGuard accessGuard;
 
     @PostMapping("/place")
     public ResponseEntity<Order> placeOrder(@RequestBody Map<String, String> request) {
         Long userId = Long.parseLong(request.get("userId"));
+        accessGuard.requireSelfOrAdmin(userId);
         String shippingAddress = request.get("shippingAddress");
         return ResponseEntity.ok(orderService.placeOrder(userId, shippingAddress));
     }
 
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<Order>> getUserOrders(@PathVariable Long userId) {
+        accessGuard.requireSelfOrAdmin(userId);
         return ResponseEntity.ok(orderService.getUserOrders(userId));
     }
 
