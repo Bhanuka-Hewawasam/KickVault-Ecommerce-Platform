@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.Map;
-import java.util.Random;
+import java.security.SecureRandom;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -32,6 +32,9 @@ public class AuthController {
     private UserRepository userRepository;
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    private static final int MAX_OTP_ATTEMPTS = 5;
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
@@ -69,6 +72,7 @@ public class AuthController {
             String otp = generateOtp();
             user.setOtpCode(otp);
             user.setOtpExpiry(LocalDateTime.now().plusMinutes(5));
+            user.setOtpAttempts(0);
             userRepository.save(user);
 
 
@@ -93,18 +97,13 @@ public class AuthController {
         String email = request.get("email");
         String otp = request.get("otp");
 
-        User user = userService.findByEmail(email).orElseThrow();
-
-        if (user.getOtpCode() == null || !user.getOtpCode().equals(otp)) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Invalid OTP"));
-        }
-        if (user.getOtpExpiry() == null || user.getOtpExpiry().isBefore(LocalDateTime.now())) {
-            return ResponseEntity.badRequest().body(Map.of("message", "OTP expired. Please login again."));
+        User user = userService.findByEmail(email).orElse(null);
+        String otpError = checkOtp(user, otp, "Please login again.");
+        if (otpError != null) {
+            return ResponseEntity.badRequest().body(Map.of("message", otpError));
         }
 
-
-        user.setOtpCode(null);
-        user.setOtpExpiry(null);
+        clearOtp(user);
         userRepository.save(user);
 
         String token = jwtService.generateToken(user.getEmail());
@@ -123,6 +122,7 @@ public class AuthController {
             String otp = generateOtp();
             user.setOtpCode(otp);
             user.setOtpExpiry(LocalDateTime.now().plusMinutes(10));
+            user.setOtpAttempts(0);
             userRepository.save(user);
 
 
@@ -139,18 +139,18 @@ public class AuthController {
         String otp = request.get("otp");
         String newPassword = request.get("newPassword");
 
-        User user = userService.findByEmail(email).orElseThrow();
-
-        if (user.getOtpCode() == null || !user.getOtpCode().equals(otp)) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Invalid OTP"));
+        if (newPassword == null || newPassword.length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of("message", "New password must be at least 6 characters"));
         }
-        if (user.getOtpExpiry() == null || user.getOtpExpiry().isBefore(LocalDateTime.now())) {
-            return ResponseEntity.badRequest().body(Map.of("message", "OTP expired. Please request a new one."));
+
+        User user = userService.findByEmail(email).orElse(null);
+        String otpError = checkOtp(user, otp, "Please request a new one.");
+        if (otpError != null) {
+            return ResponseEntity.badRequest().body(Map.of("message", otpError));
         }
 
         user.setPassword(passwordEncoder.encode(newPassword));
-        user.setOtpCode(null);
-        user.setOtpExpiry(null);
+        clearOtp(user);
         userRepository.save(user);
 
         return ResponseEntity.ok(Map.of("message", "Password reset successfully"));
@@ -160,9 +160,39 @@ public class AuthController {
         return value == null || value.trim().isEmpty();
     }
 
+    /** Returns an error message if the OTP is not valid, or null if it is correct. */
+    private String checkOtp(User user, String otp, String retryHint) {
+        if (user == null || user.getOtpCode() == null) {
+            return "Invalid OTP";
+        }
+        if (user.getOtpExpiry() == null || user.getOtpExpiry().isBefore(LocalDateTime.now())) {
+            clearOtp(user);
+            userRepository.save(user);
+            return "OTP expired. " + retryHint;
+        }
+        if (!user.getOtpCode().equals(otp)) {
+            int attempts = (user.getOtpAttempts() == null ? 0 : user.getOtpAttempts()) + 1;
+            if (attempts >= MAX_OTP_ATTEMPTS) {
+                clearOtp(user);
+                userRepository.save(user);
+                return "Too many wrong attempts. " + retryHint;
+            }
+            user.setOtpAttempts(attempts);
+            userRepository.save(user);
+            return "Invalid OTP. " + (MAX_OTP_ATTEMPTS - attempts) + " attempt(s) left.";
+        }
+        return null;
+    }
+
+    private void clearOtp(User user) {
+        user.setOtpCode(null);
+        user.setOtpExpiry(null);
+        user.setOtpAttempts(0);
+    }
+
     private String generateOtp() {
-        Random random = new Random();
-        int otp = 100000 + random.nextInt(900000);
+        // SecureRandom makes the code unpredictable, unlike java.util.Random.
+        int otp = 100000 + SECURE_RANDOM.nextInt(900000);
         return String.valueOf(otp);
     }
 }

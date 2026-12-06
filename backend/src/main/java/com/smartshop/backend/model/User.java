@@ -45,6 +45,9 @@ public class User {
     @JsonIgnore
     private LocalDateTime otpExpiry;
 
+    @JsonIgnore
+    private Integer otpAttempts = 0;
+
 
     @Column(updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
