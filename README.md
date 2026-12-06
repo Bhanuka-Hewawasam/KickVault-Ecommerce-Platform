@@ -52,6 +52,16 @@ npm run dev
 ```
 The app runs on `http://localhost:5173`.
 
+### Configuration
+Backend settings (database, JWT secret, Google OAuth, frontend URL) can be set with environment variables. See `backend/.env.example`. The frontend reads the backend address from `VITE_API_URL` (see `frontend/.env.example`).
+
+### Running tests
+```bash
+cd backend
+./mvnw test -Dtest='CartServiceTest,OrderServiceTest'
+```
+These unit tests use Mockito and do not need a database.
+
 ## API Overview
 
 | Endpoint | Description |
