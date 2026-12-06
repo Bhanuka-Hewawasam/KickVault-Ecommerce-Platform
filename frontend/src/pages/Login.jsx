@@ -5,7 +5,12 @@ import API from '../services/api';
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  // Show a message when Google sign-in redirects back with ?error=blocked
+  const [error, setError] = useState(() =>
+    new URLSearchParams(window.location.search).get('error') === 'blocked'
+      ? 'Your account has been blocked. Please contact support.'
+      : ''
+  );
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -66,7 +71,7 @@ function Login() {
       }
     } catch (err) {
       console.error('Login error:', err);
-      setError('Invalid email or password!');
+      setError(err.response?.data?.message || 'Invalid email or password!');
     } finally {
       setLoading(false);
     }

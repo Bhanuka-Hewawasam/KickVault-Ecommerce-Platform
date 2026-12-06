@@ -47,7 +47,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
                         .requestMatchers("/api/orders/all", "/api/orders/status/**").hasRole("ADMIN")
-                        .requestMatchers("/api/users/all").hasRole("ADMIN")
+                        .requestMatchers("/api/users/all", "/api/users/*/block").hasRole("ADMIN")
 
                         // Any logged-in user (cart, placing orders, own orders, profile)
                         .anyRequest().authenticated()

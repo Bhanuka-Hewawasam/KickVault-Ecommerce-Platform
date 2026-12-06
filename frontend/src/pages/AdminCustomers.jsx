@@ -36,12 +36,14 @@ function AdminCustomers() {
   const toggleBlock = async (customer) => {
     const action = customer.blocked ? 'unblocked' : 'blocked';
     try {
-      await API.put(`/users/${customer.id}/block`, { blocked: !customer.blocked });
-    } catch { /* mock */ }
-    setCustomers(prev =>
-      prev.map(c => c.id === customer.id ? { ...c, blocked: !c.blocked } : c)
-    );
-    setToast(`✅ Customer ${action}!`);
+      const res = await API.put(`/users/${customer.id}/block`, { blocked: !customer.blocked });
+      setCustomers(prev =>
+        prev.map(c => c.id === customer.id ? { ...c, blocked: res.data.blocked } : c)
+      );
+      setToast(`✅ Customer ${action}!`);
+    } catch (err) {
+      setToast(`❌ ${err.response?.data?.message || 'Could not update customer'}`);
+    }
     setTimeout(() => setToast(''), 3000);
   };
 

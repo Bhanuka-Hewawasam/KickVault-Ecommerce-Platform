@@ -76,6 +76,24 @@ public class UserController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PutMapping("/{id}/block")
+    public ResponseEntity<?> setBlocked(@PathVariable Long id, @RequestBody Map<String, Boolean> request) {
+        Boolean blocked = request.get("blocked");
+        if (blocked == null) {
+            return ResponseEntity.badRequest().body(Map.of("message", "blocked (true/false) is required"));
+        }
+        return userRepository.findById(id)
+                .map(u -> {
+                    if (u.getRole() == User.Role.ADMIN) {
+                        return ResponseEntity.badRequest().body(Map.of("message", "Admin accounts cannot be blocked"));
+                    }
+                    u.setBlocked(blocked);
+                    userRepository.save(u);
+                    return ResponseEntity.ok(toMap(u));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     private Map<String, Object> toMap(User u) {
         Map<String, Object> map = new HashMap<>();
         map.put("id", u.getId());
@@ -84,6 +102,8 @@ public class UserController {
         map.put("phone", u.getPhone());
         map.put("address", u.getAddress());
         map.put("role", u.getRole().name());
+        map.put("blocked", u.isBlocked());
+        map.put("createdAt", u.getCreatedAt());
         return map;
     }
 }

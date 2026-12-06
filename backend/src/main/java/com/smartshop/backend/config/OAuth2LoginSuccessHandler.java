@@ -45,6 +45,11 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
             return userRepository.save(newUser);
         });
 
+        if (user.isBlocked()) {
+            response.sendRedirect(FRONTEND_URL + "/login?error=blocked");
+            return;
+        }
+
         String token = jwtService.generateToken(user.getEmail());
 
         String redirectUrl = FRONTEND_URL + "/oauth2/redirect"

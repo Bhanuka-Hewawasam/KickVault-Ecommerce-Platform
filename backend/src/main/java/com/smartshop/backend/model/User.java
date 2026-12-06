@@ -32,6 +32,13 @@ public class User {
     private String phone;
     private String address;
 
+    // Blocked customers cannot log in or use their existing token.
+    private Boolean blocked = false;
+
+    public boolean isBlocked() {
+        return Boolean.TRUE.equals(blocked);
+    }
+
     @JsonIgnore
     private String otpCode;
 
