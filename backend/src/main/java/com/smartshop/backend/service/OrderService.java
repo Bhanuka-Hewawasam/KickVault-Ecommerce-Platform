@@ -83,11 +83,11 @@ public class OrderService {
 
     public List<Order> getUserOrders(Long userId) {
         User user = userRepository.findById(userId).orElseThrow();
-        return orderRepository.findByUser(user);
+        return orderRepository.findByUserOrderByCreatedAtDesc(user);
     }
 
     public List<Order> getAllOrders() {
-        return orderRepository.findAll();
+        return orderRepository.findAllByOrderByCreatedAtDesc();
     }
 
     @Transactional
