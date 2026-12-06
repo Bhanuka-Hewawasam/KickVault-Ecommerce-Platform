@@ -6,6 +6,7 @@ import com.smartshop.backend.service.JwtService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -25,7 +26,8 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
 
-    private static final String FRONTEND_URL = "http://localhost:5173";
+    @Value("${app.frontend-url}")
+    private String frontendUrl;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
@@ -46,13 +48,13 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
         });
 
         if (user.isBlocked()) {
-            response.sendRedirect(FRONTEND_URL + "/login?error=blocked");
+            response.sendRedirect(frontendUrl + "/login?error=blocked");
             return;
         }
 
         String token = jwtService.generateToken(user.getEmail());
 
-        String redirectUrl = FRONTEND_URL + "/oauth2/redirect"
+        String redirectUrl = frontendUrl + "/oauth2/redirect"
                 + "?token=" + URLEncoder.encode(token, StandardCharsets.UTF_8)
                 + "&email=" + URLEncoder.encode(user.getEmail(), StandardCharsets.UTF_8)
                 + "&role=" + user.getRole().name()
