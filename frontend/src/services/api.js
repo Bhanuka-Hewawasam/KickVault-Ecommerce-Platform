@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+// Backend address. Set VITE_API_URL in frontend/.env to point at a deployed backend.
+export const BACKEND_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '');
+
 const API = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: `${BACKEND_URL}/api`,
 });
 
 // Every request ඒකේ JWT token automatically add කරනවා

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import API from '../services/api';
+import API, { BACKEND_URL } from '../services/api';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -866,7 +866,7 @@ function Login() {
           <button
             type="button"
             className="btn-google"
-            onClick={() => window.location.href = 'http://localhost:8080/oauth2/authorization/google'}
+            onClick={() => window.location.href = `${BACKEND_URL}/oauth2/authorization/google`}
             style={{
               width: '100%',
               padding: '16px',
