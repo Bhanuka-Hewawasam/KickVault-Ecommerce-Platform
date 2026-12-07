@@ -33,6 +33,12 @@ public class OrderController {
         return ResponseEntity.ok(orderService.getUserOrders(userId));
     }
 
+    @PutMapping("/{orderId}/cancel")
+    public ResponseEntity<Order> cancelOrder(@PathVariable Long orderId) {
+        accessGuard.requireSelfOrAdmin(orderService.getOrderOwnerId(orderId));
+        return ResponseEntity.ok(orderService.cancelByCustomer(orderId));
+    }
+
     @GetMapping("/all")
     public ResponseEntity<List<Order>> getAllOrders() {
         return ResponseEntity.ok(orderService.getAllOrders());

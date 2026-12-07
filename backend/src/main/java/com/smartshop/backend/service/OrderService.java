@@ -90,6 +90,20 @@ public class OrderService {
         return orderRepository.findAllByOrderByCreatedAtDesc();
     }
 
+    /** Customers may cancel their own order only while it is still PENDING. */
+    @Transactional
+    public Order cancelByCustomer(Long orderId) {
+        Order order = orderRepository.findById(orderId).orElseThrow();
+        if (order.getStatus() != Order.OrderStatus.PENDING) {
+            throw new IllegalStateException("Only pending orders can be cancelled. This order is " + order.getStatus() + ".");
+        }
+        return updateStatus(orderId, Order.OrderStatus.CANCELLED);
+    }
+
+    public Long getOrderOwnerId(Long orderId) {
+        return orderRepository.findById(orderId).orElseThrow().getUser().getId();
+    }
+
     @Transactional
     public Order updateStatus(Long orderId, Order.OrderStatus status) {
         Order order = orderRepository.findById(orderId).orElseThrow();
