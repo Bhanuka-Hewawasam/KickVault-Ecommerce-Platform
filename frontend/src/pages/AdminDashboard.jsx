@@ -8,10 +8,6 @@ function AdminDashboard() {
   const [topProducts, setTopProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
   const fetchDashboardData = async () => {
     try {
       const [productsRes, ordersRes, usersRes] = await Promise.allSettled([
@@ -55,6 +51,10 @@ function AdminDashboard() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
 
   const statCards = [
     { label: 'Total Products', value: stats.products, icon: '👟', color: '#7c3aed', bg: 'rgba(124,58,237,0.10)' },

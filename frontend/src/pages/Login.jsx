@@ -22,14 +22,10 @@ function Login() {
   // Visual-only states
   const [heroLoaded, setHeroLoaded] = useState(false);
   const [focusedField, setFocusedField] = useState(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [activeFeature, setActiveFeature] = useState(0);
 
   useEffect(() => {
     setTimeout(() => setHeroLoaded(true), 100);
-    const handleMouse = (e) => setMousePos({ x: e.clientX, y: e.clientY });
-    window.addEventListener('mousemove', handleMouse, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouse);
   }, []);
 
   useEffect(() => {

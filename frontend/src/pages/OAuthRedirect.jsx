@@ -26,7 +26,7 @@ function OAuth2Redirect() {
     } else {
       navigate('/login');
     }
-  }, []);
+  }, [navigate, searchParams]);
 
   return (
     <div style={{

@@ -20,8 +20,6 @@ function AdminProducts() {
   const [toast, setToast] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(null);
 
-  useEffect(() => { fetchProducts(); }, []);
-
   const fetchProducts = async () => {
     try {
       const res = await API.get('/products');
@@ -32,6 +30,8 @@ function AdminProducts() {
       setLoading(false);
     }
   };
+
+  useEffect(() => { fetchProducts(); }, []);
 
   const showToast = (msg) => {
     setToast(msg);

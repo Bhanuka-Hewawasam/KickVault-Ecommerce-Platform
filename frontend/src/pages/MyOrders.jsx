@@ -27,14 +27,6 @@ function MyOrders() {
   const [activeStat, setActiveStat] = useState(0);
   const orderRefs = useRef([]);
 
-  useEffect(() => {
-    fetchOrders();
-    setHeroLoaded(true);
-
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Intersection Observer for order card animations
   useEffect(() => {
@@ -75,6 +67,15 @@ function MyOrders() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchOrders();
+    setHeroLoaded(true);
+
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const cancelOrder = async (orderId) => {
     if (!window.confirm(`Cancel order #${orderId}?`)) return;
@@ -770,7 +771,7 @@ function MyOrders() {
                           }}>📋 Order Items</span>
 
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                            {order.orderItems.map((item, idx) => (
+                            {order.orderItems.map((item) => (
                               <div key={item.id} style={{
                                 display: 'flex', justifyContent: 'space-between',
                                 alignItems: 'center',

@@ -9,8 +9,6 @@ function AdminCustomers() {
   const [orders, setOrders] = useState([]);
   const [toast, setToast] = useState('');
 
-  useEffect(() => { fetchCustomers(); }, []);
-
   const fetchCustomers = async () => {
     try {
       const res = await API.get('/users/all');
@@ -22,6 +20,8 @@ function AdminCustomers() {
       setLoading(false);
     }
   };
+
+  useEffect(() => { fetchCustomers(); }, []);
 
   const viewHistory = async (customer) => {
     setSelected(customer);

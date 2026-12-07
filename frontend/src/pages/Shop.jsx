@@ -22,27 +22,12 @@ function Shop() {
   // Scroll & Parallax State
   const [scrollY, setScrollY] = useState(0);
   const [visibleCards, setVisibleCards] = useState(new Set());
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [heroLoaded, setHeroLoaded] = useState(false);
   const [activeFeature, setActiveFeature] = useState(0);
   const [countdown, setCountdown] = useState({ h: 23, m: 59, s: 59 });
   const cardRefs = useRef([]);
   const heroRef = useRef(null);
 
-  useEffect(() => {
-    fetchProducts();
-    setHeroLoaded(true);
-
-    const handleScroll = () => setScrollY(window.scrollY);
-    const handleMouse = (e) => setMousePos({ x: e.clientX, y: e.clientY });
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('mousemove', handleMouse, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mousemove', handleMouse);
-    };
-  }, []);
 
   // Intersection Observer for card animations
   useEffect(() => {
@@ -97,6 +82,18 @@ function Shop() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchProducts();
+    setHeroLoaded(true);
+
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   const handleSearch = async () => {
     if (!search.trim()) { fetchProducts(); return; }
@@ -177,7 +174,7 @@ function Shop() {
       setProfile(res.data);
       setEditMode(false);
       setProfileMsg('Profile updated ✅');
-    } catch (err) {
+    } catch {
       setProfileMsg('Failed to update profile ❌');
     }
   };

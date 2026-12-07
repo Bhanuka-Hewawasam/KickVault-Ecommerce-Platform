@@ -6,8 +6,6 @@ function AdminSalesReport() {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState('monthly'); // 'daily' | 'monthly'
 
-  useEffect(() => { fetchOrders(); }, []);
-
   const fetchOrders = async () => {
     try {
       const res = await API.get('/orders/all');
@@ -18,6 +16,8 @@ function AdminSalesReport() {
       setLoading(false);
     }
   };
+
+  useEffect(() => { fetchOrders(); }, []);
 
   // ── Aggregate helpers ──
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

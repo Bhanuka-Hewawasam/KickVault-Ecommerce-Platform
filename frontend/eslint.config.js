@@ -17,5 +17,10 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // Pages load their data by calling fetch functions from useEffect, which this
+      // React Compiler rule reports. Keep it visible as a warning instead of an error.
+      'react-hooks/set-state-in-effect': 'warn',
+    },
   },
 ])

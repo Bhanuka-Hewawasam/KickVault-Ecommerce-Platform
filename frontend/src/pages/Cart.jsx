@@ -21,10 +21,6 @@ function Cart() {
     cvv: '',
   });
 
-  useEffect(() => {
-    fetchCart();
-  }, []);
-
   const fetchCart = async () => {
     try {
       const res = await API.get(`/cart/${userId}`);
@@ -35,6 +31,10 @@ function Cart() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchCart();
+  }, []);
 
   const removeItem = async (cartItemId) => {
     try {

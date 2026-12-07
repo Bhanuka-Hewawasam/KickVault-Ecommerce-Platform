@@ -20,15 +20,6 @@ function ProductDetail() {
   const [addedAnimation, setAddedAnimation] = useState(false);
   const imageRef = useRef(null);
 
-  useEffect(() => {
-    fetchProduct();
-    setTimeout(() => setHeroLoaded(true), 100);
-
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [id]);
-
   const fetchProduct = async () => {
     try {
       const res = await API.get(`/products/${id}`);
@@ -40,6 +31,15 @@ function ProductDetail() {
       loading && setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchProduct();
+    setTimeout(() => setHeroLoaded(true), 100);
+
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [id]);
 
   const addToCart = async () => {
     const token = localStorage.getItem('token');

@@ -23,8 +23,6 @@ function AdminOrders() {
   const [expandedOrder, setExpandedOrder] = useState(null);
   const [updatingId, setUpdatingId] = useState(null);
 
-  useEffect(() => { fetchOrders(); }, []);
-
   const fetchOrders = async () => {
     try {
       const res = await API.get('/orders/all');
@@ -35,6 +33,8 @@ function AdminOrders() {
       setLoading(false);
     }
   };
+
+  useEffect(() => { fetchOrders(); }, []);
 
   const showToast = (msg) => {
     setToast(msg);
