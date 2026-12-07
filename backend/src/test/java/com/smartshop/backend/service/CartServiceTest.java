@@ -98,6 +98,34 @@ class CartServiceTest {
     }
 
     @Test
+    void updatesQuantityOfExistingItem() {
+        CartItem existing = new CartItem();
+        existing.setId(7L);
+        existing.setProduct(product);
+        existing.setQuantity(1);
+        when(cartItemRepository.findById(7L)).thenReturn(Optional.of(existing));
+        when(cartItemRepository.save(any(CartItem.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        assertThat(cartService.updateQuantity(7L, 4).getQuantity()).isEqualTo(4);
+    }
+
+    @Test
+    void updateQuantityRejectsInvalidOrTooLargeValues() {
+        CartItem existing = new CartItem();
+        existing.setId(7L);
+        existing.setProduct(product);
+        existing.setQuantity(1);
+
+        assertThatThrownBy(() -> cartService.updateQuantity(7L, 0))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        when(cartItemRepository.findById(7L)).thenReturn(Optional.of(existing));
+        assertThatThrownBy(() -> cartService.updateQuantity(7L, 6))
+                .isInstanceOf(IllegalStateException.class);
+        verify(cartItemRepository, never()).save(any());
+    }
+
+    @Test
     void mergesQuantityWithExistingItemButRespectsStock() {
         CartItem existing = new CartItem();
         existing.setUser(user);

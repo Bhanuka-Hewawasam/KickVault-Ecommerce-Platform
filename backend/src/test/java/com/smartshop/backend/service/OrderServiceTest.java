@@ -119,6 +119,36 @@ class OrderServiceTest {
     }
 
     @Test
+    void customerCanCancelPendingOrder() {
+        OrderItem item = new OrderItem();
+        item.setProduct(product);
+        item.setQuantity(1);
+
+        Order order = new Order();
+        order.setId(200L);
+        order.setStatus(Order.OrderStatus.PENDING);
+        order.setOrderItems(List.of(item));
+        when(orderRepository.findById(200L)).thenReturn(Optional.of(order));
+        when(orderRepository.save(any(Order.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        assertThat(orderService.cancelByCustomer(200L).getStatus()).isEqualTo(Order.OrderStatus.CANCELLED);
+        assertThat(product.getStockQuantity()).isEqualTo(6);
+    }
+
+    @Test
+    void customerCannotCancelShippedOrder() {
+        Order order = new Order();
+        order.setId(201L);
+        order.setStatus(Order.OrderStatus.SHIPPED);
+        when(orderRepository.findById(201L)).thenReturn(Optional.of(order));
+
+        assertThatThrownBy(() -> orderService.cancelByCustomer(201L))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("Only pending orders");
+        verify(orderRepository, never()).save(any());
+    }
+
+    @Test
     void deliveredOrderCannotBeChanged() {
         Order order = new Order();
         order.setId(100L);
