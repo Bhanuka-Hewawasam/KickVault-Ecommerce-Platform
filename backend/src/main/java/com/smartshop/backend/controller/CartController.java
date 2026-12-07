@@ -38,6 +38,18 @@ public class CartController {
         return ResponseEntity.ok(cartService.getCartItems(userId));
     }
 
+    @PutMapping("/update/{itemId}")
+    public ResponseEntity<CartItem> updateQuantity(@PathVariable Long itemId,
+                                                   @RequestBody Map<String, Object> request) {
+        accessGuard.requireSelfOrAdmin(cartService.getItemOwnerId(itemId));
+        Object raw = request.get("quantity");
+        if (raw == null) {
+            throw new IllegalArgumentException("quantity is required");
+        }
+        Integer quantity = Integer.valueOf(raw.toString());
+        return ResponseEntity.ok(cartService.updateQuantity(itemId, quantity));
+    }
+
     @DeleteMapping("/remove/{itemId}")
     public ResponseEntity<Void> removeItem(@PathVariable Long itemId) {
         accessGuard.requireSelfOrAdmin(cartService.getItemOwnerId(itemId));

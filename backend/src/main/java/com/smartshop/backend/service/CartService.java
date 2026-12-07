@@ -61,6 +61,16 @@ public class CartService {
         return cartItemRepository.findByUser(user);
     }
 
+    public CartItem updateQuantity(Long itemId, Integer quantity) {
+        if (quantity == null || quantity < 1) {
+            throw new IllegalArgumentException("Quantity must be at least 1");
+        }
+        CartItem item = cartItemRepository.findById(itemId).orElseThrow();
+        ensureInStock(item.getProduct(), quantity);
+        item.setQuantity(quantity);
+        return cartItemRepository.save(item);
+    }
+
     public Long getItemOwnerId(Long itemId) {
         return cartItemRepository.findById(itemId).orElseThrow().getUser().getId();
     }
