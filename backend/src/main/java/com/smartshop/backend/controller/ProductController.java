@@ -45,6 +45,7 @@ public class ProductController {
 
     @PostMapping
     public Product createProduct(@RequestBody Product product) {
+        validateProduct(product, true);
         product.setId(null);
         product.setActive(true);
         return productService.saveProduct(product);
@@ -52,6 +53,7 @@ public class ProductController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
+        validateProduct(product, false);
         return productService.getProductById(id).map(existing -> {
             // Only overwrite fields that were sent, so a partial update
             // (e.g. from the admin form) does not wipe colors, status or dates.
@@ -65,6 +67,28 @@ public class ProductController {
             if (product.getAvailableSizes() != null) existing.setAvailableSizes(product.getAvailableSizes());
             return ResponseEntity.ok(productService.saveProduct(existing));
         }).orElse(ResponseEntity.notFound().build());
+    }
+
+    /**
+     * Basic checks so products cannot be saved with a missing name or a
+     * negative price or stock. On update, fields that were not sent are skipped.
+     */
+    private void validateProduct(Product product, boolean isNew) {
+        if (isNew || product.getName() != null) {
+            if (product.getName() == null || product.getName().trim().isEmpty()) {
+                throw new IllegalArgumentException("Product name is required");
+            }
+            product.setName(product.getName().trim());
+        }
+        if (isNew && product.getPrice() == null) {
+            throw new IllegalArgumentException("Product price is required");
+        }
+        if (product.getPrice() != null && product.getPrice().signum() <= 0) {
+            throw new IllegalArgumentException("Product price must be greater than 0");
+        }
+        if (product.getStockQuantity() != null && product.getStockQuantity() < 0) {
+            throw new IllegalArgumentException("Stock quantity cannot be negative");
+        }
     }
 
     @DeleteMapping("/{id}")

@@ -97,27 +97,20 @@ function AdminProducts() {
       }
       setShowModal(false);
       fetchProducts();
-    } catch {
-      // mock update
-      if (editProduct) {
-        setProducts(prev => prev.map(p => p.id === editProduct.id ? { ...p, ...payload } : p));
-        showToast('✅ Product updated! (mock)');
-      } else {
-        setProducts(prev => [...prev, { ...payload, id: Date.now() }]);
-        showToast('✅ Product added! (mock)');
-      }
-      setShowModal(false);
+    } catch (err) {
+      // Keep the form open so the admin can fix the problem.
+      showToast(`❌ ${err.response?.data?.message || 'Could not save product'}`);
     }
   };
 
   const handleDelete = async (id) => {
     try {
       await API.delete(`/products/${id}`);
+      setProducts(prev => prev.filter(p => p.id !== id));
       showToast('🗑️ Product deleted!');
-    } catch {
-      showToast('🗑️ Product deleted! (mock)');
+    } catch (err) {
+      showToast(`❌ ${err.response?.data?.message || 'Could not delete product'}`);
     }
-    setProducts(prev => prev.filter(p => p.id !== id));
     setConfirmDelete(null);
   };
 
