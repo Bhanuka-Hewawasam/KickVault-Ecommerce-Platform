@@ -58,9 +58,9 @@ Backend settings (database, JWT secret, Google OAuth, frontend URL) can be set w
 ### Running tests
 ```bash
 cd backend
-./mvnw test -Dtest='CartServiceTest,OrderServiceTest'
+./mvnw test -Dtest='!BackendApplicationTests'
 ```
-These unit tests use Mockito and do not need a database.
+These unit tests use Mockito and do not need a database. GitHub Actions runs them, plus the frontend lint and build, on every push and pull request (`.github/workflows/ci.yml`).
 
 ## API Overview
 
