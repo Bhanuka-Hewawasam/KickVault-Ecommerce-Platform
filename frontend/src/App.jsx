@@ -7,7 +7,8 @@ import AdminPanel from './pages/AdminPanel';
 import ProductDetail from './pages/ProductDetail';
 import MyOrders from './pages/MyOrders';
 import ForgotPassword from './pages/ForgotPassword'; // ✅ ForgotPassword import එක එකතු කරන ලදී
-import OAuthRedirect from './pages/OAuthRedirect'; // ✅ OAuthRedirect import එක එකතු කරන ලදී
+import OAuthRedirect from './pages/OAuthRedirect';
+import NotFound from './pages/NotFound'; // ✅ OAuthRedirect import එක එකතු කරන ලදී
 
 function PrivateRoute({ children }) {
   const token = localStorage.getItem('token');
@@ -36,6 +37,7 @@ function App() {
         <Route path="/admin" element={<AdminRoute><AdminPanel /></AdminRoute>} />
         <Route path="/forgot-password" element={<ForgotPassword />} /> {/* ✅ ForgotPassword රවුට් එක එකතු කරන ලදී */}
         <Route path="/oauth2/redirect" element={<OAuthRedirect />} /> {/* ✅ OAuthRedirect රවුට් එක එකතු කරන ලදී */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
