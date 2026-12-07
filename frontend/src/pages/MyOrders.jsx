@@ -15,6 +15,8 @@ function MyOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState(null);
+  const [cancellingId, setCancellingId] = useState(null);
+  const [cancelMsg, setCancelMsg] = useState('');
   const navigate = useNavigate();
   const userId = localStorage.getItem('userId');
 
@@ -65,11 +67,27 @@ function MyOrders() {
   const fetchOrders = async () => {
     try {
       const res = await API.get(`/orders/user/${userId}`);
-      setOrders(res.data.reverse());
+      // The API already returns newest orders first.
+      setOrders(res.data);
     } catch (err) {
       console.error(err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const cancelOrder = async (orderId) => {
+    if (!window.confirm(`Cancel order #${orderId}?`)) return;
+    setCancellingId(orderId);
+    try {
+      const res = await API.put(`/orders/${orderId}/cancel`);
+      setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: res.data.status } : o));
+      setCancelMsg(`Order #${orderId} was cancelled.`);
+    } catch (err) {
+      setCancelMsg(err.response?.data?.message || `Could not cancel order #${orderId}.`);
+    } finally {
+      setCancellingId(null);
+      setTimeout(() => setCancelMsg(''), 3500);
     }
   };
 
@@ -92,6 +110,14 @@ function MyOrders() {
       overflowX: 'hidden',
       position: 'relative',
     }}>
+      {cancelMsg && (
+        <div role="status" style={{
+          position: 'fixed', top: '24px', left: '50%', transform: 'translateX(-50%)',
+          zIndex: 1000, padding: '12px 20px', borderRadius: '12px',
+          background: '#111827', color: '#f8fafc', border: '1px solid rgba(255,255,255,0.12)',
+          fontWeight: '600', boxShadow: '0 10px 30px rgba(0,0,0,0.4)',
+        }}>{cancelMsg}</div>
+      )}
       {/* ═══════════════════════════════════════════════════════════ */}
       {/*  MASSIVE CSS ENGINE — ANIMATIONS & LUXURY STYLES          */}
       {/* ═══════════════════════════════════════════════════════════ */}
@@ -924,6 +950,22 @@ function MyOrders() {
                                   );
                                 })}
                               </div>
+
+                              {order.status === 'PENDING' && (
+                                <button
+                                  type="button"
+                                  onClick={() => cancelOrder(order.id)}
+                                  disabled={cancellingId === order.id}
+                                  style={{
+                                    marginTop: '24px', width: '100%', padding: '12px 16px',
+                                    borderRadius: '12px', border: '1px solid rgba(239,68,68,0.35)',
+                                    background: 'rgba(239,68,68,0.08)', color: '#f87171',
+                                    fontWeight: '700', cursor: 'pointer',
+                                  }}
+                                >
+                                  {cancellingId === order.id ? 'Cancelling...' : 'Cancel order'}
+                                </button>
+                              )}
                             </>
                           )}
                         </div>
