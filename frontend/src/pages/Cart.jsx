@@ -43,6 +43,18 @@ function Cart() {
     } catch (err) { console.error(err); }
   };
 
+  const updateQuantity = async (item, newQuantity) => {
+    if (newQuantity < 1) return;
+    try {
+      const res = await API.put(`/cart/update/${item.id}`, { quantity: newQuantity });
+      setCartItems(prev => prev.map(i => i.id === item.id ? { ...i, quantity: res.data.quantity } : i));
+    } catch (err) {
+      setOrderError(true);
+      setOrderMsg(`${err.response?.data?.message || 'Could not update quantity'} ❌`);
+      setTimeout(() => setOrderMsg(''), 3000);
+    }
+  };
+
   const getTotal = () => {
     return cartItems.reduce((sum, item) =>
       sum + (item.product.price * item.quantity), 0
@@ -133,7 +145,23 @@ function Cart() {
                   <h3>{item.product.name}</h3>
                   <p>Rs. {item.product.price}</p>
                   <div className="cart-row">
-                    <strong>Qty: {item.quantity}{item.selectedSize ? ` | Size: ${item.selectedSize}` : ''}</strong>
+                    <div className="qty-control">
+                      <button
+                        type="button"
+                        className="qty-btn"
+                        onClick={() => updateQuantity(item, item.quantity - 1)}
+                        disabled={item.quantity <= 1}
+                        aria-label="Decrease quantity"
+                      >−</button>
+                      <span className="qty-value">{item.quantity}</span>
+                      <button
+                        type="button"
+                        className="qty-btn"
+                        onClick={() => updateQuantity(item, item.quantity + 1)}
+                        aria-label="Increase quantity"
+                      >+</button>
+                      {item.selectedSize && <span>Size: {item.selectedSize}</span>}
+                    </div>
                     <strong>Rs. {(item.product.price * item.quantity).toFixed(2)}</strong>
                   </div>
                 </div>
