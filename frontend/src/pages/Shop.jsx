@@ -174,8 +174,8 @@ function Shop() {
       setProfile(res.data);
       setEditMode(false);
       setProfileMsg('Profile updated ✅');
-    } catch {
-      setProfileMsg('Failed to update profile ❌');
+    } catch (err) {
+      setProfileMsg(`${err.response?.data?.message || 'Failed to update profile'} ❌`);
     }
   };
 

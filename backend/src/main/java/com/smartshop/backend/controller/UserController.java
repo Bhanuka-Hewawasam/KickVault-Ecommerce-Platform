@@ -43,9 +43,32 @@ public class UserController {
         accessGuard.requireSelfOrAdmin(id);
         return userRepository.findById(id)
                 .map(u -> {
-                    if (request.get("fullName") != null) u.setFullName(request.get("fullName"));
-                    if (request.get("phone") != null) u.setPhone(request.get("phone"));
-                    if (request.get("address") != null) u.setAddress(request.get("address"));
+                    String fullName = request.get("fullName");
+                    String phone = request.get("phone");
+                    String address = request.get("address");
+
+                    if (fullName != null) {
+                        if (fullName.isBlank()) {
+                            throw new IllegalArgumentException("Full name cannot be empty");
+                        }
+                        if (fullName.trim().length() > 100) {
+                            throw new IllegalArgumentException("Full name must be 100 characters or less");
+                        }
+                        u.setFullName(fullName.trim());
+                    }
+                    if (phone != null) {
+                        String cleaned = phone.trim();
+                        if (!cleaned.isEmpty() && !cleaned.matches("^\\+?[0-9 ()-]{7,20}$")) {
+                            throw new IllegalArgumentException("Phone number is not valid");
+                        }
+                        u.setPhone(cleaned);
+                    }
+                    if (address != null) {
+                        if (address.trim().length() > 255) {
+                            throw new IllegalArgumentException("Address must be 255 characters or less");
+                        }
+                        u.setAddress(address.trim());
+                    }
                     userRepository.save(u);
                     return ResponseEntity.ok(toMap(u));
                 })
