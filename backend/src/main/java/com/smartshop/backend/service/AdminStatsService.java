@@ -63,7 +63,8 @@ public class AdminStatsService {
         for (Order order : validOrders) {
             if (order.getOrderItems() == null) continue;
             for (OrderItem item : order.getOrderItems()) {
-                String name = item.getProduct() != null ? item.getProduct().getName() : "Unknown";
+                String name = item.getProductName() != null ? item.getProductName()
+                        : item.getProduct() != null ? item.getProduct().getName() : "Unknown";
                 unitsSold.merge(name, item.getQuantity() == null ? 0 : item.getQuantity(), Integer::sum);
             }
         }

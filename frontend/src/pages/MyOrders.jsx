@@ -802,7 +802,7 @@ function MyOrders() {
                                     <strong style={{
                                       color: '#fff', fontSize: '14px', fontWeight: '700',
                                       display: 'block',
-                                    }}>{item.product?.name || 'Product'}</strong>
+                                    }}>{item.productName || item.product?.name || 'Product'}</strong>
                                     <span style={{
                                       fontSize: '12px', color: '#64748b', fontWeight: '500',
                                     }}>

@@ -77,7 +77,7 @@ function AdminOrders() {
             ${(order.orderItems || order.items || []).map((item, i) => `
               <tr>
                 <td>${i + 1}</td>
-                <td>${item.product?.name || item.productName || 'Product'}</td>
+                <td>${item.productName || item.product?.name || 'Product'}</td>
                 <td>${item.quantity || 1}</td>
                 <td>Rs. ${(item.product?.price || item.price || 0).toLocaleString()}</td>
                 <td>Rs. ${((item.product?.price || item.price || 0) * (item.quantity || 1)).toLocaleString()}</td>
@@ -215,7 +215,7 @@ function AdminOrders() {
                         <tbody>
                           {(order.orderItems || order.items || []).map((item, i) => (
                             <tr key={i}>
-                              <td style={styles.itemTd}>{item.product?.name || item.productName || 'Product'}</td>
+                              <td style={styles.itemTd}>{item.productName || item.product?.name || 'Product'}</td>
                               <td style={styles.itemTd}>{item.quantity || 1}</td>
                               <td style={styles.itemTd}>Rs. {(item.product?.price || item.price || 0).toLocaleString()}</td>
                               <td style={{ ...styles.itemTd, fontWeight: '700', color: '#7c3aed' }}>

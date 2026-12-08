@@ -53,6 +53,7 @@ public class OrderService {
             item.setProduct(cartItem.getProduct());
             item.setQuantity(cartItem.getQuantity());
             item.setUnitPrice(cartItem.getProduct().getPrice());
+            item.setProductName(cartItem.getProduct().getName());
             item.setSelectedSize(cartItem.getSelectedSize());
             return item;
         }).toList();

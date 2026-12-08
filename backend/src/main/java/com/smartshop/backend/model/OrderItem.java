@@ -26,5 +26,9 @@ public class OrderItem {
 
     private Integer quantity;
     private BigDecimal unitPrice;
+
+    // Snapshot of the product name at order time, so order history stays
+    // correct even if the product is later renamed or deleted.
+    private String productName;
     private String selectedSize;
 }
