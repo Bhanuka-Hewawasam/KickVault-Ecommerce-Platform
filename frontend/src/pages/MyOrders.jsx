@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from '../services/api';
 
@@ -56,7 +56,7 @@ function MyOrders() {
     return () => clearInterval(interval);
   }, []);
 
-  const fetchOrders = async () => {
+  const fetchOrders = useCallback(async () => {
     try {
       const res = await API.get(`/orders/user/${userId}`);
       // The API already returns newest orders first.
@@ -66,7 +66,7 @@ function MyOrders() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [userId]);
 
   useEffect(() => {
     fetchOrders();
@@ -75,7 +75,7 @@ function MyOrders() {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [fetchOrders]);
 
   const cancelOrder = async (orderId) => {
     if (!window.confirm(`Cancel order #${orderId}?`)) return;

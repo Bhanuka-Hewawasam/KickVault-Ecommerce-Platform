@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import API from '../services/api';
 
 const CATEGORIES = ['Men', 'Women', 'Kids', 'Sports', 'Casual'];
@@ -20,12 +20,12 @@ function AdminProducts() {
   const [toast, setToast] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(null);
 
-  const showToast = (msg) => {
+  const showToast = useCallback((msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3000);
-  };
+  }, []);
 
-  const fetchProducts = async () => {
+  const fetchProducts = useCallback(async () => {
     try {
       const res = await API.get('/products');
       setProducts(res.data);
@@ -34,9 +34,9 @@ function AdminProducts() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [showToast]);
 
-  useEffect(() => { fetchProducts(); }, []);
+  useEffect(() => { fetchProducts(); }, [fetchProducts]);
 
   const openAdd = () => {
     setEditProduct(null);

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import API from '../services/api';
 
@@ -20,7 +20,7 @@ function ProductDetail() {
   const [addedAnimation, setAddedAnimation] = useState(false);
   const imageRef = useRef(null);
 
-  const fetchProduct = async () => {
+  const fetchProduct = useCallback(async () => {
     try {
       const res = await API.get(`/products/${id}`);
       setProduct(res.data);
@@ -28,9 +28,9 @@ function ProductDetail() {
       console.error(err);
       setProduct(null);
     } finally {
-      loading && setLoading(false);
+      setLoading(false);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchProduct();
@@ -39,7 +39,7 @@ function ProductDetail() {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [id]);
+  }, [fetchProduct]);
 
   const addToCart = async () => {
     const token = localStorage.getItem('token');

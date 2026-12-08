@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from '../services/api';
 
@@ -21,7 +21,7 @@ function Cart() {
     cvv: '',
   });
 
-  const fetchCart = async () => {
+  const fetchCart = useCallback(async () => {
     try {
       const res = await API.get(`/cart/${userId}`);
       setCartItems(res.data);
@@ -30,11 +30,11 @@ function Cart() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [userId]);
 
   useEffect(() => {
     fetchCart();
-  }, []);
+  }, [fetchCart]);
 
   const removeItem = async (cartItemId) => {
     try {
