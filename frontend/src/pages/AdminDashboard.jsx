@@ -7,46 +7,24 @@ function AdminDashboard() {
   const [recentOrders, setRecentOrders] = useState([]);
   const [topProducts, setTopProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const fetchDashboardData = async () => {
     try {
-      const [productsRes, ordersRes, usersRes] = await Promise.allSettled([
-        API.get('/products'),
-        API.get('/orders/all'),
-        API.get('/users/all'),
-      ]);
-
-      const products = productsRes.status === 'fulfilled' ? productsRes.value.data : mockProducts;
-      const orders = ordersRes.status === 'fulfilled' ? ordersRes.value.data : mockOrders;
-      const users = usersRes.status === 'fulfilled' ? usersRes.value.data : mockUsers;
-
-      const revenue = orders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
-      const customers = users.filter(u => u.role === 'CUSTOMER').length;
-
+      const { data } = await API.get('/admin/stats');
       setStats({
-        products: products.length,
-        orders: orders.length,
-        revenue,
-        customers,
+        products: data.products,
+        orders: data.orders,
+        revenue: Number(data.revenue) || 0,
+        customers: data.customers,
       });
-
-      // Low stock: stock < 5
-      const low = products.filter(p => (p.stock ?? p.stockQuantity ?? 0) < 5);
-      setLowStock(low);
-
-      // Recent orders: last 5
-      const sorted = [...orders].sort((a, b) => b.id - a.id).slice(0, 5);
-      setRecentOrders(sorted);
-
-      // Top selling: mock aggregation by product name from orderItems
-      setTopProducts(mockTopProducts);
+      setLowStock(data.lowStock || []);
+      setRecentOrders(data.recentOrders || []);
+      setTopProducts(data.topProducts || []);
+      setError('');
     } catch (err) {
       console.error(err);
-      // fallback to mock
-      setStats({ products: 12, orders: 48, revenue: 284500, customers: 31 });
-      setLowStock(mockProducts.filter(p => p.stock < 5));
-      setRecentOrders(mockOrders.slice(0, 5));
-      setTopProducts(mockTopProducts);
+      setError(err.response?.data?.message || 'Could not load dashboard data. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -87,6 +65,13 @@ function AdminDashboard() {
 
   return (
     <div style={styles.container}>
+
+      {error && (
+        <div style={{ ...styles.alertBanner, background: '#fee2e2', border: '1px solid #fca5a5', color: '#991b1b' }}>
+          <span style={styles.alertIcon}>⚠️</span>
+          <span>{error}</span>
+        </div>
+      )}
 
       {/* Low Stock Alert */}
       {lowStock.length > 0 && (
@@ -159,6 +144,7 @@ function AdminDashboard() {
         <div style={styles.card}>
           <h3 style={styles.cardTitle}>📈 Top Selling Products</h3>
           <div style={styles.chartArea}>
+            {topProducts.length === 0 && <p style={styles.empty}>No sales yet.</p>}
             {topProducts.map((p, i) => (
               <div key={i} style={styles.chartRow}>
                 <div style={styles.chartLabel}>{p.name}</div>
@@ -185,33 +171,6 @@ function AdminDashboard() {
     </div>
   );
 }
-
-// ── Mock data (backend connect wenakota replace wenawa) ──
-const mockProducts = [
-  { id: 1, name: 'Nike Air Max 270', stock: 2, category: 'Running' },
-  { id: 2, name: 'Adidas Ultraboost', stock: 8, category: 'Sports' },
-  { id: 3, name: 'Puma Suede Classic', stock: 1, category: 'Casual' },
-  { id: 4, name: 'New Balance 574', stock: 14, category: 'Casual' },
-  { id: 5, name: 'Converse Chuck 70', stock: 3, category: 'Casual' },
-];
-const mockOrders = [
-  { id: 101, userEmail: 'john@gmail.com', totalAmount: 24990, status: 'DELIVERED' },
-  { id: 102, userEmail: 'sara@gmail.com', totalAmount: 35990, status: 'PROCESSING' },
-  { id: 103, userEmail: 'mike@gmail.com', totalAmount: 12990, status: 'PENDING' },
-  { id: 104, userEmail: 'amy@gmail.com', totalAmount: 15990, status: 'SHIPPED' },
-  { id: 105, userEmail: 'dan@gmail.com', totalAmount: 8990, status: 'CANCELLED' },
-];
-const mockUsers = [
-  { role: 'CUSTOMER' }, { role: 'CUSTOMER' }, { role: 'CUSTOMER' },
-  { role: 'ADMIN' }, { role: 'CUSTOMER' },
-];
-const mockTopProducts = [
-  { name: 'Nike Air Max 270', sales: 38 },
-  { name: 'Adidas Ultraboost', sales: 27 },
-  { name: 'Puma Suede Classic', sales: 19 },
-  { name: 'New Balance 574', sales: 14 },
-  { name: 'Converse Chuck 70', sales: 9 },
-];
 
 const styles = {
   container: { display: 'flex', flexDirection: 'column', gap: '24px' },
