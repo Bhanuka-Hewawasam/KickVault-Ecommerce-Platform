@@ -5,13 +5,18 @@ function AdminSalesReport() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState('monthly'); // 'daily' | 'monthly'
+  const [error, setError] = useState('');
 
   const fetchOrders = async () => {
     try {
       const res = await API.get('/orders/all');
-      setOrders(res.data.length > 0 ? res.data : mockOrders);
-    } catch {
-      setOrders(mockOrders);
+      // The API returns newest first; sort oldest → newest so the charts read left to right
+      // and slice(-6) / slice(-10) keep the most recent months and days.
+      const sorted = [...res.data].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+      setOrders(sorted);
+      setError('');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not load sales data. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -28,7 +33,7 @@ function AdminSalesReport() {
       if (o.status === 'CANCELLED') return;
       const d = new Date(o.createdAt || Date.now());
       const key = `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
-      map[key] = (map[key] || 0) + (o.totalAmount || 0);
+      map[key] = (map[key] || 0) + (Number(o.totalAmount) || 0);
     });
     return Object.entries(map).slice(-6).map(([label, value]) => ({ label, value }));
   };
@@ -39,14 +44,14 @@ function AdminSalesReport() {
       if (o.status === 'CANCELLED') return;
       const d = new Date(o.createdAt || Date.now());
       const key = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      map[key] = (map[key] || 0) + (o.totalAmount || 0);
+      map[key] = (map[key] || 0) + (Number(o.totalAmount) || 0);
     });
     return Object.entries(map).slice(-10).map(([label, value]) => ({ label, value }));
   };
 
   const totalRevenue = orders
     .filter(o => o.status !== 'CANCELLED')
-    .reduce((s, o) => s + (o.totalAmount || 0), 0);
+    .reduce((s, o) => s + (Number(o.totalAmount) || 0), 0);
 
   const totalOrders = orders.filter(o => o.status !== 'CANCELLED').length;
   const avgOrder = totalOrders > 0 ? Math.round(totalRevenue / totalOrders) : 0;
@@ -87,6 +92,13 @@ function AdminSalesReport() {
           <p style={styles.sub}>Overview of KickVault revenue & performance</p>
         </div>
       </div>
+
+      {error && (
+        <div role="alert" style={{
+          padding: '14px 20px', borderRadius: '16px', background: '#fee2e2',
+          border: '1px solid #fca5a5', color: '#991b1b', fontWeight: '600', fontSize: '14px',
+        }}>⚠️ {error}</div>
+      )}
 
       {/* Summary cards */}
       <div style={styles.summaryGrid}>
@@ -198,18 +210,6 @@ function AdminSalesReport() {
     </div>
   );
 }
-
-// Mock orders with dates for chart rendering
-const mockOrders = [
-  { id: 101, totalAmount: 24990, status: 'DELIVERED', createdAt: '2024-04-10', orderItems: [{ product: { name: 'Nike Air Max 270' }, quantity: 2 }] },
-  { id: 102, totalAmount: 35990, status: 'DELIVERED', createdAt: '2024-04-22', orderItems: [{ product: { name: 'Adidas Ultraboost' }, quantity: 1 }] },
-  { id: 103, totalAmount: 12990, status: 'PENDING', createdAt: '2024-05-05', orderItems: [] },
-  { id: 104, totalAmount: 15990, status: 'SHIPPED', createdAt: '2024-05-18', orderItems: [{ product: { name: 'Nike Air Max 270' }, quantity: 1 }] },
-  { id: 105, totalAmount: 8990, status: 'CANCELLED', createdAt: '2024-05-20', orderItems: [] },
-  { id: 106, totalAmount: 22990, status: 'DELIVERED', createdAt: '2024-06-02', orderItems: [{ product: { name: 'Puma Suede Classic' }, quantity: 2 }] },
-  { id: 107, totalAmount: 18500, status: 'PROCESSING', createdAt: '2024-06-08', orderItems: [{ product: { name: 'Nike Air Max 270' }, quantity: 1 }] },
-  { id: 108, totalAmount: 41990, status: 'DELIVERED', createdAt: '2024-06-11', orderItems: [{ product: { name: 'Adidas Ultraboost' }, quantity: 1 }] },
-];
 
 const styles = {
   container: { display: 'flex', flexDirection: 'column', gap: '20px' },
