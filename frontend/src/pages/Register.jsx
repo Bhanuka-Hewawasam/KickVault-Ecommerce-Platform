@@ -9,6 +9,7 @@ function Register() {
     password: '',
     phone: '',
   });
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -19,8 +20,18 @@ function Register() {
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
+
+    if (formData.password.length < 6) {
+      setError('Password must be at least 6 characters.');
+      return;
+    }
+    if (formData.password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await API.post('/auth/register', formData);
       localStorage.setItem('token', res.data.token);
@@ -79,7 +90,22 @@ function Register() {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="Create a password"
+                placeholder="At least 6 characters"
+                minLength={6}
+                autoComplete="new-password"
+                required
+              />
+            </label>
+
+            <label className="field">
+              <span>Confirm Password</span>
+              <input
+                type="password"
+                name="confirmPassword"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Type the password again"
+                autoComplete="new-password"
                 required
               />
             </label>
