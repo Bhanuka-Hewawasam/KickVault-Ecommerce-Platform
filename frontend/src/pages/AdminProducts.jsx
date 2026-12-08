@@ -20,23 +20,23 @@ function AdminProducts() {
   const [toast, setToast] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(null);
 
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3000);
+  };
+
   const fetchProducts = async () => {
     try {
       const res = await API.get('/products');
       setProducts(res.data);
-    } catch {
-      setProducts(mockProducts);
+    } catch (err) {
+      showToast(`❌ ${err.response?.data?.message || 'Could not load products'}`);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => { fetchProducts(); }, []);
-
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 3000);
-  };
 
   const openAdd = () => {
     setEditProduct(null);
@@ -297,14 +297,6 @@ function AdminProducts() {
     </div>
   );
 }
-
-const mockProducts = [
-  { id: 1, name: 'Nike Air Max 270', brand: 'Nike', category: 'Running', price: 24990, stock: 2, imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=60', availableSizes: '40,41,42' },
-  { id: 2, name: 'Adidas Ultraboost 22', brand: 'Adidas', category: 'Sports', price: 35990, stock: 8, imageUrl: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=60', availableSizes: '41,42,43' },
-  { id: 3, name: 'Puma Suede Classic', brand: 'Puma', category: 'Casual', price: 12990, stock: 1, imageUrl: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=60', availableSizes: '39,40' },
-  { id: 4, name: 'New Balance 574', brand: 'New Balance', category: 'Casual', price: 15990, stock: 14, imageUrl: '', availableSizes: '42,44' },
-  { id: 5, name: 'Converse Chuck 70', brand: 'Converse', category: 'Casual', price: 10990, stock: 3, imageUrl: '', availableSizes: '38,39,40' },
-];
 
 const styles = {
   container: { display: 'flex', flexDirection: 'column', gap: '20px', position: 'relative' },

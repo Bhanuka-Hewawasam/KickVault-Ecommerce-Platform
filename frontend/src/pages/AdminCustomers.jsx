@@ -14,8 +14,9 @@ function AdminCustomers() {
       const res = await API.get('/users/all');
       const custs = res.data.filter(u => u.role === 'CUSTOMER');
       setCustomers(custs);
-    } catch {
-      setCustomers(mockCustomers);
+    } catch (err) {
+      setToast(`❌ ${err.response?.data?.message || 'Could not load customers'}`);
+      setTimeout(() => setToast(''), 3000);
     } finally {
       setLoading(false);
     }
@@ -28,8 +29,10 @@ function AdminCustomers() {
     try {
       const res = await API.get(`/orders/user/${customer.id}`);
       setOrders(res.data);
-    } catch {
-      setOrders(mockOrders.filter((_, i) => i % 2 === (customer.id % 2)));
+    } catch (err) {
+      setOrders([]);
+      setToast(`❌ ${err.response?.data?.message || 'Could not load order history'}`);
+      setTimeout(() => setToast(''), 3000);
     }
   };
 
@@ -204,17 +207,6 @@ const avatarColor = (email = '') => {
   const colors = ['#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
   return colors[email.charCodeAt(0) % colors.length];
 };
-
-const mockCustomers = [
-  { id: 1, fullName: 'John Silva', email: 'john@gmail.com', phone: '0771234567', role: 'CUSTOMER', blocked: false, createdAt: '2024-01-15' },
-  { id: 2, fullName: 'Sara Fernando', email: 'sara@gmail.com', phone: '0712345678', role: 'CUSTOMER', blocked: false, createdAt: '2024-02-20' },
-  { id: 3, fullName: 'Mike Perera', email: 'mike@gmail.com', phone: null, role: 'CUSTOMER', blocked: true, createdAt: '2024-03-10' },
-  { id: 4, fullName: 'Amy Jayasinghe', email: 'amy@gmail.com', phone: '0761234567', role: 'CUSTOMER', blocked: false, createdAt: '2024-04-05' },
-];
-const mockOrders = [
-  { id: 101, totalAmount: 24990, status: 'DELIVERED', createdAt: '2024-06-01' },
-  { id: 103, totalAmount: 12990, status: 'PENDING', createdAt: '2024-06-08' },
-];
 
 const styles = {
   container: { display: 'flex', flexDirection: 'column', gap: '20px', position: 'relative' },

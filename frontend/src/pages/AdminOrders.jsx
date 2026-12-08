@@ -23,23 +23,23 @@ function AdminOrders() {
   const [expandedOrder, setExpandedOrder] = useState(null);
   const [updatingId, setUpdatingId] = useState(null);
 
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3000);
+  };
+
   const fetchOrders = async () => {
     try {
       const res = await API.get('/orders/all');
       setOrders(res.data);
-    } catch {
-      setOrders(mockOrders);
+    } catch (err) {
+      showToast(`❌ ${err.response?.data?.message || 'Could not load orders'}`);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => { fetchOrders(); }, []);
-
-  const showToast = (msg) => {
-    setToast(msg);
-    setTimeout(() => setToast(''), 3000);
-  };
 
  const updateStatus = async (orderId, newStatus) => {
    setUpdatingId(orderId);
@@ -236,14 +236,6 @@ function AdminOrders() {
     </div>
   );
 }
-
-const mockOrders = [
-  { id: 101, userEmail: 'john@gmail.com', totalAmount: 24990, status: 'DELIVERED', createdAt: '2024-06-01', orderItems: [{ product: { name: 'Nike Air Max 270', price: 24990 }, quantity: 1 }] },
-  { id: 102, userEmail: 'sara@gmail.com', totalAmount: 35990, status: 'PROCESSING', createdAt: '2024-06-05', orderItems: [] },
-  { id: 103, userEmail: 'mike@gmail.com', totalAmount: 12990, status: 'PENDING', createdAt: '2024-06-08', orderItems: [] },
-  { id: 104, userEmail: 'amy@gmail.com', totalAmount: 15990, status: 'SHIPPED', createdAt: '2024-06-10', orderItems: [] },
-  { id: 105, userEmail: 'dan@gmail.com', totalAmount: 8990, status: 'CANCELLED', createdAt: '2024-06-11', orderItems: [] },
-];
 
 const styles = {
   container: { display: 'flex', flexDirection: 'column', gap: '20px', position: 'relative' },
