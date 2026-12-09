@@ -18,6 +18,18 @@ public class ProductService {
         return productRepository.findByActiveTrue();
     }
 
+    /** Admin view: active and hidden products, newest first. */
+    public List<Product> getAllProductsIncludingHidden() {
+        return productRepository.findAllByOrderByIdDesc();
+    }
+
+    public Optional<Product> restoreProduct(Long id) {
+        return productRepository.findById(id).map(product -> {
+            product.setActive(true);
+            return productRepository.save(product);
+        });
+    }
+
     public Optional<Product> getProductById(Long id) {
         return productRepository.findById(id);
     }
