@@ -116,6 +116,11 @@ public class OrderService {
         if (current == Order.OrderStatus.CANCELLED || current == Order.OrderStatus.DELIVERED) {
             throw new IllegalStateException("Order #" + orderId + " is already " + current + " and cannot be changed");
         }
+        // Orders only move forward (PENDING -> CONFIRMED -> SHIPPED -> DELIVERED),
+        // or get cancelled. Going back, e.g. SHIPPED -> PENDING, is not allowed.
+        if (status != Order.OrderStatus.CANCELLED && status.ordinal() < current.ordinal()) {
+            throw new IllegalStateException("Order #" + orderId + " cannot go back from " + current + " to " + status);
+        }
 
         // Put the items back into stock when an order is cancelled.
         if (status == Order.OrderStatus.CANCELLED) {

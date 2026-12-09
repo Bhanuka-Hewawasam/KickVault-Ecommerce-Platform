@@ -159,4 +159,29 @@ class OrderServiceTest {
                 .isInstanceOf(IllegalStateException.class);
         verify(orderRepository, never()).save(any());
     }
+
+    @Test
+    void shippedOrderCannotGoBackToPending() {
+        Order order = new Order();
+        order.setId(100L);
+        order.setStatus(Order.OrderStatus.SHIPPED);
+        when(orderRepository.findById(100L)).thenReturn(Optional.of(order));
+
+        assertThatThrownBy(() -> orderService.updateStatus(100L, Order.OrderStatus.PENDING))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("cannot go back");
+        verify(orderRepository, never()).save(any());
+    }
+
+    @Test
+    void orderCanMoveForward() {
+        Order order = new Order();
+        order.setId(100L);
+        order.setStatus(Order.OrderStatus.CONFIRMED);
+        when(orderRepository.findById(100L)).thenReturn(Optional.of(order));
+        when(orderRepository.save(any(Order.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        assertThat(orderService.updateStatus(100L, Order.OrderStatus.SHIPPED).getStatus())
+                .isEqualTo(Order.OrderStatus.SHIPPED);
+    }
 }
