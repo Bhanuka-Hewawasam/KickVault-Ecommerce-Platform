@@ -7,6 +7,7 @@ function Shop() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
+  const [sortBy, setSortBy] = useState('newest');
   const [cartMsg, setCartMsg] = useState('');
   const navigate = useNavigate();
 
@@ -143,6 +144,13 @@ function Shop() {
       setTimeout(() => setCartMsg(''), 3000);
     }
   };
+
+  const sortedProducts = [...products].sort((a, b) => {
+    if (sortBy === 'price-asc') return Number(a.price) - Number(b.price);
+    if (sortBy === 'price-desc') return Number(b.price) - Number(a.price);
+    if (sortBy === 'name') return (a.name || '').localeCompare(b.name || '');
+    return (b.id || 0) - (a.id || 0);
+  });
 
   const handleLogout = () => {
     localStorage.clear();
@@ -1051,11 +1059,29 @@ function Shop() {
               }}>Drops</span>
             </h2>
           </div>
-          <span style={{
-            fontSize: '14px', color: '#64748b', fontWeight: '600',
-          }}>
-            Showing {products.length} assets
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <span style={{
+              fontSize: '14px', color: '#64748b', fontWeight: '600',
+            }}>
+              Showing {products.length} assets
+            </span>
+            <select
+              value={sortBy}
+              onChange={e => setSortBy(e.target.value)}
+              aria-label="Sort products"
+              style={{
+                background: 'rgba(255,255,255,0.04)', color: '#e2e8f0',
+                border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px',
+                padding: '10px 14px', fontSize: '14px', fontWeight: '600',
+                fontFamily: 'inherit', cursor: 'pointer',
+              }}
+            >
+              <option value="newest" style={{ color: '#0f172a' }}>Newest first</option>
+              <option value="price-asc" style={{ color: '#0f172a' }}>Price: low to high</option>
+              <option value="price-desc" style={{ color: '#0f172a' }}>Price: high to low</option>
+              <option value="name" style={{ color: '#0f172a' }}>Name A–Z</option>
+            </select>
+          </div>
         </div>
 
         {loading ? (
@@ -1089,7 +1115,7 @@ function Shop() {
             gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
             gap: '30px',
           }}>
-            {products.map((product, index) => (
+            {sortedProducts.map((product, index) => (
               <article
                 key={product.id}
                 ref={el => cardRefs.current[index] = el}
