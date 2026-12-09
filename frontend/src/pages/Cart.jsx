@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from '../services/api';
+import { formatCardNumber, formatExpiry, validateCard } from '../utils/card';
 
 function Cart() {
   const [cartItems, setCartItems] = useState([]);
@@ -9,6 +10,7 @@ function Cart() {
   const [orderError, setOrderError] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
   const [placing, setPlacing] = useState(false);
+  const [cardError, setCardError] = useState('');
   const navigate = useNavigate();
 
   const userId = localStorage.getItem('userId');
@@ -62,11 +64,22 @@ function Cart() {
   };
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name } = e.target;
+    let { value } = e.target;
+    if (name === 'cardNumber') value = formatCardNumber(value);
+    if (name === 'expiry') value = formatExpiry(value);
+    if (name === 'cvv') value = value.replace(/\D/g, '').slice(0, 3);
+    setCardError('');
+    setForm({ ...form, [name]: value });
   };
 
   const handleConfirmOrder = async (e) => {
     e.preventDefault();
+    const problem = validateCard(form);
+    if (problem) {
+      setCardError(problem);
+      return;
+    }
     setPlacing(true);
     try {
       await API.post('/orders/place', {
@@ -186,6 +199,7 @@ function Cart() {
           <div className="modal-card glass-card" onClick={(e) => e.stopPropagation()}>
             <h3>Checkout</h3>
             <form onSubmit={handleConfirmOrder} className="form-stack">
+              {cardError && <div className="alert alert-error">{cardError}</div>}
               <label className="field">
                 <span>Shipping Address</span>
                 <input
@@ -218,6 +232,8 @@ function Cart() {
                   value={form.cardNumber}
                   onChange={handleChange}
                   placeholder="1234 5678 9012 3456"
+                  inputMode="numeric"
+                  autoComplete="cc-number"
                   maxLength={19}
                   required
                 />
@@ -244,6 +260,8 @@ function Cart() {
                     value={form.cvv}
                     onChange={handleChange}
                     placeholder="123"
+                    inputMode="numeric"
+                    autoComplete="cc-csc"
                     maxLength={3}
                     required
                   />
