@@ -19,6 +19,7 @@ function AdminProducts() {
   const [search, setSearch] = useState('');
   const [toast, setToast] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(null);
+  const [showHidden, setShowHidden] = useState(false);
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -27,7 +28,8 @@ function AdminProducts() {
 
   const fetchProducts = useCallback(async () => {
     try {
-      const res = await API.get('/products');
+      // Admin list includes deleted (hidden) products so they can be restored.
+      const res = await API.get('/admin/products');
       setProducts(res.data);
     } catch (err) {
       showToast(`❌ ${err.response?.data?.message || 'Could not load products'}`);
@@ -106,15 +108,29 @@ function AdminProducts() {
   const handleDelete = async (id) => {
     try {
       await API.delete(`/products/${id}`);
-      setProducts(prev => prev.filter(p => p.id !== id));
-      showToast('🗑️ Product deleted!');
+      setProducts(prev => prev.map(p => (p.id === id ? { ...p, active: false } : p)));
+      showToast('🗑️ Product hidden from the shop');
     } catch (err) {
       showToast(`❌ ${err.response?.data?.message || 'Could not delete product'}`);
     }
     setConfirmDelete(null);
   };
 
-  const filtered = products.filter(p =>
+  const handleRestore = async (id) => {
+    try {
+      const res = await API.put(`/admin/products/${id}/restore`);
+      setProducts(prev => prev.map(p => (p.id === id ? res.data : p)));
+      showToast('✅ Product restored');
+    } catch (err) {
+      showToast(`❌ ${err.response?.data?.message || 'Could not restore product'}`);
+    }
+  };
+
+  const isHidden = (p) => p.active === false;
+  const activeCount = products.filter(p => !isHidden(p)).length;
+  const hiddenCount = products.length - activeCount;
+
+  const filtered = products.filter(p => showHidden || !isHidden(p)).filter(p =>
     p.name?.toLowerCase().includes(search.toLowerCase()) ||
     p.brand?.toLowerCase().includes(search.toLowerCase()) ||
     p.category?.toLowerCase().includes(search.toLowerCase())
@@ -128,7 +144,9 @@ function AdminProducts() {
       <div style={styles.header}>
         <div>
           <h2 style={styles.title}>Product Management</h2>
-          <p style={styles.sub}>{products.length} products total</p>
+          <p style={styles.sub}>
+            {activeCount} in shop{hiddenCount > 0 ? ` · ${hiddenCount} hidden` : ''}
+          </p>
         </div>
         <button onClick={openAdd} style={styles.addBtn}>+ Add Product</button>
       </div>
@@ -143,6 +161,10 @@ function AdminProducts() {
           onChange={e => setSearch(e.target.value)}
         />
       </div>
+      <label style={styles.hiddenToggle}>
+        <input type="checkbox" checked={showHidden} onChange={e => setShowHidden(e.target.checked)} />
+        Show hidden products
+      </label>
 
       {/* Table */}
       {loading ? (
@@ -159,14 +181,17 @@ function AdminProducts() {
             </thead>
             <tbody>
               {filtered.map((p, i) => (
-                <tr key={p.id} style={i % 2 === 0 ? styles.trEven : styles.tr}>
+                <tr key={p.id} style={{ ...(i % 2 === 0 ? styles.trEven : styles.tr), ...(isHidden(p) ? { opacity: 0.6 } : {}) }}>
                   <td style={styles.td}>
                     {p.imageUrl
                       ? <img src={p.imageUrl} alt={p.name} style={styles.thumb} />
                       : <div style={styles.thumbPlaceholder}>👟</div>
                     }
                   </td>
-                  <td style={{ ...styles.td, fontWeight: '700', color: '#0f172a' }}>{p.name}</td>
+                  <td style={{ ...styles.td, fontWeight: '700', color: '#0f172a' }}>
+                    {p.name}
+                    {isHidden(p) && <span style={styles.hiddenBadge}>Hidden</span>}
+                  </td>
                   <td style={styles.td}>{p.brand || '—'}</td>
                   <td style={styles.td}>
                     <span style={styles.categoryBadge}>{p.category || '—'}</span>
@@ -186,7 +211,9 @@ function AdminProducts() {
                   <td style={styles.td}>
                     <div style={styles.actionBtns}>
                       <button onClick={() => openEdit(p)} style={styles.editBtn}>✏️ Edit</button>
-                      <button onClick={() => setConfirmDelete(p)} style={styles.deleteBtn}>🗑️</button>
+                      {isHidden(p)
+                        ? <button onClick={() => handleRestore(p.id)} style={styles.editBtn}>↩ Restore</button>
+                        : <button onClick={() => setConfirmDelete(p)} style={styles.deleteBtn}>🗑️</button>}
                     </div>
                   </td>
                 </tr>
@@ -206,7 +233,7 @@ function AdminProducts() {
             <div style={{ fontSize: '40px', marginBottom: '12px' }}>⚠️</div>
             <h3 style={{ margin: '0 0 8px', color: '#0f172a' }}>Delete Product?</h3>
             <p style={{ color: '#64748b', margin: '0 0 24px' }}>
-              "{confirmDelete.name}" will be permanently deleted.
+              "{confirmDelete.name}" will be hidden from the shop. You can restore it later.
             </p>
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
               <button onClick={() => setConfirmDelete(null)} style={styles.cancelBtn}>Cancel</button>
@@ -299,6 +326,8 @@ function AdminProducts() {
 }
 
 const styles = {
+  hiddenToggle: { display: 'inline-flex', alignItems: 'center', gap: '8px', margin: '0 0 16px', fontSize: '14px', color: '#475569', cursor: 'pointer' },
+  hiddenBadge: { marginLeft: '8px', padding: '2px 8px', borderRadius: '999px', background: '#e2e8f0', color: '#475569', fontSize: '11px', fontWeight: '700' },
   container: { display: 'flex', flexDirection: 'column', gap: '20px', position: 'relative' },
   toast: {
     position: 'fixed', top: '24px', right: '28px', zIndex: 100,
