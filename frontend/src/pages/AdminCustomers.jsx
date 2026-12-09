@@ -59,7 +59,7 @@ function AdminCustomers() {
     const map = {
       DELIVERED: { color: '#059669', bg: '#d1fae5' },
       PENDING: { color: '#d97706', bg: '#fef3c7' },
-      PROCESSING: { color: '#2563eb', bg: '#dbeafe' },
+      CONFIRMED: { color: '#2563eb', bg: '#dbeafe' },
       SHIPPED: { color: '#7c3aed', bg: '#ede9fe' },
       CANCELLED: { color: '#dc2626', bg: '#fee2e2' },
     };

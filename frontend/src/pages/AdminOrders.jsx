@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import API from '../services/api';
 
-const STATUS_OPTIONS = ['PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
+const STATUS_OPTIONS = ['PENDING', 'CONFIRMED', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
 
 const statusStyle = (status) => {
   const map = {
     PENDING:    { color: '#d97706', bg: '#fef3c7', border: '#fcd34d' },
-    PROCESSING: { color: '#2563eb', bg: '#dbeafe', border: '#93c5fd' },
+    CONFIRMED:  { color: '#2563eb', bg: '#dbeafe', border: '#93c5fd' },
     SHIPPED:    { color: '#7c3aed', bg: '#ede9fe', border: '#c4b5fd' },
     DELIVERED:  { color: '#059669', bg: '#d1fae5', border: '#6ee7b7' },
     CANCELLED:  { color: '#dc2626', bg: '#fee2e2', border: '#fca5a5' },

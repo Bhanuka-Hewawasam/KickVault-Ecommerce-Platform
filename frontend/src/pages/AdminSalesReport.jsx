@@ -186,7 +186,7 @@ function AdminSalesReport() {
           <div style={styles.statusBreakdown}>
             {Object.entries(statusCount).map(([status, count], i) => {
               const colors = {
-                DELIVERED: '#059669', PROCESSING: '#2563eb',
+                DELIVERED: '#059669', CONFIRMED: '#2563eb',
                 PENDING: '#d97706', SHIPPED: '#7c3aed', CANCELLED: '#dc2626',
               };
               const pct = Math.round((count / orders.length) * 100);
