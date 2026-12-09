@@ -6,11 +6,14 @@ A full-stack e-commerce web application (SmartShop) with a **React + Vite** fron
 
 - User registration, login (JWT) and Google OAuth2 sign-in
 - Forgot password flow
-- Product browsing, search and category filters
+- Product browsing, search, category filters and sorting
 - Product detail pages
-- Shopping cart and order placement
-- My Orders page for customers
-- Admin panel: dashboard, products, orders, customers and sales report
+- Shopping cart with quantity updates and stock checks
+- Checkout with card detail validation (no real payment is taken)
+- My Orders page, with cancelling while an order is still pending
+- Admin panel: live dashboard stats, products (with hide/restore), orders,
+  customers (block/unblock) and sales report
+- Order status flow: PENDING → CONFIRMED → SHIPPED → DELIVERED, or CANCELLED
 
 ## Tech Stack
 
@@ -64,10 +67,18 @@ These unit tests use Mockito and do not need a database. GitHub Actions runs the
 
 ## API Overview
 
-| Endpoint | Description |
-|----------|-------------|
-| `/api/auth/login`, `/api/auth/register` | Authentication |
-| `/api/products`, `/api/products/search?name=`, `/api/products/category/{c}` | Products |
-| `/api/cart`, `/api/cart/add`, `/api/cart/remove/{id}` | Cart |
-| `/api/orders` | Orders |
-| `/api/users` | User management |
+| Endpoint | Access | Description |
+|----------|--------|-------------|
+| `POST /api/auth/register`, `POST /api/auth/login` | Public | Create an account, sign in (returns a JWT). Admins confirm an emailed code with `POST /api/auth/verify-admin-otp` |
+| `POST /api/auth/forgot-password`, `POST /api/auth/reset-password` | Public | Password reset with an emailed OTP |
+| `GET /api/products`, `/api/products/{id}`, `/api/products/search?name=`, `/api/products/category/{c}` | Public | Active products only |
+| `POST`, `PUT`, `DELETE /api/products/{id}` | Admin | Create, update, hide a product |
+| `GET /api/cart/{userId}`, `POST /api/cart/add`, `PUT /api/cart/update/{itemId}`, `DELETE /api/cart/remove/{itemId}` | Owner | Cart |
+| `POST /api/orders/place`, `GET /api/orders/user/{userId}`, `PUT /api/orders/{id}/cancel` | Owner | Place, list and cancel orders |
+| `GET /api/orders/all`, `PUT /api/orders/status/{id}` | Admin | All orders, change status (forward only) |
+| `GET`, `PUT /api/users/{id}`, `PUT /api/users/{id}/password` | Owner | Profile and password |
+| `GET /api/users/all`, `PUT /api/users/{id}/block` | Admin | Customers, block or unblock |
+| `GET /api/admin/stats` | Admin | Dashboard numbers |
+| `GET /api/admin/products`, `PUT /api/admin/products/{id}/restore` | Admin | Hidden products and restore |
+
+"Owner" means the signed-in user for that id, or an admin. Errors are returned as JSON with a `message` field.
