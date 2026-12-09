@@ -3,6 +3,16 @@ import API from '../services/api';
 
 const STATUS_OPTIONS = ['PENDING', 'CONFIRMED', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
 
+const FLOW = ['PENDING', 'CONFIRMED', 'SHIPPED', 'DELIVERED'];
+const FINAL_STATUSES = ['DELIVERED', 'CANCELLED'];
+
+// Statuses an order can be moved to from its current status (same rule as the backend).
+const allowedStatuses = (current) => {
+  if (FINAL_STATUSES.includes(current)) return [current];
+  const index = FLOW.indexOf(current);
+  return [...FLOW.slice(Math.max(index, 0)), 'CANCELLED'];
+};
+
 const statusStyle = (status) => {
   const map = {
     PENDING:    { color: '#d97706', bg: '#fef3c7', border: '#fcd34d' },
@@ -42,6 +52,9 @@ function AdminOrders() {
   useEffect(() => { fetchOrders(); }, [fetchOrders]);
 
  const updateStatus = async (orderId, newStatus) => {
+   if (newStatus === 'CANCELLED' && !window.confirm(`Cancel order #${orderId}? Stock will be returned and this cannot be undone.`)) {
+     return;
+   }
    setUpdatingId(orderId);
    try {
     await API.put(`/orders/status/${orderId}`, { status: newStatus });
@@ -183,10 +196,11 @@ function AdminOrders() {
                     <select
                       value={order.status}
                       onChange={e => updateStatus(order.id, e.target.value)}
-                      disabled={updatingId === order.id}
+                      disabled={updatingId === order.id || FINAL_STATUSES.includes(order.status)}
+                      title={FINAL_STATUSES.includes(order.status) ? 'This order can no longer be changed' : undefined}
                       style={styles.statusSelect}
                     >
-                      {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
+                      {allowedStatuses(order.status).map(s => <option key={s} value={s}>{s}</option>)}
                     </select>
                     <button onClick={() => printInvoice(order)} style={styles.printBtn} title="Print Invoice">🖨️</button>
                     <button
