@@ -22,6 +22,12 @@ public class ProductService {
         return productRepository.findById(id);
     }
 
+    /** Same as getProductById, but hidden (deleted) products are treated as missing. */
+    public Optional<Product> getActiveProductById(Long id) {
+        return productRepository.findById(id)
+                .filter(p -> Boolean.TRUE.equals(p.getActive()));
+    }
+
     public List<Product> getProductsByCategory(String category) {
         return productRepository.findByCategoryIgnoreCaseAndActiveTrue(category);
     }
