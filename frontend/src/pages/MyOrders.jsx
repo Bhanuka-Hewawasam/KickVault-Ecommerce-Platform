@@ -103,7 +103,7 @@ function MyOrders() {
   const activeCount = orders.filter((o) => o.status !== 'DELIVERED' && o.status !== 'CANCELLED').length;
 
   return (
-    <main style={{
+    <main className="kv-page" style={{
       backgroundColor: '#050508',
       minHeight: '100vh',
       fontFamily: "'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif",
