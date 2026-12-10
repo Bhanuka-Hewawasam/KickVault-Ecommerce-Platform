@@ -48,7 +48,7 @@ function AdminPanel() {
   };
 
   return (
-    <div style={styles.root}>
+    <div className="kv-admin" style={styles.root}>
       {/* Sidebar */}
       <aside style={{ ...styles.sidebar, width: sidebarOpen ? '240px' : '70px' }}>
         {/* Brand */}
