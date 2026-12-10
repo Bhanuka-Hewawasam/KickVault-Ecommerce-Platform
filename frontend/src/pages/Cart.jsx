@@ -106,7 +106,7 @@ function Cart() {
   };
 
   return (
-    <main className="shop-page cart-page">
+    <main className="kv-page shop-page cart-page">
       <nav className="top-nav">
         <div className="nav-brand">
           <div className="brand-icon">🛒</div>
