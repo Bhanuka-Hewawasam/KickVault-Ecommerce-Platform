@@ -1,0 +1,122 @@
+/* KickVault editorial refresh — Day 01
+   Palette: warm porcelain, graphite and restrained olive.
+   This file is intentionally additive: existing data flows and component logic stay untouched. */
+:root {
+  --kv-paper:#f5f3ed; --kv-surface:#fffefa; --kv-ink:#20231f;
+  --kv-muted:#777b70; --kv-line:#e5e2d9; --kv-accent:#68745a;
+  --kv-accent-dark:#4f5b43; --kv-soft:#ecefe7;
+  --kv-shadow:0 18px 55px rgba(32,35,31,.08);
+}
+html { scroll-behavior:smooth; }
+body { background:var(--kv-paper)!important; color:var(--kv-ink)!important; }
+.kv-page { min-height:100vh; background:var(--kv-paper)!important; color:var(--kv-ink)!important; font-family:Inter,system-ui,sans-serif!important; }
+.kv-page h1,.kv-page h2,.kv-page h3,.kv-page h4 { color:inherit; letter-spacing:-.045em; }
+.kv-page button,.kv-page input,.kv-page textarea,.kv-page select { font:inherit; }
+.kv-page button { transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.kv-page button:hover:not(:disabled) { transform:translateY(-2px); }
+.kv-page a { text-decoration:none; }
+.kv-page :focus-visible { outline:3px solid rgba(104,116,90,.35); outline-offset:3px; }
+
+/* Shared navigation, controls and surfaces */
+.kv-page .top-nav,.kv-page .nav-desktop {
+  background:rgba(255,254,250,.92)!important; color:var(--kv-ink)!important;
+  border:1px solid var(--kv-line)!important; border-radius:20px!important;
+  box-shadow:0 8px 30px rgba(32,35,31,.05)!important; backdrop-filter:blur(18px);
+}
+.kv-page .nav-brand h1,.kv-page .nav-brand span { color:var(--kv-ink)!important; }
+.kv-page .brand-icon,.kv-page .brand-mark { background:var(--kv-soft)!important; color:var(--kv-accent-dark)!important; box-shadow:none!important; }
+.kv-page .primary-btn,.kv-page .light-btn,.kv-page .btn-glow-v2,.kv-page .chip.active {
+  background:var(--kv-accent)!important; color:#fff!important; border:1px solid var(--kv-accent)!important;
+  box-shadow:0 8px 20px rgba(104,116,90,.18)!important;
+}
+.kv-page .outline-btn,.kv-page .nav-btn { border-color:var(--kv-line)!important; color:var(--kv-ink)!important; }
+.kv-page .glass-card,.kv-page .glass-premium,.kv-page .auth-card,.kv-page .summary-card,
+.kv-page .modal-card,.kv-page .ultra-card,.kv-page .product-card,.kv-page .cart-item-card {
+  background:var(--kv-surface)!important; color:var(--kv-ink)!important;
+  border:1px solid var(--kv-line)!important; box-shadow:var(--kv-shadow)!important;
+}
+.kv-page .muted,.kv-page .hero-section p,.kv-page .cart-hero p,
+.kv-page .product-body p,.kv-page .cart-info p { color:var(--kv-muted)!important; }
+.kv-page .field input,.kv-page .field textarea,.kv-page .search-box input,
+.kv-page input,.kv-page textarea,.kv-page select {
+  background:#fff!important; color:var(--kv-ink)!important; border:1px solid var(--kv-line)!important;
+  border-radius:12px!important; box-shadow:none!important;
+}
+.kv-page .field input:focus,.kv-page input:focus,.kv-page textarea:focus,.kv-page select:focus {
+  border-color:var(--kv-accent)!important; box-shadow:0 0 0 4px rgba(104,116,90,.12)!important;
+}
+.kv-page .eyebrow,.kv-page .eyebrow.dark,.kv-page .floating-badge {
+  background:var(--kv-soft)!important; color:var(--kv-accent-dark)!important; border:1px solid #dfe4d8!important;
+}
+.kv-page .product-meta strong,.kv-page .cart-info span,.kv-page .qty-btn,
+.kv-page .switch-link a { color:var(--kv-accent-dark)!important; }
+.kv-page .chip { background:#fff!important; color:var(--kv-muted)!important; border:1px solid var(--kv-line)!important; }
+.kv-page .product-image,.kv-page .cart-img-box,.kv-page .detail-image { background:#eeece5!important; }
+.kv-page .toast-message,.kv-page .toast-v2 { background:var(--kv-ink)!important; color:#fff!important; }
+.kv-page .hero-card { background:var(--kv-ink)!important; color:#fff!important; box-shadow:none!important; }
+.kv-page .hero-card strong,.kv-page .showcase-grid strong { color:#c8d0bb!important; }
+.kv-page .remove-btn { background:#f7e9e5!important; color:#a34d3d!important; }
+.kv-page .stock.good,.kv-page .status-delivered { background:#e8eee3!important; color:#526546!important; }
+.kv-page .status-confirmed,.kv-page .status-shipped { background:#ecefe7!important; color:#526546!important; }
+
+/* Shop: editorial product discovery */
+.kv-shop { background:var(--kv-paper)!important; color:var(--kv-ink)!important; }
+.kv-shop .hero-section { max-width:1440px!important; border-radius:28px!important; background:#e9e9df!important; box-shadow:none!important; }
+.kv-shop .hero-title { color:var(--kv-ink)!important; letter-spacing:-.065em!important; }
+.kv-shop .hero-section:before { background:radial-gradient(circle,rgba(104,116,90,.16),transparent 68%)!important; }
+.kv-shop .products-grid { gap:22px!important; }
+.kv-shop .ultra-card { border-radius:22px!important; overflow:hidden; }
+.kv-shop .card-image { background:#eeece5!important; }
+.kv-shop .card-overlay { background:linear-gradient(180deg,transparent 35%,rgba(32,35,31,.68))!important; }
+.kv-shop .footer-grid { border-color:var(--kv-line)!important; }
+.kv-shop .footer-link-v2 { color:var(--kv-muted)!important; }
+.kv-shop .footer-link-v2:hover { color:var(--kv-accent-dark)!important; }
+
+/* Product, cart and order detail */
+.kv-page .detail-layout { gap:36px!important; }
+.kv-page .detail-image { border-radius:24px!important; }
+.kv-page .detail-info { border:1px solid var(--kv-line)!important; background:var(--kv-surface)!important; }
+.kv-page .qty-control { background:#f0efe9!important; border-color:var(--kv-line)!important; }
+.kv-page .qty-btn { background:#fff!important; border-color:var(--kv-line)!important; }
+.kv-page .summary-card { border-radius:22px!important; }
+.kv-page .order-card { border:1px solid var(--kv-line)!important; background:var(--kv-surface)!important; }
+
+/* Authentication: calm split-panel look */
+.kv-page.auth-page { background:var(--kv-paper)!important; }
+.kv-page .auth-showcase { color:var(--kv-ink)!important; }
+.kv-page .auth-showcase h1 { color:var(--kv-ink)!important; }
+.kv-page .auth-showcase p { color:var(--kv-muted)!important; }
+.kv-page .auth-showcase .eyebrow { color:var(--kv-accent-dark)!important; }
+.kv-page .showcase-grid div,.kv-page .timeline-list span {
+  background:var(--kv-soft)!important; border:1px solid var(--kv-line)!important; color:var(--kv-ink)!important;
+}
+.kv-page .showcase-grid span { color:var(--kv-muted)!important; }
+
+/* Admin workspace */
+.kv-admin { min-height:100vh; background:var(--kv-paper)!important; color:var(--kv-ink)!important; }
+.kv-admin aside,.kv-admin nav { border-color:var(--kv-line)!important; }
+.kv-admin button { border-radius:10px; }
+.kv-admin input,.kv-admin select,.kv-admin textarea { background:#fff!important; color:var(--kv-ink)!important; border:1px solid var(--kv-line)!important; border-radius:10px!important; }
+.kv-admin table { border-collapse:separate; border-spacing:0; }
+.kv-admin th { color:var(--kv-muted)!important; background:#f0efe9!important; }
+.kv-admin td { border-color:var(--kv-line)!important; }
+.kv-admin [style*="background: #0f172a"],.kv-admin [style*="backgroundColor: '#0f172a'"] { background:var(--kv-ink)!important; }
+
+@media(max-width:760px) {
+  .kv-page { padding-left:14px!important; padding-right:14px!important; }
+  .kv-page .top-nav { position:relative!important; top:auto!important; padding:14px!important; flex-wrap:wrap; }
+  .kv-page .hero-section,.kv-page .cart-hero { padding:26px!important; }
+  .kv-page .product-grid,.kv-page .products-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:12px!important; }
+  .kv-page .product-image { height:190px!important; }
+  .kv-page .cart-layout { grid-template-columns:1fr!important; }
+  .kv-page .cart-item-card { grid-template-columns:76px minmax(0,1fr) auto!important; gap:12px!important; }
+  .kv-page .cart-img-box { width:76px!important; height:76px!important; }
+  .kv-page .auth-card { padding:24px!important; }
+}
+@media(max-width:440px) {
+  .kv-page .product-grid,.kv-page .products-grid { grid-template-columns:1fr!important; }
+  .kv-page .product-image { height:250px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .kv-page *, .kv-page *:before, .kv-page *:after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+}
