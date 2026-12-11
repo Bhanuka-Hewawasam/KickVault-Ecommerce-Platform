@@ -104,6 +104,12 @@ function Shop() {
     } catch (err) { console.error(err); }
   };
 
+  const handleResetFilters = () => {
+    setSearch('');
+    setCategory('');
+    fetchProducts();
+  };
+
   const handleCategory = async (cat) => {
     setCategory(cat);
     try {
@@ -1007,6 +1013,7 @@ function Shop() {
               fontWeight: '800', fontSize: '15px', cursor: 'pointer',
               fontFamily: 'inherit',
             }}>Search</button>
+            <button type="button" className="kv-clear-filters" onClick={handleResetFilters}>Clear</button>
           </div>
 
           {/* Category Chips */}
