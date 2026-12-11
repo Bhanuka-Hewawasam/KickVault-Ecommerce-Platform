@@ -788,7 +788,7 @@ function Shop() {
               padding: '18px 40px', borderRadius: '18px',
               fontWeight: '800', fontSize: '16px', cursor: 'pointer',
               fontFamily: 'inherit', letterSpacing: '0.5px',
-            }}>
+            }} onClick={() => document.getElementById('kv-collection')?.scrollIntoView({ behavior: 'smooth' })}>
               Explore Vault →
             </button>
             <button style={{
