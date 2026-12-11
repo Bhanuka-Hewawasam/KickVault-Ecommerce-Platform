@@ -134,3 +134,32 @@
 @media(prefers-reduced-motion:reduce) {
   .kv-shop .kv-store-hero video,.kv-shop .kv-brand-strip > div { animation:none!important; }
 }
+
+
+/* Final interaction and small-screen polish */
+.kv-discovery-panel .kv-clear-filters {
+  min-height:48px;padding:0 20px;border-radius:999px;
+  background:transparent!important;color:var(--kv-muted)!important;
+  border:1px solid var(--kv-line)!important;font-weight:700;cursor:pointer;
+}
+.kv-discovery-panel .kv-clear-filters:hover {
+  background:var(--kv-soft)!important;color:var(--kv-ink)!important;
+}
+.kv-store-nav .nav-desktop button { min-height:44px; }
+.kv-store-nav .nav-desktop button:focus-visible,
+.kv-discovery-panel button:focus-visible,
+.kv-product-card a:focus-visible,
+.kv-product-card button:focus-visible {
+  outline:3px solid rgba(104,116,90,.45)!important;outline-offset:3px!important;
+}
+@media(max-width:760px) {
+  .kv-store-nav .nav-desktop {
+    display:flex!important;max-width:100%;gap:7px!important;flex-wrap:wrap!important;
+    justify-content:flex-start!important;
+  }
+  .kv-store-nav .nav-desktop button { min-height:38px!important;padding:8px 13px!important;font-size:12px!important; }
+  .kv-store-nav .nav-desktop > div { width:38px!important;height:38px!important; }
+  .kv-discovery-panel > div:first-child { flex-wrap:wrap!important; }
+  .kv-discovery-panel > div:first-child > div { flex:1 1 100%!important; }
+  .kv-discovery-panel > div:first-child > button { flex:1 1 auto!important;min-height:46px!important; }
+}
