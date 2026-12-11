@@ -25,7 +25,6 @@ function Shop() {
   const [visibleCards, setVisibleCards] = useState(new Set());
   const [heroLoaded, setHeroLoaded] = useState(false);
   const [activeFeature, setActiveFeature] = useState(0);
-  const [countdown, setCountdown] = useState({ h: 23, m: 59, s: 59 });
   const cardRefs = useRef([]);
   const heroRef = useRef(null);
 
@@ -55,21 +54,6 @@ function Shop() {
     const interval = setInterval(() => {
       setActiveFeature((prev) => (prev + 1) % 4);
     }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Countdown timer
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCountdown((prev) => {
-        let { h, m, s } = prev;
-        s--;
-        if (s < 0) { s = 59; m--; }
-        if (m < 0) { m = 59; h--; }
-        if (h < 0) { h = 23; m = 59; s = 59; }
-        return { h, m, s };
-      });
-    }, 1000);
     return () => clearInterval(interval);
   }, []);
 
@@ -233,8 +217,6 @@ function Shop() {
     { name: 'CONVERSE', emoji: '★' },
     { name: 'VANS', emoji: '◆' },
   ];
-
-  const pad = (n) => String(n).padStart(2, '0');
 
   return (
     <main className="kv-page kv-shop" style={{
@@ -829,41 +811,6 @@ function Shop() {
           opacity: heroLoaded ? 1 : 0,
           transition: 'all 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s',
         }}>
-          {/* Countdown */}
-          <div style={{
-            background: 'rgba(5,5,8,0.7)', backdropFilter: 'blur(30px)',
-            padding: '30px 35px', borderRadius: '24px',
-            border: '1px solid rgba(255,255,255,0.06)',
-            textAlign: 'center',
-          }}>
-            <span style={{
-              fontSize: '11px', color: '#ff6b00', fontWeight: '800',
-              textTransform: 'uppercase', letterSpacing: '2px',
-            }}>Next Drop In</span>
-            <div style={{
-              display: 'flex', gap: '12px', marginTop: '12px',
-              justifyContent: 'center',
-            }}>
-              {[
-                { val: pad(countdown.h), label: 'HRS' },
-                { val: pad(countdown.m), label: 'MIN' },
-                { val: pad(countdown.s), label: 'SEC' },
-              ].map((t, i) => (
-                <div key={i} style={{ textAlign: 'center' }}>
-                  <span style={{
-                    fontSize: '36px', fontWeight: '900', color: '#fff',
-                    fontFamily: "'Space Grotesk', monospace",
-                    display: 'block', lineHeight: 1,
-                  }}>{t.val}</span>
-                  <span style={{
-                    fontSize: '9px', color: '#64748b', fontWeight: '700',
-                    letterSpacing: '1px',
-                  }}>{t.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Live Count */}
           <div style={{
             background: 'rgba(5,5,8,0.7)', backdropFilter: 'blur(30px)',
