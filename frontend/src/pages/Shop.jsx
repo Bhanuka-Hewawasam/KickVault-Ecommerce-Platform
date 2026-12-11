@@ -1168,7 +1168,7 @@ function Shop() {
                       fontSize: '24px', fontWeight: '900', color: '#fff',
                       fontFamily: "'Space Grotesk', sans-serif",
                     }}>
-                      Rs. {product.price.toLocaleString()}
+                      Rs. {Number(product.price || 0).toLocaleString()}
                     </span>
                     <span className={`kv-stock ${product.stockQuantity > 0 ? '' : 'out'}`} style={{
                       fontSize: '11px', fontWeight: '800',
