@@ -47,7 +47,7 @@ function Register() {
   };
 
   return (
-    <main className="auth-page register-bg">
+    <main className="kv-page auth-page register-bg">
       <div className="orb orb-one" />
       <div className="orb orb-three" />
       <section className="auth-shell reverse">

@@ -231,7 +231,7 @@ function Shop() {
   const pad = (n) => String(n).padStart(2, '0');
 
   return (
-    <main style={{
+    <main className="kv-page kv-shop" style={{
       backgroundColor: '#050508',
       minHeight: '100vh',
       fontFamily: "'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif",
