@@ -1137,7 +1137,7 @@ function Shop() {
                 }}
               >
                 {/* Image */}
-                <Link to={`/product/${product.id}`} style={{
+                <Link to={`/product/${product.id}`} className="kv-product-media" style={{
                   display: 'block', height: '320px',
                   backgroundColor: '#0a0e18',
                   position: 'relative', overflow: 'hidden',
@@ -1180,7 +1180,7 @@ function Shop() {
                     position: 'absolute', bottom: '20px', left: '20px', right: '20px',
                     zIndex: 3, display: 'flex', justifyContent: 'center',
                   }}>
-                    <Link to={`/product/${product.id}`} style={{
+                    <span style={{
                       background: 'rgba(255,255,255,0.1)',
                       backdropFilter: 'blur(10px)',
                       color: '#fff', padding: '10px 24px',
@@ -1188,12 +1188,12 @@ function Shop() {
                       fontWeight: '700', textDecoration: 'none',
                       border: '1px solid rgba(255,255,255,0.1)',
                       letterSpacing: '1px', textTransform: 'uppercase',
-                    }}>Quick View →</Link>
+                    }}>Quick View →</span>
                   </div>
                 </Link>
 
                 {/* Content */}
-                <div style={{ padding: '28px' }}>
+                <div className="kv-product-content" style={{ padding: '28px' }}>
                   <Link to={`/product/${product.id}`} style={{ textDecoration: 'none' }}>
                     <h3 style={{
                       fontSize: '20px', fontWeight: '800', color: '#fff',
@@ -1217,13 +1217,13 @@ function Shop() {
                     display: 'flex', justifyContent: 'space-between',
                     alignItems: 'center', marginBottom: '24px',
                   }}>
-                    <span style={{
+                    <span className="kv-price" style={{
                       fontSize: '24px', fontWeight: '900', color: '#fff',
                       fontFamily: "'Space Grotesk', sans-serif",
                     }}>
                       Rs. {product.price.toLocaleString()}
                     </span>
-                    <span style={{
+                    <span className={`kv-stock ${product.stockQuantity > 0 ? '' : 'out'}`} style={{
                       fontSize: '11px', fontWeight: '800',
                       padding: '6px 14px', borderRadius: '10px',
                       textTransform: 'uppercase', letterSpacing: '0.5px',
@@ -1243,6 +1243,7 @@ function Shop() {
                   <button
                     onClick={() => addToCart(product)}
                     disabled={product.stockQuantity === 0}
+                    className="kv-add-cart"
                     style={{
                       width: '100%',
                       background: product.stockQuantity > 0
