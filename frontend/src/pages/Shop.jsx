@@ -565,7 +565,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🧭 ULTRA PREMIUM NAVBAR                   */}
       {/* ═══════════════════════════════════════════ */}
-      <nav style={{
+      <nav className="kv-store-nav" style={{
         position: 'sticky',
         top: 0,
         zIndex: 100,
@@ -685,7 +685,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🎬 CINEMATIC HERO SECTION                  */}
       {/* ═══════════════════════════════════════════ */}
-      <section ref={heroRef} className="hero-section" style={{
+      <section ref={heroRef} className="hero-section kv-store-hero" style={{
         position: 'relative',
         height: '640px',
         margin: '20px 40px',
@@ -729,7 +729,7 @@ function Shop() {
         }} />
 
         {/* Hero Content */}
-        <div style={{
+        <div className="kv-hero-copy" style={{
           padding: '60px 70px',
           maxWidth: '60%',
           zIndex: 3,
@@ -889,7 +889,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🏆 BRAND MARQUEE                           */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-brand-strip" style={{
         padding: '30px 0',
         overflow: 'hidden',
         borderTop: '1px solid rgba(255,255,255,0.03)',
@@ -922,15 +922,15 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  ✨ FEATURE CARDS                            */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-benefits" style={{
         maxWidth: '1400px', margin: '50px auto', padding: '0 40px',
         position: 'relative', zIndex: 1,
       }}>
-        <div style={{
+        <div className="kv-benefit-grid" style={{
           display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px',
         }}>
           {features.map((feat, i) => (
-            <div key={i} style={{
+            <div key={i} className="kv-benefit-card" style={{
               padding: '30px',
               borderRadius: '24px',
               background: activeFeature === i
@@ -960,11 +960,11 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🔍 SEARCH & FILTER HUB                     */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-discovery" style={{
         maxWidth: '1400px', margin: '0 auto 40px', padding: '0 40px',
         position: 'relative', zIndex: 1,
       }}>
-        <div className="glass-premium" style={{
+        <div className="glass-premium kv-discovery-panel" style={{
           padding: '30px',
           borderRadius: '28px',
           display: 'flex', flexDirection: 'column', gap: '22px',
@@ -1033,12 +1033,12 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  📦 PRODUCTS GRID                            */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section id="kv-collection" className="kv-collection" style={{
         maxWidth: '1400px', margin: '0 auto', padding: '0 40px 80px',
         position: 'relative', zIndex: 1,
       }}>
         {/* Section Header */}
-        <div style={{
+        <div className="kv-collection-head" style={{
           display: 'flex', justifyContent: 'space-between',
           alignItems: 'flex-end', marginBottom: '40px',
         }}>
@@ -1120,7 +1120,7 @@ function Shop() {
                 key={product.id}
                 ref={el => cardRefs.current[index] = el}
                 data-index={index}
-                className="ultra-card"
+                className="ultra-card kv-product-card"
                 style={{
                   opacity: visibleCards.has(String(index)) ? 1 : 0,
                   transform: visibleCards.has(String(index))
@@ -1279,7 +1279,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  📊 STATS BANNER                             */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-proof-strip" style={{
         margin: '0 40px 80px',
         padding: '60px',
         borderRadius: '32px',
@@ -1317,7 +1317,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🦶 PREMIUM FOOTER                           */}
       {/* ═══════════════════════════════════════════ */}
-      <footer style={{
+      <footer className="kv-store-footer" style={{
         background: '#030305',
         borderTop: '1px solid rgba(255,255,255,0.03)',
         position: 'relative', zIndex: 1,
