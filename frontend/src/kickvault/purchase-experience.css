@@ -102,3 +102,9 @@
 .kv-product-page .detail-grid > div:last-child > div:nth-child(7) > div { background:var(--kv-soft)!important; border-color:var(--kv-line)!important; }
 .kv-product-page .detail-grid > div:last-child > div:nth-child(7) > div > span { color:var(--kv-ink)!important; }
 
+
+.kv-product-page .detail-grid > div:last-child > div:nth-child(8) > button:first-child {
+  min-height:60px!important; letter-spacing:.02em!important; font-size:15px!important;
+}
+.kv-product-page .detail-grid > div:last-child > div:nth-child(8) { align-items:stretch!important; }
+
