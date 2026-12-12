@@ -665,7 +665,7 @@ function ProductDetail() {
                 </div>
 
                 {/* Price */}
-                <div style={{
+                <div className="kv-product-price" style={{
                   padding: '24px 28px', borderRadius: '22px',
                   background: 'linear-gradient(135deg, rgba(255,107,0,0.08), rgba(255,61,0,0.03))',
                   border: '1px solid rgba(255,107,0,0.15)',
@@ -698,7 +698,7 @@ function ProductDetail() {
                 </div>
 
                 {/* Tabs */}
-                <div style={{
+                <div className="kv-product-tabs" style={{
                   display: 'flex', gap: '10px',
                   borderBottom: '1px solid rgba(255,255,255,0.04)',
                   paddingBottom: '16px',
@@ -715,7 +715,7 @@ function ProductDetail() {
                 </div>
 
                 {/* Tab Content */}
-                <div style={{ animation: 'slideDown 0.3s ease' }}>
+                <div className="kv-product-tab-content" style={{ animation: 'slideDown 0.3s ease' }}>
                   {activeTab === 'details' && (
                     <p style={{
                       color: '#94a3b8', fontSize: '15px', lineHeight: 1.7,
@@ -739,7 +739,7 @@ function ProductDetail() {
 
                 {/* Colors */}
                 {colors.length > 0 && (
-                  <div>
+                  <div className="kv-product-colors">
                     <span style={{
                       fontSize: '12px', color: '#94a3b8', fontWeight: '700',
                       textTransform: 'uppercase', letterSpacing: '1.5px',
@@ -760,7 +760,7 @@ function ProductDetail() {
 
                 {/* Sizes */}
                 {sizes.length > 0 && (
-                  <div>
+                  <div className="kv-product-sizes">
                     <span style={{
                       fontSize: '12px', color: '#94a3b8', fontWeight: '700',
                       textTransform: 'uppercase', letterSpacing: '1.5px',
@@ -780,7 +780,7 @@ function ProductDetail() {
 
                 {/* Quantity */}
                 {product.stockQuantity > 0 && (
-                  <div>
+                  <div className="kv-product-quantity">
                     <span style={{
                       fontSize: '12px', color: '#94a3b8', fontWeight: '700',
                       textTransform: 'uppercase', letterSpacing: '1.5px',
@@ -811,7 +811,7 @@ function ProductDetail() {
                 )}
 
                 {/* Add to Cart */}
-                <div style={{ display: 'flex', gap: '14px', marginTop: '8px' }}>
+                <div className="kv-product-actions" style={{ display: 'flex', gap: '14px', marginTop: '8px' }}>
                   <button
                     onClick={addToCart}
                     className="btn-glow-v2"
@@ -850,7 +850,7 @@ function ProductDetail() {
                 </div>
 
                 {/* Trust Badges */}
-                <div style={{
+                <div className="kv-product-trust" style={{
                   display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)',
                   gap: '12px', marginTop: '8px',
                 }}>
