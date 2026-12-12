@@ -108,3 +108,8 @@
 }
 .kv-product-page .detail-grid > div:last-child > div:nth-child(8) { align-items:stretch!important; }
 
+
+.kv-product-page .detail-grid > div:last-child > div:nth-child(9) { gap:10px!important; }
+.kv-product-page .detail-grid > div:last-child > div:nth-child(9) > div { padding:14px 10px!important; }
+.kv-product-page .detail-grid > div:last-child > div:nth-child(9) > div span:first-child { font-size:18px!important; }
+
