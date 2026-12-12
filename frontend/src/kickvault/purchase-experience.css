@@ -94,3 +94,11 @@
   box-shadow:0 8px 18px rgba(32,35,31,.12)!important; transform:none!important;
 }
 
+
+.kv-product-page .qty-btn-ultra {
+  width:42px!important; height:42px!important; border-radius:12px!important;
+  background:#fff!important; color:var(--kv-ink)!important; border:1px solid var(--kv-line)!important;
+}
+.kv-product-page .detail-grid > div:last-child > div:nth-child(7) > div { background:var(--kv-soft)!important; border-color:var(--kv-line)!important; }
+.kv-product-page .detail-grid > div:last-child > div:nth-child(7) > div > span { color:var(--kv-ink)!important; }
+
