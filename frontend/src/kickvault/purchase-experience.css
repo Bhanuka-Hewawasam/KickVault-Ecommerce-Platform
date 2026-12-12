@@ -139,3 +139,7 @@
 .cart-page .qty-btn:disabled { opacity:.4; cursor:not-allowed; }
 .cart-page .remove-btn:hover { background:#f2dfda!important; border-color:#e7c5bc!important; }
 
+
+.cart-page .summary-card .primary-btn { min-height:52px; background:var(--kv-accent)!important; border:1px solid var(--kv-accent)!important; color:#fff!important; box-shadow:0 10px 24px rgba(104,116,90,.18)!important; }
+.cart-page .summary-card .primary-btn:hover { background:var(--kv-accent-dark)!important; }
+
