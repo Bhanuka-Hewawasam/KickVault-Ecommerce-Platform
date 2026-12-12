@@ -117,3 +117,8 @@
 .kv-product-page > footer > div > div:first-child span { color:#fff!important; }
 .kv-product-page > footer > div > div:first-child span span { color:#d6dccd!important; }
 
+
+.cart-page .top-nav .nav-brand h1 { color:var(--kv-ink)!important; font-size:22px!important; }
+.cart-page .top-nav .nav-brand span { color:var(--kv-muted)!important; }
+.cart-page .top-nav .nav-btn { background:#fff!important; border:1px solid var(--kv-line)!important; border-radius:999px!important; }
+
