@@ -25,7 +25,6 @@ function Shop() {
   const [visibleCards, setVisibleCards] = useState(new Set());
   const [heroLoaded, setHeroLoaded] = useState(false);
   const [activeFeature, setActiveFeature] = useState(0);
-  const [countdown, setCountdown] = useState({ h: 23, m: 59, s: 59 });
   const cardRefs = useRef([]);
   const heroRef = useRef(null);
 
@@ -58,21 +57,6 @@ function Shop() {
     return () => clearInterval(interval);
   }, []);
 
-  // Countdown timer
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCountdown((prev) => {
-        let { h, m, s } = prev;
-        s--;
-        if (s < 0) { s = 59; m--; }
-        if (m < 0) { m = 59; h--; }
-        if (h < 0) { h = 23; m = 59; s = 59; }
-        return { h, m, s };
-      });
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
   const fetchProducts = async () => {
     try {
       const res = await API.get('/products');
@@ -102,6 +86,12 @@ function Shop() {
       const res = await API.get('/products/search', { params: { name: search } });
       setProducts(res.data);
     } catch (err) { console.error(err); }
+  };
+
+  const handleResetFilters = () => {
+    setSearch('');
+    setCategory('');
+    fetchProducts();
   };
 
   const handleCategory = async (cat) => {
@@ -227,8 +217,6 @@ function Shop() {
     { name: 'CONVERSE', emoji: '★' },
     { name: 'VANS', emoji: '◆' },
   ];
-
-  const pad = (n) => String(n).padStart(2, '0');
 
   return (
     <main className="kv-page kv-shop" style={{
@@ -565,7 +553,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🧭 ULTRA PREMIUM NAVBAR                   */}
       {/* ═══════════════════════════════════════════ */}
-      <nav style={{
+      <nav className="kv-store-nav" style={{
         position: 'sticky',
         top: 0,
         zIndex: 100,
@@ -685,7 +673,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🎬 CINEMATIC HERO SECTION                  */}
       {/* ═══════════════════════════════════════════ */}
-      <section ref={heroRef} className="hero-section" style={{
+      <section ref={heroRef} className="hero-section kv-store-hero" style={{
         position: 'relative',
         height: '640px',
         margin: '20px 40px',
@@ -729,7 +717,7 @@ function Shop() {
         }} />
 
         {/* Hero Content */}
-        <div style={{
+        <div className="kv-hero-copy" style={{
           padding: '60px 70px',
           maxWidth: '60%',
           zIndex: 3,
@@ -788,7 +776,7 @@ function Shop() {
               padding: '18px 40px', borderRadius: '18px',
               fontWeight: '800', fontSize: '16px', cursor: 'pointer',
               fontFamily: 'inherit', letterSpacing: '0.5px',
-            }}>
+            }} onClick={() => document.getElementById('kv-collection')?.scrollIntoView({ behavior: 'smooth' })}>
               Explore Vault →
             </button>
             <button style={{
@@ -823,41 +811,6 @@ function Shop() {
           opacity: heroLoaded ? 1 : 0,
           transition: 'all 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s',
         }}>
-          {/* Countdown */}
-          <div style={{
-            background: 'rgba(5,5,8,0.7)', backdropFilter: 'blur(30px)',
-            padding: '30px 35px', borderRadius: '24px',
-            border: '1px solid rgba(255,255,255,0.06)',
-            textAlign: 'center',
-          }}>
-            <span style={{
-              fontSize: '11px', color: '#ff6b00', fontWeight: '800',
-              textTransform: 'uppercase', letterSpacing: '2px',
-            }}>Next Drop In</span>
-            <div style={{
-              display: 'flex', gap: '12px', marginTop: '12px',
-              justifyContent: 'center',
-            }}>
-              {[
-                { val: pad(countdown.h), label: 'HRS' },
-                { val: pad(countdown.m), label: 'MIN' },
-                { val: pad(countdown.s), label: 'SEC' },
-              ].map((t, i) => (
-                <div key={i} style={{ textAlign: 'center' }}>
-                  <span style={{
-                    fontSize: '36px', fontWeight: '900', color: '#fff',
-                    fontFamily: "'Space Grotesk', monospace",
-                    display: 'block', lineHeight: 1,
-                  }}>{t.val}</span>
-                  <span style={{
-                    fontSize: '9px', color: '#64748b', fontWeight: '700',
-                    letterSpacing: '1px',
-                  }}>{t.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Live Count */}
           <div style={{
             background: 'rgba(5,5,8,0.7)', backdropFilter: 'blur(30px)',
@@ -889,7 +842,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🏆 BRAND MARQUEE                           */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-brand-strip" style={{
         padding: '30px 0',
         overflow: 'hidden',
         borderTop: '1px solid rgba(255,255,255,0.03)',
@@ -922,15 +875,15 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  ✨ FEATURE CARDS                            */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-benefits" style={{
         maxWidth: '1400px', margin: '50px auto', padding: '0 40px',
         position: 'relative', zIndex: 1,
       }}>
-        <div style={{
+        <div className="kv-benefit-grid" style={{
           display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px',
         }}>
           {features.map((feat, i) => (
-            <div key={i} style={{
+            <div key={i} className="kv-benefit-card" style={{
               padding: '30px',
               borderRadius: '24px',
               background: activeFeature === i
@@ -960,11 +913,11 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🔍 SEARCH & FILTER HUB                     */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-discovery" style={{
         maxWidth: '1400px', margin: '0 auto 40px', padding: '0 40px',
         position: 'relative', zIndex: 1,
       }}>
-        <div className="glass-premium" style={{
+        <div className="glass-premium kv-discovery-panel" style={{
           padding: '30px',
           borderRadius: '28px',
           display: 'flex', flexDirection: 'column', gap: '22px',
@@ -1007,6 +960,7 @@ function Shop() {
               fontWeight: '800', fontSize: '15px', cursor: 'pointer',
               fontFamily: 'inherit',
             }}>Search</button>
+            <button type="button" className="kv-clear-filters" onClick={handleResetFilters}>Clear</button>
           </div>
 
           {/* Category Chips */}
@@ -1033,12 +987,12 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  📦 PRODUCTS GRID                            */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section id="kv-collection" className="kv-collection" style={{
         maxWidth: '1400px', margin: '0 auto', padding: '0 40px 80px',
         position: 'relative', zIndex: 1,
       }}>
         {/* Section Header */}
-        <div style={{
+        <div className="kv-collection-head" style={{
           display: 'flex', justifyContent: 'space-between',
           alignItems: 'flex-end', marginBottom: '40px',
         }}>
@@ -1120,7 +1074,7 @@ function Shop() {
                 key={product.id}
                 ref={el => cardRefs.current[index] = el}
                 data-index={index}
-                className="ultra-card"
+                className="ultra-card kv-product-card"
                 style={{
                   opacity: visibleCards.has(String(index)) ? 1 : 0,
                   transform: visibleCards.has(String(index))
@@ -1130,7 +1084,7 @@ function Shop() {
                 }}
               >
                 {/* Image */}
-                <Link to={`/product/${product.id}`} style={{
+                <Link to={`/product/${product.id}`} className="kv-product-media" style={{
                   display: 'block', height: '320px',
                   backgroundColor: '#0a0e18',
                   position: 'relative', overflow: 'hidden',
@@ -1173,7 +1127,7 @@ function Shop() {
                     position: 'absolute', bottom: '20px', left: '20px', right: '20px',
                     zIndex: 3, display: 'flex', justifyContent: 'center',
                   }}>
-                    <Link to={`/product/${product.id}`} style={{
+                    <span style={{
                       background: 'rgba(255,255,255,0.1)',
                       backdropFilter: 'blur(10px)',
                       color: '#fff', padding: '10px 24px',
@@ -1181,12 +1135,12 @@ function Shop() {
                       fontWeight: '700', textDecoration: 'none',
                       border: '1px solid rgba(255,255,255,0.1)',
                       letterSpacing: '1px', textTransform: 'uppercase',
-                    }}>Quick View →</Link>
+                    }}>Quick View →</span>
                   </div>
                 </Link>
 
                 {/* Content */}
-                <div style={{ padding: '28px' }}>
+                <div className="kv-product-content" style={{ padding: '28px' }}>
                   <Link to={`/product/${product.id}`} style={{ textDecoration: 'none' }}>
                     <h3 style={{
                       fontSize: '20px', fontWeight: '800', color: '#fff',
@@ -1210,13 +1164,13 @@ function Shop() {
                     display: 'flex', justifyContent: 'space-between',
                     alignItems: 'center', marginBottom: '24px',
                   }}>
-                    <span style={{
+                    <span className="kv-price" style={{
                       fontSize: '24px', fontWeight: '900', color: '#fff',
                       fontFamily: "'Space Grotesk', sans-serif",
                     }}>
-                      Rs. {product.price.toLocaleString()}
+                      Rs. {Number(product.price || 0).toLocaleString()}
                     </span>
-                    <span style={{
+                    <span className={`kv-stock ${product.stockQuantity > 0 ? '' : 'out'}`} style={{
                       fontSize: '11px', fontWeight: '800',
                       padding: '6px 14px', borderRadius: '10px',
                       textTransform: 'uppercase', letterSpacing: '0.5px',
@@ -1236,6 +1190,7 @@ function Shop() {
                   <button
                     onClick={() => addToCart(product)}
                     disabled={product.stockQuantity === 0}
+                    className="kv-add-cart"
                     style={{
                       width: '100%',
                       background: product.stockQuantity > 0
@@ -1279,7 +1234,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  📊 STATS BANNER                             */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-proof-strip" style={{
         margin: '0 40px 80px',
         padding: '60px',
         borderRadius: '32px',
@@ -1317,7 +1272,7 @@ function Shop() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🦶 PREMIUM FOOTER                           */}
       {/* ═══════════════════════════════════════════ */}
-      <footer style={{
+      <footer className="kv-store-footer" style={{
         background: '#030305',
         borderTop: '1px solid rgba(255,255,255,0.03)',
         position: 'relative', zIndex: 1,
