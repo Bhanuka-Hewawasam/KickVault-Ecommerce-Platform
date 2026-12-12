@@ -32,3 +32,13 @@
 }
 .kv-product-page .detail-grid > div:last-child > div:first-child > span { color:var(--kv-muted)!important; }
 
+
+.kv-product-page .image-zoom-container {
+  height:clamp(420px,48vw,650px)!important; border-radius:28px!important;
+  background:#eeece5!important; border:1px solid var(--kv-line)!important;
+  box-shadow:var(--kv-shadow)!important; backdrop-filter:none!important;
+}
+.kv-product-page .image-zoom-container img { object-fit:contain!important; padding:clamp(18px,4vw,54px)!important; mix-blend-mode:multiply; }
+.kv-product-page .image-zoom-container > span { background:var(--kv-ink)!important; color:#fff!important; border:0!important; }
+.kv-product-page .image-zoom-container > div { color:var(--kv-muted)!important; }
+
