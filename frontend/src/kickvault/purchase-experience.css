@@ -113,3 +113,7 @@
 .kv-product-page .detail-grid > div:last-child > div:nth-child(9) > div { padding:14px 10px!important; }
 .kv-product-page .detail-grid > div:last-child > div:nth-child(9) > div span:first-child { font-size:18px!important; }
 
+
+.kv-product-page > footer > div > div:first-child span { color:#fff!important; }
+.kv-product-page > footer > div > div:first-child span span { color:#d6dccd!important; }
+
