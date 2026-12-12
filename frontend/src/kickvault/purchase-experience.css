@@ -1,0 +1,21 @@
+/* KickVault Day 03 — product and purchase experience.
+   Editorial palette, responsive layouts; API and order flows remain unchanged. */
+.kv-product-page {
+  --purchase-paper:var(--kv-paper); --purchase-card:var(--kv-surface);
+  --purchase-ink:var(--kv-ink); --purchase-muted:var(--kv-muted);
+  background:var(--kv-paper)!important; color:var(--kv-ink)!important;
+}
+.kv-product-page > div[style*="position: fixed"] { display:none!important; }
+.kv-product-page > nav {
+  position:sticky!important; top:0!important; z-index:100!important;
+  height:auto!important; min-height:78px!important; padding:12px clamp(18px,5vw,72px)!important;
+  background:rgba(255,254,250,.94)!important; color:var(--kv-ink)!important;
+  border:0!important; border-bottom:1px solid var(--kv-line)!important;
+  box-shadow:0 8px 30px rgba(32,35,31,.045)!important; backdrop-filter:blur(22px)!important;
+}
+.kv-product-page > nav h1 { color:var(--kv-ink)!important; }
+.kv-product-page > nav h1 span { background:none!important; -webkit-text-fill-color:var(--kv-accent-dark)!important; color:var(--kv-accent-dark)!important; }
+.kv-product-page > nav > div:first-child > div:first-child { background:var(--kv-ink)!important; box-shadow:none!important; animation:none!important; }
+.kv-product-page > nav > div:first-child > div:first-child span { color:#fff!important; }
+.kv-product-page > nav button { background:#fff!important; color:var(--kv-ink)!important; border:1px solid var(--kv-line)!important; border-radius:999px!important; }
+.kv-product-page > div[style*="max-width: 1400px"] { width:min(100% - 48px,1320px)!important; padding:30px 0 76px!important; }
