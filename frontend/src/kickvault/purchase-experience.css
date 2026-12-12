@@ -122,3 +122,9 @@
 .cart-page .top-nav .nav-brand span { color:var(--kv-muted)!important; }
 .cart-page .top-nav .nav-btn { background:#fff!important; border:1px solid var(--kv-line)!important; border-radius:999px!important; }
 
+
+.cart-page .cart-hero { display:flex!important; justify-content:space-between!important; align-items:center!important; gap:24px!important; }
+.cart-page .cart-hero .hero-card { min-width:130px; padding:20px!important; border:1px solid rgba(255,255,255,.14)!important; border-radius:18px!important; background:rgba(255,255,255,.08)!important; }
+.cart-page .cart-hero .hero-card span { color:rgba(255,255,255,.7)!important; }
+.cart-page .cart-hero .hero-card strong { color:#fff!important; font-size:32px!important; }
+
