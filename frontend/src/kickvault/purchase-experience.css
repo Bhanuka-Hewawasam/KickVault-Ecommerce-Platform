@@ -47,3 +47,16 @@
 .kv-product-page .detail-grid > div:first-child { position:sticky; top:108px; }
 .kv-product-page .detail-grid > div:last-child { padding:clamp(20px,3vw,38px); border:1px solid var(--kv-line); border-radius:28px; background:var(--kv-surface); box-shadow:var(--kv-shadow); }
 
+
+.kv-product-page .detail-grid > div:last-child > div:nth-child(2) {
+  background:var(--kv-soft)!important; border:1px solid #dfe4d8!important;
+  border-radius:20px!important; padding:22px 24px!important;
+}
+.kv-product-page .detail-grid > div:last-child > div:nth-child(2) span:first-child { color:var(--kv-muted)!important; }
+.kv-product-page .detail-grid > div:last-child > div:nth-child(2) span:nth-child(2) {
+  background:none!important; -webkit-text-fill-color:var(--kv-accent-dark)!important;
+  color:var(--kv-accent-dark)!important; font-size:clamp(28px,3vw,38px)!important;
+}
+.kv-product-page .detail-grid > div:last-child > div:nth-child(2) > div:last-child { background:#fff!important; border-color:var(--kv-line)!important; }
+.kv-product-page .detail-grid > div:last-child > div:nth-child(2) > div:last-child span { color:var(--kv-accent-dark)!important; }
+
