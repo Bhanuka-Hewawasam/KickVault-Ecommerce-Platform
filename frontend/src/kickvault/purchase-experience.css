@@ -42,3 +42,8 @@
 .kv-product-page .image-zoom-container > span { background:var(--kv-ink)!important; color:#fff!important; border:0!important; }
 .kv-product-page .image-zoom-container > div { color:var(--kv-muted)!important; }
 
+
+.kv-product-page .image-zoom-container + div { display:none!important; }
+.kv-product-page .detail-grid > div:first-child { position:sticky; top:108px; }
+.kv-product-page .detail-grid > div:last-child { padding:clamp(20px,3vw,38px); border:1px solid var(--kv-line); border-radius:28px; background:var(--kv-surface); box-shadow:var(--kv-shadow); }
+
