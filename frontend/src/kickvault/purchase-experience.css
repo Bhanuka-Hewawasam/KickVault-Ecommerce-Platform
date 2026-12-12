@@ -134,3 +134,8 @@
 .cart-page .cart-img-box { display:grid; place-items:center; }
 .cart-page .cart-placeholder { color:var(--kv-muted)!important; font-size:28px!important; }
 
+
+.cart-page .qty-btn:hover:not(:disabled) { background:var(--kv-soft)!important; border-color:#cbd3c1!important; }
+.cart-page .qty-btn:disabled { opacity:.4; cursor:not-allowed; }
+.cart-page .remove-btn:hover { background:#f2dfda!important; border-color:#e7c5bc!important; }
+
