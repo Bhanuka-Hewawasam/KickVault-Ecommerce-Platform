@@ -88,26 +88,26 @@ function AdminDashboard() {
       )}
 
       {/* Stat Cards */}
-      <div style={styles.statsGrid}>
+      <div className="statsGrid" style={styles.statsGrid}>
         {statCards.map((card, i) => (
-          <div key={i} style={styles.statCard}>
-            <div style={{ ...styles.statIcon, background: card.bg, color: card.color }}>
+          <div key={i} className="statCard" style={styles.statCard}>
+            <div className="statIcon" style={{ ...styles.statIcon, background: card.bg, color: card.color }}>
               {card.icon}
             </div>
             <div>
-              <div style={styles.statValue}>{card.value}</div>
-              <div style={styles.statLabel}>{card.label}</div>
+              <div className="statValue" style={styles.statValue}>{card.value}</div>
+              <div className="statLabel" style={styles.statLabel}>{card.label}</div>
             </div>
           </div>
         ))}
       </div>
 
       {/* Bottom Row */}
-      <div style={styles.bottomGrid}>
+      <div className="bottomGrid" style={styles.bottomGrid}>
 
         {/* Recent Orders */}
-        <div style={styles.card}>
-          <h3 style={styles.cardTitle}>🕐 Recent Orders</h3>
+        <div className="card" style={styles.card}>
+          <h3 className="cardTitle" style={styles.cardTitle}>🕐 Recent Orders</h3>
           {recentOrders.length === 0 ? (
             <p style={styles.empty}>No orders yet.</p>
           ) : (
@@ -141,14 +141,14 @@ function AdminDashboard() {
         </div>
 
         {/* Top Selling Chart */}
-        <div style={styles.card}>
-          <h3 style={styles.cardTitle}>📈 Top Selling Products</h3>
+        <div className="card" style={styles.card}>
+          <h3 className="cardTitle" style={styles.cardTitle}>📈 Top Selling Products</h3>
           <div style={styles.chartArea}>
             {topProducts.length === 0 && <p style={styles.empty}>No sales yet.</p>}
             {topProducts.map((p, i) => (
               <div key={i} style={styles.chartRow}>
                 <div style={styles.chartLabel}>{p.name}</div>
-                <div style={styles.chartBarWrap}>
+                <div className="chartBarWrap" style={styles.chartBarWrap}>
                   <div
                     style={{
                       ...styles.chartBar,
@@ -161,7 +161,7 @@ function AdminDashboard() {
                     }}
                   />
                 </div>
-                <div style={styles.chartValue}>{p.sales}</div>
+                <div className="chartValue" style={styles.chartValue}>{p.sales}</div>
               </div>
             ))}
           </div>
