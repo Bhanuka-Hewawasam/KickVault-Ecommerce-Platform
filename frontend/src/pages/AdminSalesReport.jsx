@@ -85,7 +85,7 @@ function AdminSalesReport() {
   if (loading) return <div style={styles.loadingBox}>Loading sales data...</div>;
 
   return (
-    <div style={styles.container}>
+    <div className="kv-admin-page kv-admin-sales" style={styles.container}>
       <div style={styles.header}>
         <div>
           <h2 style={styles.title}>Sales Report</h2>
