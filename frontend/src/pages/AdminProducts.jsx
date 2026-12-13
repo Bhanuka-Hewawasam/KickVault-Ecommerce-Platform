@@ -137,7 +137,7 @@ function AdminProducts() {
   );
 
   return (
-    <div style={styles.container}>
+    <div className="kv-admin-page kv-admin-products" style={styles.container}>
       {toast && <div style={styles.toast}>{toast}</div>}
 
       {/* Header */}
