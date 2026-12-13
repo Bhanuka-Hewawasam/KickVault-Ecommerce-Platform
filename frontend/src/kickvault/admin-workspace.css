@@ -118,3 +118,16 @@
 .kv-admin-orders .orderAmount { color:var(--kv-accent-dark)!important; font-weight:800!important; }
 .kv-admin-orders .orderItems { border-top:1px solid var(--admin-line)!important; }
 
+
+/* Customer management and shared modal surfaces */
+.kv-admin-customers .modal,.kv-admin-products .modal,.kv-admin-customers .confirmBox,.kv-admin-products .confirmBox {
+  background:var(--admin-surface)!important; color:var(--admin-ink)!important;
+  border:1px solid var(--admin-line)!important; border-radius:22px!important;
+  box-shadow:0 24px 80px rgba(32,35,31,.2)!important;
+}
+.kv-admin-customers .overlay,.kv-admin-products .overlay { background:rgba(27,30,25,.56)!important; backdrop-filter:blur(7px); }
+.kv-admin-customers .modalHeader,.kv-admin-products .modalHeader { border-bottom:1px solid var(--admin-line)!important; }
+.kv-admin-customers .modalFooter,.kv-admin-products .modalFooter { border-top:1px solid var(--admin-line)!important; }
+.kv-admin-customers .totalRow { background:var(--kv-soft)!important; border-radius:12px!important; padding:12px!important; }
+.kv-admin-customers .toast,.kv-admin-products .toast,.kv-admin-orders .toast { background:var(--admin-ink)!important; color:#fff!important; border-radius:13px!important; box-shadow:0 16px 42px rgba(32,35,31,.18)!important; }
+
