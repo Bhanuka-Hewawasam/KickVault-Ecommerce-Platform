@@ -65,3 +65,17 @@
 .kv-admin-dashboard .statValue { color:var(--admin-ink)!important; font-size:clamp(20px,2.2vw,28px)!important; letter-spacing:-.05em!important; }
 .kv-admin-dashboard .statLabel { color:var(--admin-muted)!important; font-size:12px!important; font-weight:700!important; }
 
+
+/* Dashboard tables, alerts and top-product chart */
+.kv-admin-dashboard .bottomGrid { grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr)!important; gap:18px!important; }
+.kv-admin-dashboard .card { padding:22px!important; min-width:0; overflow:hidden; }
+.kv-admin-dashboard .cardTitle { color:var(--admin-ink)!important; font-size:17px!important; }
+.kv-admin-dashboard table { border-collapse:separate!important; border-spacing:0!important; }
+.kv-admin-dashboard th { color:var(--admin-muted)!important; border-bottom:1px solid var(--admin-line)!important; font-size:10px!important; }
+.kv-admin-dashboard td { color:var(--admin-ink)!important; border-bottom:1px solid #f0eee8; }
+.kv-admin-dashboard tr[style*="background"] { background:#f8f7f2!important; }
+.kv-admin-dashboard .alertBanner { border-radius:14px!important; padding:15px 18px!important; }
+.kv-admin-dashboard .chartBarWrap { background:#eeece5!important; }
+.kv-admin-dashboard .chartBar { background:var(--kv-accent)!important; }
+.kv-admin-dashboard .chartValue { color:var(--kv-accent-dark)!important; }
+
