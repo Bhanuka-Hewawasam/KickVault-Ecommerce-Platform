@@ -1,0 +1,55 @@
+/* KickVault Day 04 — Admin workspace
+   Uses the shared editorial palette; all admin data and actions remain in React. */
+.kv-admin {
+  --admin-paper:var(--kv-paper); --admin-surface:var(--kv-surface);
+  --admin-ink:var(--kv-ink); --admin-muted:var(--kv-muted);
+  --admin-line:var(--kv-line); --admin-accent:var(--kv-accent);
+  min-height:100vh!important; background:var(--admin-paper)!important;
+  color:var(--admin-ink)!important; font-family:Inter,system-ui,sans-serif!important;
+}
+.kv-admin button,.kv-admin input,.kv-admin select,.kv-admin textarea { font:inherit; }
+.kv-admin button:focus-visible,.kv-admin input:focus-visible,.kv-admin select:focus-visible {
+  outline:3px solid rgba(104,116,90,.28)!important; outline-offset:2px;
+}
+.kv-admin > aside {
+  background:#242820!important; border-right:1px solid rgba(255,255,255,.08);
+  box-shadow:8px 0 32px rgba(32,35,31,.06);
+}
+.kv-admin > aside > div:first-child { border-bottom-color:rgba(255,255,255,.1)!important; }
+.kv-admin > aside > div:first-child > div:first-child {
+  background:var(--kv-accent)!important; border-radius:13px!important;
+  box-shadow:none!important;
+}
+.kv-admin > aside nav button {
+  border:1px solid transparent!important; border-radius:12px!important;
+  color:rgba(255,255,255,.64)!important; transition:background .18s ease,color .18s ease,border-color .18s ease!important;
+}
+.kv-admin > aside nav button:hover { background:rgba(255,255,255,.08)!important; color:#fff!important; transform:none!important; }
+.kv-admin > aside nav button[style*="linear-gradient"] {
+  background:rgba(190,199,174,.16)!important; color:#fff!important;
+  border-color:rgba(190,199,174,.24)!important;
+}
+.kv-admin > aside > div:last-child { border-top-color:rgba(255,255,255,.1)!important; }
+.kv-admin > aside button[title="Logout"] { background:rgba(195,111,91,.16)!important; color:#efb7a8!important; }
+.kv-admin > div { min-width:0; background:var(--admin-paper)!important; }
+.kv-admin > div > header {
+  background:rgba(255,254,250,.92)!important; border-bottom:1px solid var(--admin-line)!important;
+  box-shadow:0 6px 24px rgba(32,35,31,.035); backdrop-filter:blur(18px);
+}
+.kv-admin > div > header h2 { color:var(--admin-ink)!important; font-size:19px!important; letter-spacing:-.04em!important; }
+.kv-admin > div > header button { border:1px solid var(--admin-line)!important; background:#fff!important; color:var(--admin-ink)!important; border-radius:11px!important; }
+.kv-admin > div > header span { color:var(--admin-muted)!important; }
+.kv-admin > div > div { min-width:0; }
+.kv-admin-page { display:flex; flex-direction:column; gap:22px; min-width:0; color:var(--admin-ink); }
+.kv-admin-page h1,.kv-admin-page h2,.kv-admin-page h3,.kv-admin-page h4 { color:var(--admin-ink)!important; letter-spacing:-.045em; }
+.kv-admin-page p { color:var(--admin-muted); }
+.kv-admin-page button { cursor:pointer; transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important; }
+.kv-admin-page button:hover:not(:disabled) { transform:translateY(-1px); }
+.kv-admin-page button:disabled { opacity:.5; cursor:not-allowed; }
+.kv-admin-page input,.kv-admin-page select,.kv-admin-page textarea {
+  min-height:42px; background:#fff!important; color:var(--admin-ink)!important;
+  border:1px solid var(--admin-line)!important; border-radius:11px!important; box-shadow:none!important;
+}
+.kv-admin-page input:focus,.kv-admin-page select:focus,.kv-admin-page textarea:focus {
+  border-color:var(--admin-accent)!important; box-shadow:0 0 0 4px rgba(104,116,90,.11)!important; outline:0!important;
+}
