@@ -131,3 +131,19 @@
 .kv-admin-customers .totalRow { background:var(--kv-soft)!important; border-radius:12px!important; padding:12px!important; }
 .kv-admin-customers .toast,.kv-admin-products .toast,.kv-admin-orders .toast { background:var(--admin-ink)!important; color:#fff!important; border-radius:13px!important; box-shadow:0 16px 42px rgba(32,35,31,.18)!important; }
 
+
+/* Sales report: chart cards, summary metrics and status breakdown */
+.kv-admin-sales .summaryGrid { grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:14px!important; }
+.kv-admin-sales .summaryGrid > div,.kv-admin-sales .chartCard,.kv-admin-sales .card {
+  background:var(--admin-surface)!important; border:1px solid var(--admin-line)!important;
+  border-radius:18px!important; box-shadow:0 10px 30px rgba(32,35,31,.04)!important;
+}
+.kv-admin-sales .summaryGrid > div { padding:20px!important; }
+.kv-admin-sales .cardLabel { color:var(--admin-muted)!important; font-size:12px!important; }
+.kv-admin-sales .chartHeader { border-bottom:1px solid var(--admin-line)!important; }
+.kv-admin-sales .toggleRow button { border-radius:999px!important; }
+.kv-admin-sales .barWrap,.kv-admin-sales .statusBarWrap { background:#eeece5!important; }
+.kv-admin-sales .barWrap > div,.kv-admin-sales .statusBarWrap > div { background:var(--kv-accent)!important; }
+.kv-admin-sales .barLabel,.kv-admin-sales .rankName { color:var(--admin-ink)!important; }
+.kv-admin-sales .barAmountLabel,.kv-admin-sales .rankCount { color:var(--admin-muted)!important; }
+
