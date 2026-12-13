@@ -138,10 +138,10 @@ function AdminProducts() {
 
   return (
     <div className="kv-admin-page kv-admin-products" style={styles.container}>
-      {toast && <div style={styles.toast}>{toast}</div>}
+      {toast && <div className="toast" style={styles.toast}>{toast}</div>}
 
       {/* Header */}
-      <div style={styles.header}>
+      <div className="header" style={styles.header}>
         <div>
           <h2 style={styles.title}>Product Management</h2>
           <p style={styles.sub}>
@@ -152,7 +152,7 @@ function AdminProducts() {
       </div>
 
       {/* Search */}
-      <div style={styles.searchWrap}>
+      <div className="searchWrap" style={styles.searchWrap}>
         <span>🔍</span>
         <input
           style={styles.searchInput}
@@ -170,7 +170,7 @@ function AdminProducts() {
       {loading ? (
         <div style={styles.loadingBox}>Loading products...</div>
       ) : (
-        <div style={styles.tableWrap}>
+        <div className="tableWrap" style={styles.tableWrap}>
           <table style={styles.table}>
             <thead>
               <tr style={styles.thead}>
@@ -185,7 +185,7 @@ function AdminProducts() {
                   <td style={styles.td}>
                     {p.imageUrl
                       ? <img src={p.imageUrl} alt={p.name} style={styles.thumb} />
-                      : <div style={styles.thumbPlaceholder}>👟</div>
+                      : <div className="thumbPlaceholder" style={styles.thumbPlaceholder}>👟</div>
                     }
                   </td>
                   <td style={{ ...styles.td, fontWeight: '700', color: '#0f172a' }}>
@@ -209,7 +209,7 @@ function AdminProducts() {
                     </span>
                   </td>
                   <td style={styles.td}>
-                    <div style={styles.actionBtns}>
+                    <div className="actionBtns" style={styles.actionBtns}>
                       <button onClick={() => openEdit(p)} style={styles.editBtn}>✏️ Edit</button>
                       {isHidden(p)
                         ? <button onClick={() => handleRestore(p.id)} style={styles.editBtn}>↩ Restore</button>
@@ -228,8 +228,8 @@ function AdminProducts() {
 
       {/* Delete Confirm Modal */}
       {confirmDelete && (
-        <div style={styles.overlay}>
-          <div style={styles.confirmBox}>
+        <div className="overlay" style={styles.overlay}>
+          <div className="confirmBox" style={styles.confirmBox}>
             <div style={{ fontSize: '40px', marginBottom: '12px' }}>⚠️</div>
             <h3 style={{ margin: '0 0 8px', color: '#0f172a' }}>Delete Product?</h3>
             <p style={{ color: '#64748b', margin: '0 0 24px' }}>
@@ -245,9 +245,9 @@ function AdminProducts() {
 
       {/* Add/Edit Modal */}
       {showModal && (
-        <div style={styles.overlay}>
-          <div style={styles.modal}>
-            <div style={styles.modalHeader}>
+        <div className="overlay" style={styles.overlay}>
+          <div className="modal" style={styles.modal}>
+            <div className="modalHeader" style={styles.modalHeader}>
               <h3 style={styles.modalTitle}>{editProduct ? '✏️ Edit Product' : '➕ Add Product'}</h3>
               <button onClick={() => setShowModal(false)} style={styles.closeBtn}>✕</button>
             </div>
@@ -312,7 +312,7 @@ function AdminProducts() {
               </div>
             </div>
 
-            <div style={styles.modalFooter}>
+            <div className="modalFooter" style={styles.modalFooter}>
               <button onClick={() => setShowModal(false)} style={styles.cancelBtn}>Cancel</button>
               <button onClick={handleSubmit} style={styles.submitBtn}>
                 {editProduct ? 'Update Product' : 'Add Product'}
