@@ -5,6 +5,7 @@ import './styles.css';
 import './kickvault/editorial-theme.css';
 import './kickvault/storefront-layout.css';
 import './kickvault/purchase-experience.css';
+import './kickvault/admin-workspace.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
