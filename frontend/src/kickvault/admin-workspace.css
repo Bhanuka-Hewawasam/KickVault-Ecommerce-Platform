@@ -99,3 +99,22 @@
 .kv-admin-products .thumbPlaceholder { background:#eeece5!important; border-radius:12px!important; }
 .kv-admin-products .actionBtns button,.kv-admin-customers .actionBtns button { border-radius:10px!important; }
 
+
+/* Order management: status-led order cards and readable detail rows */
+.kv-admin-orders .filtersRow { display:flex; flex-wrap:wrap; align-items:center; gap:12px!important; }
+.kv-admin-orders .statusTabs { display:flex; flex-wrap:wrap; gap:8px!important; }
+.kv-admin-orders .statusTabs button {
+  border:1px solid var(--admin-line)!important; background:#fff!important; color:var(--admin-muted)!important;
+  border-radius:999px!important; padding:9px 14px!important;
+}
+.kv-admin-orders .statusTabs button[style*="background"] { background:var(--kv-soft)!important; color:var(--kv-accent-dark)!important; border-color:#d9dfd0!important; }
+.kv-admin-orders .orderList { display:grid; gap:12px; }
+.kv-admin-orders .orderRow {
+  background:var(--admin-surface)!important; border:1px solid var(--admin-line)!important;
+  border-radius:18px!important; padding:18px!important; box-shadow:0 8px 24px rgba(32,35,31,.035)!important;
+}
+.kv-admin-orders .orderId { color:var(--admin-ink)!important; font-weight:800!important; }
+.kv-admin-orders .orderEmail,.kv-admin-orders .orderDate { color:var(--admin-muted)!important; }
+.kv-admin-orders .orderAmount { color:var(--kv-accent-dark)!important; font-weight:800!important; }
+.kv-admin-orders .orderItems { border-top:1px solid var(--admin-line)!important; }
+
