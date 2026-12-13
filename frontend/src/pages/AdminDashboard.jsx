@@ -64,7 +64,7 @@ function AdminDashboard() {
   }
 
   return (
-    <div style={styles.container}>
+    <div className="kv-admin-page kv-admin-dashboard" style={styles.container}>
 
       {error && (
         <div style={{ ...styles.alertBanner, background: '#fee2e2', border: '1px solid #fca5a5', color: '#991b1b' }}>
