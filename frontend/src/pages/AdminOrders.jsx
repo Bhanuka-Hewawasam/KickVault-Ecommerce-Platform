@@ -113,7 +113,7 @@ function AdminOrders() {
   });
 
   return (
-    <div style={styles.container}>
+    <div className="kv-admin-page kv-admin-orders" style={styles.container}>
       {toast && <div style={styles.toast}>{toast}</div>}
 
       {/* Header */}
