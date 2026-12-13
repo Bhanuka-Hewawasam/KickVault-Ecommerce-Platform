@@ -79,3 +79,23 @@
 .kv-admin-dashboard .chartBar { background:var(--kv-accent)!important; }
 .kv-admin-dashboard .chartValue { color:var(--kv-accent-dark)!important; }
 
+
+/* Product inventory: scan-friendly table and admin controls */
+.kv-admin-products .header,.kv-admin-orders .header,.kv-admin-customers .header,.kv-admin-sales .header {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+}
+.kv-admin-products .tableWrap,.kv-admin-customers .tableWrap {
+  overflow:auto; background:var(--admin-surface)!important; border:1px solid var(--admin-line)!important;
+  border-radius:18px!important; box-shadow:0 10px 30px rgba(32,35,31,.035)!important;
+}
+.kv-admin-products table,.kv-admin-customers table { width:100%; border-collapse:separate!important; border-spacing:0!important; }
+.kv-admin-products th,.kv-admin-customers th {
+  position:sticky; top:0; background:#f4f2eb!important; color:var(--admin-muted)!important;
+  border-bottom:1px solid var(--admin-line)!important; font-size:10px!important;
+  text-transform:uppercase; letter-spacing:.09em!important; white-space:nowrap;
+}
+.kv-admin-products td,.kv-admin-customers td { color:var(--admin-ink)!important; border-bottom:1px solid #efede6!important; }
+.kv-admin-products tbody tr:hover,.kv-admin-customers tbody tr:hover { background:#f8f7f2!important; }
+.kv-admin-products .thumbPlaceholder { background:#eeece5!important; border-radius:12px!important; }
+.kv-admin-products .actionBtns button,.kv-admin-customers .actionBtns button { border-radius:10px!important; }
+
