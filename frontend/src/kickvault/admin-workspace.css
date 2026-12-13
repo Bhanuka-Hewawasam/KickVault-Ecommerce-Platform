@@ -147,3 +147,37 @@
 .kv-admin-sales .barLabel,.kv-admin-sales .rankName { color:var(--admin-ink)!important; }
 .kv-admin-sales .barAmountLabel,.kv-admin-sales .rankCount { color:var(--admin-muted)!important; }
 
+
+/* Tablet and mobile admin layout */
+@media (max-width:1100px) {
+  .kv-admin-dashboard .statsGrid,.kv-admin-sales .summaryGrid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .kv-admin-dashboard .bottomGrid { grid-template-columns:1fr!important; }
+}
+@media (max-width:760px) {
+  .kv-admin { display:block!important; }
+  .kv-admin > aside { width:100%!important; height:auto!important; min-height:0!important; position:relative!important; }
+  .kv-admin > aside > div:first-child { padding:12px 16px!important; }
+  .kv-admin > aside nav { display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px!important; padding:8px!important; }
+  .kv-admin > aside nav button { justify-content:center!important; padding:10px 4px!important; font-size:10px!important; }
+  .kv-admin > aside nav button span:first-child { width:auto!important; font-size:17px!important; }
+  .kv-admin > aside nav button span:last-child { display:none!important; }
+  .kv-admin > aside > div:last-child { display:flex!important; flex-direction:row!important; justify-content:flex-end; padding:8px!important; }
+  .kv-admin > aside > div:last-child > div { display:none!important; }
+  .kv-admin > aside > div:last-child button { width:auto!important; }
+  .kv-admin > div > header { position:relative!important; padding:12px 16px!important; }
+  .kv-admin > div > header h2 { font-size:17px!important; }
+  .kv-admin > div > header span { font-size:11px!important; }
+  .kv-admin > div > div { padding:18px 14px!important; }
+  .kv-admin-dashboard .statsGrid,.kv-admin-sales .summaryGrid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:10px!important; }
+  .kv-admin-dashboard .statCard { padding:14px!important; gap:10px!important; }
+  .kv-admin-dashboard .statIcon { width:38px!important; height:38px!important; font-size:18px!important; }
+  .kv-admin-dashboard .statValue { font-size:19px!important; }
+  .kv-admin-orders .orderRow { padding:14px!important; }
+}
+@media (max-width:460px) {
+  .kv-admin-dashboard .statsGrid,.kv-admin-sales .summaryGrid { grid-template-columns:1fr!important; }
+  .kv-admin-page .header { align-items:flex-start!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kv-admin *, .kv-admin *::before, .kv-admin *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}
