@@ -68,9 +68,9 @@ function AdminCustomers() {
 
   return (
     <div className="kv-admin-page kv-admin-customers" style={styles.container}>
-      {toast && <div style={styles.toast}>{toast}</div>}
+      {toast && <div className="toast" style={styles.toast}>{toast}</div>}
 
-      <div style={styles.header}>
+      <div className="header" style={styles.header}>
         <div>
           <h2 style={styles.title}>Customer Management</h2>
           <p style={styles.sub}>{customers.length} registered customers</p>
@@ -78,7 +78,7 @@ function AdminCustomers() {
       </div>
 
       {/* Search */}
-      <div style={styles.searchWrap}>
+      <div className="searchWrap" style={styles.searchWrap}>
         <span>🔍</span>
         <input
           style={styles.searchInput}
@@ -91,7 +91,7 @@ function AdminCustomers() {
       {loading ? (
         <div style={styles.loadingBox}>Loading customers...</div>
       ) : (
-        <div style={styles.tableWrap}>
+        <div className="tableWrap" style={styles.tableWrap}>
           <table style={styles.table}>
             <thead>
               <tr style={styles.thead}>
@@ -126,7 +126,7 @@ function AdminCustomers() {
                     </span>
                   </td>
                   <td style={styles.td}>
-                    <div style={styles.actionBtns}>
+                    <div className="actionBtns" style={styles.actionBtns}>
                       <button onClick={() => viewHistory(c)} style={styles.viewBtn}>📋 History</button>
                       <button
                         onClick={() => toggleBlock(c)}
@@ -148,9 +148,9 @@ function AdminCustomers() {
 
       {/* Purchase History Modal */}
       {selected && (
-        <div style={styles.overlay}>
-          <div style={styles.modal}>
-            <div style={styles.modalHeader}>
+        <div className="overlay" style={styles.overlay}>
+          <div className="modal" style={styles.modal}>
+            <div className="modalHeader" style={styles.modalHeader}>
               <div>
                 <h3 style={styles.modalTitle}>📋 Purchase History</h3>
                 <p style={styles.modalSub}>{selected.fullName || selected.email}</p>
@@ -187,8 +187,8 @@ function AdminCustomers() {
                 </table>
               )}
             </div>
-            <div style={styles.modalFooter}>
-              <div style={styles.totalRow}>
+            <div className="modalFooter" style={styles.modalFooter}>
+              <div className="totalRow" style={styles.totalRow}>
                 <span style={{ color: '#64748b', fontWeight: '600' }}>Total Spent:</span>
                 <strong style={{ color: '#7c3aed', fontSize: '18px' }}>
                   Rs. {orders.reduce((s, o) => s + (o.totalAmount || 0), 0).toLocaleString()}
