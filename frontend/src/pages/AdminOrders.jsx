@@ -113,11 +113,11 @@ function AdminOrders() {
   });
 
   return (
-    <div style={styles.container}>
-      {toast && <div style={styles.toast}>{toast}</div>}
+    <div className="kv-admin-page kv-admin-orders" style={styles.container}>
+      {toast && <div className="toast" style={styles.toast}>{toast}</div>}
 
       {/* Header */}
-      <div style={styles.header}>
+      <div className="header" style={styles.header}>
         <div>
           <h2 style={styles.title}>Order Management</h2>
           <p style={styles.sub}>{orders.length} total orders</p>
@@ -125,7 +125,7 @@ function AdminOrders() {
       </div>
 
       {/* Filters */}
-      <div style={styles.filtersRow}>
+      <div className="filtersRow" style={styles.filtersRow}>
         <div style={styles.searchWrap}>
           <span>🔍</span>
           <input
@@ -135,7 +135,7 @@ function AdminOrders() {
             onChange={e => setSearch(e.target.value)}
           />
         </div>
-        <div style={styles.statusTabs}>
+        <div className="statusTabs" style={styles.statusTabs}>
           {['ALL', ...STATUS_OPTIONS].map(s => {
             const sc = s !== 'ALL' ? statusStyle(s) : { color: '#475569', bg: 'white', border: '#e2e8f0' };
             return (
@@ -163,19 +163,19 @@ function AdminOrders() {
       ) : filtered.length === 0 ? (
         <div style={styles.emptyBox}>No orders found.</div>
       ) : (
-        <div style={styles.orderList}>
+        <div className="orderList" style={styles.orderList}>
           {filtered.map(order => {
             const sc = statusStyle(order.status);
             const isExpanded = expandedOrder === order.id;
             return (
-              <div key={order.id} style={styles.orderCard}>
+              <div key={order.id} className="orderCard" style={styles.orderCard}>
                 {/* Order row */}
-                <div style={styles.orderRow}>
+                <div className="orderRow" style={styles.orderRow}>
                   <div style={styles.orderLeft}>
-                    <div style={styles.orderId}>#{order.id}</div>
+                    <div className="orderId" style={styles.orderId}>#{order.id}</div>
                     <div>
-                      <div style={styles.orderEmail}>{order.userEmail || order.user?.email || 'N/A'}</div>
-                      <div style={styles.orderDate}>
+                      <div className="orderEmail" style={styles.orderEmail}>{order.userEmail || order.user?.email || 'N/A'}</div>
+                      <div className="orderDate" style={styles.orderDate}>
                         {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'N/A'}
                       </div>
                     </div>
@@ -187,7 +187,7 @@ function AdminOrders() {
                     </span>
                   </div>
 
-                  <div style={styles.orderAmount}>
+                  <div className="orderAmount" style={styles.orderAmount}>
                     Rs. {(order.totalAmount || 0).toLocaleString()}
                   </div>
 
@@ -214,7 +214,7 @@ function AdminOrders() {
 
                 {/* Expanded items */}
                 {isExpanded && (
-                  <div style={styles.orderItems}>
+                  <div className="orderItems" style={styles.orderItems}>
                     {(order.orderItems || order.items || []).length === 0 ? (
                       <p style={{ color: '#94a3b8', fontSize: '13px' }}>No item details available.</p>
                     ) : (

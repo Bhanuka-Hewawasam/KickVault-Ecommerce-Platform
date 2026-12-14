@@ -1,0 +1,183 @@
+/* KickVault Day 04 — Admin workspace
+   Uses the shared editorial palette; all admin data and actions remain in React. */
+.kv-admin {
+  --admin-paper:var(--kv-paper); --admin-surface:var(--kv-surface);
+  --admin-ink:var(--kv-ink); --admin-muted:var(--kv-muted);
+  --admin-line:var(--kv-line); --admin-accent:var(--kv-accent);
+  min-height:100vh!important; background:var(--admin-paper)!important;
+  color:var(--admin-ink)!important; font-family:Inter,system-ui,sans-serif!important;
+}
+.kv-admin button,.kv-admin input,.kv-admin select,.kv-admin textarea { font:inherit; }
+.kv-admin button:focus-visible,.kv-admin input:focus-visible,.kv-admin select:focus-visible {
+  outline:3px solid rgba(104,116,90,.28)!important; outline-offset:2px;
+}
+.kv-admin > aside {
+  background:#242820!important; border-right:1px solid rgba(255,255,255,.08);
+  box-shadow:8px 0 32px rgba(32,35,31,.06);
+}
+.kv-admin > aside > div:first-child { border-bottom-color:rgba(255,255,255,.1)!important; }
+.kv-admin > aside > div:first-child > div:first-child {
+  background:var(--kv-accent)!important; border-radius:13px!important;
+  box-shadow:none!important;
+}
+.kv-admin > aside nav button {
+  border:1px solid transparent!important; border-radius:12px!important;
+  color:rgba(255,255,255,.64)!important; transition:background .18s ease,color .18s ease,border-color .18s ease!important;
+}
+.kv-admin > aside nav button:hover { background:rgba(255,255,255,.08)!important; color:#fff!important; transform:none!important; }
+.kv-admin > aside nav button[style*="linear-gradient"] {
+  background:rgba(190,199,174,.16)!important; color:#fff!important;
+  border-color:rgba(190,199,174,.24)!important;
+}
+.kv-admin > aside > div:last-child { border-top-color:rgba(255,255,255,.1)!important; }
+.kv-admin > aside button[title="Logout"] { background:rgba(195,111,91,.16)!important; color:#efb7a8!important; }
+.kv-admin > div { min-width:0; background:var(--admin-paper)!important; }
+.kv-admin > div > header {
+  background:rgba(255,254,250,.92)!important; border-bottom:1px solid var(--admin-line)!important;
+  box-shadow:0 6px 24px rgba(32,35,31,.035); backdrop-filter:blur(18px);
+}
+.kv-admin > div > header h2 { color:var(--admin-ink)!important; font-size:19px!important; letter-spacing:-.04em!important; }
+.kv-admin > div > header button { border:1px solid var(--admin-line)!important; background:#fff!important; color:var(--admin-ink)!important; border-radius:11px!important; }
+.kv-admin > div > header span { color:var(--admin-muted)!important; }
+.kv-admin > div > div { min-width:0; }
+.kv-admin-page { display:flex; flex-direction:column; gap:22px; min-width:0; color:var(--admin-ink); }
+.kv-admin-page h1,.kv-admin-page h2,.kv-admin-page h3,.kv-admin-page h4 { color:var(--admin-ink)!important; letter-spacing:-.045em; }
+.kv-admin-page p { color:var(--admin-muted); }
+.kv-admin-page button { cursor:pointer; transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important; }
+.kv-admin-page button:hover:not(:disabled) { transform:translateY(-1px); }
+.kv-admin-page button:disabled { opacity:.5; cursor:not-allowed; }
+.kv-admin-page input,.kv-admin-page select,.kv-admin-page textarea {
+  min-height:42px; background:#fff!important; color:var(--admin-ink)!important;
+  border:1px solid var(--admin-line)!important; border-radius:11px!important; box-shadow:none!important;
+}
+.kv-admin-page input:focus,.kv-admin-page select:focus,.kv-admin-page textarea:focus {
+  border-color:var(--admin-accent)!important; box-shadow:0 0 0 4px rgba(104,116,90,.11)!important; outline:0!important;
+}
+
+/* Dashboard overview: calmer metrics and clear hierarchy */
+.kv-admin-dashboard .statsGrid { grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:16px!important; }
+.kv-admin-dashboard .statCard,.kv-admin-dashboard .card {
+  background:var(--admin-surface)!important; border:1px solid var(--admin-line)!important;
+  border-radius:20px!important; box-shadow:0 12px 34px rgba(32,35,31,.045)!important;
+}
+.kv-admin-dashboard .statCard { padding:22px!important; gap:16px!important; min-width:0; }
+.kv-admin-dashboard .statIcon { width:48px!important; height:48px!important; border-radius:15px!important; background:var(--kv-soft)!important; color:var(--kv-accent-dark)!important; }
+.kv-admin-dashboard .statValue { color:var(--admin-ink)!important; font-size:clamp(20px,2.2vw,28px)!important; letter-spacing:-.05em!important; }
+.kv-admin-dashboard .statLabel { color:var(--admin-muted)!important; font-size:12px!important; font-weight:700!important; }
+
+
+/* Dashboard tables, alerts and top-product chart */
+.kv-admin-dashboard .bottomGrid { grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr)!important; gap:18px!important; }
+.kv-admin-dashboard .card { padding:22px!important; min-width:0; overflow:hidden; }
+.kv-admin-dashboard .cardTitle { color:var(--admin-ink)!important; font-size:17px!important; }
+.kv-admin-dashboard table { border-collapse:separate!important; border-spacing:0!important; }
+.kv-admin-dashboard th { color:var(--admin-muted)!important; border-bottom:1px solid var(--admin-line)!important; font-size:10px!important; }
+.kv-admin-dashboard td { color:var(--admin-ink)!important; border-bottom:1px solid #f0eee8; }
+.kv-admin-dashboard tr[style*="background"] { background:#f8f7f2!important; }
+.kv-admin-dashboard .alertBanner { border-radius:14px!important; padding:15px 18px!important; }
+.kv-admin-dashboard .chartBarWrap { background:#eeece5!important; }
+.kv-admin-dashboard .chartBar { background:var(--kv-accent)!important; }
+.kv-admin-dashboard .chartValue { color:var(--kv-accent-dark)!important; }
+
+
+/* Product inventory: scan-friendly table and admin controls */
+.kv-admin-products .header,.kv-admin-orders .header,.kv-admin-customers .header,.kv-admin-sales .header {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+}
+.kv-admin-products .tableWrap,.kv-admin-customers .tableWrap {
+  overflow:auto; background:var(--admin-surface)!important; border:1px solid var(--admin-line)!important;
+  border-radius:18px!important; box-shadow:0 10px 30px rgba(32,35,31,.035)!important;
+}
+.kv-admin-products table,.kv-admin-customers table { width:100%; border-collapse:separate!important; border-spacing:0!important; }
+.kv-admin-products th,.kv-admin-customers th {
+  position:sticky; top:0; background:#f4f2eb!important; color:var(--admin-muted)!important;
+  border-bottom:1px solid var(--admin-line)!important; font-size:10px!important;
+  text-transform:uppercase; letter-spacing:.09em!important; white-space:nowrap;
+}
+.kv-admin-products td,.kv-admin-customers td { color:var(--admin-ink)!important; border-bottom:1px solid #efede6!important; }
+.kv-admin-products tbody tr:hover,.kv-admin-customers tbody tr:hover { background:#f8f7f2!important; }
+.kv-admin-products .thumbPlaceholder { background:#eeece5!important; border-radius:12px!important; }
+.kv-admin-products .actionBtns button,.kv-admin-customers .actionBtns button { border-radius:10px!important; }
+
+
+/* Order management: status-led order cards and readable detail rows */
+.kv-admin-orders .filtersRow { display:flex; flex-wrap:wrap; align-items:center; gap:12px!important; }
+.kv-admin-orders .statusTabs { display:flex; flex-wrap:wrap; gap:8px!important; }
+.kv-admin-orders .statusTabs button {
+  border:1px solid var(--admin-line)!important; background:#fff!important; color:var(--admin-muted)!important;
+  border-radius:999px!important; padding:9px 14px!important;
+}
+.kv-admin-orders .statusTabs button[style*="background"] { background:var(--kv-soft)!important; color:var(--kv-accent-dark)!important; border-color:#d9dfd0!important; }
+.kv-admin-orders .orderList { display:grid; gap:12px; }
+.kv-admin-orders .orderRow {
+  background:var(--admin-surface)!important; border:1px solid var(--admin-line)!important;
+  border-radius:18px!important; padding:18px!important; box-shadow:0 8px 24px rgba(32,35,31,.035)!important;
+}
+.kv-admin-orders .orderId { color:var(--admin-ink)!important; font-weight:800!important; }
+.kv-admin-orders .orderEmail,.kv-admin-orders .orderDate { color:var(--admin-muted)!important; }
+.kv-admin-orders .orderAmount { color:var(--kv-accent-dark)!important; font-weight:800!important; }
+.kv-admin-orders .orderItems { border-top:1px solid var(--admin-line)!important; }
+
+
+/* Customer management and shared modal surfaces */
+.kv-admin-customers .modal,.kv-admin-products .modal,.kv-admin-customers .confirmBox,.kv-admin-products .confirmBox {
+  background:var(--admin-surface)!important; color:var(--admin-ink)!important;
+  border:1px solid var(--admin-line)!important; border-radius:22px!important;
+  box-shadow:0 24px 80px rgba(32,35,31,.2)!important;
+}
+.kv-admin-customers .overlay,.kv-admin-products .overlay { background:rgba(27,30,25,.56)!important; backdrop-filter:blur(7px); }
+.kv-admin-customers .modalHeader,.kv-admin-products .modalHeader { border-bottom:1px solid var(--admin-line)!important; }
+.kv-admin-customers .modalFooter,.kv-admin-products .modalFooter { border-top:1px solid var(--admin-line)!important; }
+.kv-admin-customers .totalRow { background:var(--kv-soft)!important; border-radius:12px!important; padding:12px!important; }
+.kv-admin-customers .toast,.kv-admin-products .toast,.kv-admin-orders .toast { background:var(--admin-ink)!important; color:#fff!important; border-radius:13px!important; box-shadow:0 16px 42px rgba(32,35,31,.18)!important; }
+
+
+/* Sales report: chart cards, summary metrics and status breakdown */
+.kv-admin-sales .summaryGrid { grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:14px!important; }
+.kv-admin-sales .summaryGrid > div,.kv-admin-sales .chartCard,.kv-admin-sales .card {
+  background:var(--admin-surface)!important; border:1px solid var(--admin-line)!important;
+  border-radius:18px!important; box-shadow:0 10px 30px rgba(32,35,31,.04)!important;
+}
+.kv-admin-sales .summaryGrid > div { padding:20px!important; }
+.kv-admin-sales .cardLabel { color:var(--admin-muted)!important; font-size:12px!important; }
+.kv-admin-sales .chartHeader { border-bottom:1px solid var(--admin-line)!important; }
+.kv-admin-sales .toggleRow button { border-radius:999px!important; }
+.kv-admin-sales .barWrap,.kv-admin-sales .statusBarWrap { background:#eeece5!important; }
+.kv-admin-sales .barWrap > div,.kv-admin-sales .statusBarWrap > div { background:var(--kv-accent)!important; }
+.kv-admin-sales .barLabel,.kv-admin-sales .rankName { color:var(--admin-ink)!important; }
+.kv-admin-sales .barAmountLabel,.kv-admin-sales .rankCount { color:var(--admin-muted)!important; }
+
+
+/* Tablet and mobile admin layout */
+@media (max-width:1100px) {
+  .kv-admin-dashboard .statsGrid,.kv-admin-sales .summaryGrid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .kv-admin-dashboard .bottomGrid { grid-template-columns:1fr!important; }
+}
+@media (max-width:760px) {
+  .kv-admin { display:block!important; }
+  .kv-admin > aside { width:100%!important; height:auto!important; min-height:0!important; position:relative!important; }
+  .kv-admin > aside > div:first-child { padding:12px 16px!important; }
+  .kv-admin > aside nav { display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px!important; padding:8px!important; }
+  .kv-admin > aside nav button { justify-content:center!important; padding:10px 4px!important; font-size:10px!important; }
+  .kv-admin > aside nav button span:first-child { width:auto!important; font-size:17px!important; }
+  .kv-admin > aside nav button span:last-child { display:none!important; }
+  .kv-admin > aside > div:last-child { display:flex!important; flex-direction:row!important; justify-content:flex-end; padding:8px!important; }
+  .kv-admin > aside > div:last-child > div { display:none!important; }
+  .kv-admin > aside > div:last-child button { width:auto!important; }
+  .kv-admin > div > header { position:relative!important; padding:12px 16px!important; }
+  .kv-admin > div > header h2 { font-size:17px!important; }
+  .kv-admin > div > header span { font-size:11px!important; }
+  .kv-admin > div > div { padding:18px 14px!important; }
+  .kv-admin-dashboard .statsGrid,.kv-admin-sales .summaryGrid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:10px!important; }
+  .kv-admin-dashboard .statCard { padding:14px!important; gap:10px!important; }
+  .kv-admin-dashboard .statIcon { width:38px!important; height:38px!important; font-size:18px!important; }
+  .kv-admin-dashboard .statValue { font-size:19px!important; }
+  .kv-admin-orders .orderRow { padding:14px!important; }
+}
+@media (max-width:460px) {
+  .kv-admin-dashboard .statsGrid,.kv-admin-sales .summaryGrid { grid-template-columns:1fr!important; }
+  .kv-admin-page .header { align-items:flex-start!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kv-admin *, .kv-admin *::before, .kv-admin *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}

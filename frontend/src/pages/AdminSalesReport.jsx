@@ -85,8 +85,8 @@ function AdminSalesReport() {
   if (loading) return <div style={styles.loadingBox}>Loading sales data...</div>;
 
   return (
-    <div style={styles.container}>
-      <div style={styles.header}>
+    <div className="kv-admin-page kv-admin-sales" style={styles.container}>
+      <div className="header" style={styles.header}>
         <div>
           <h2 style={styles.title}>Sales Report</h2>
           <p style={styles.sub}>Overview of KickVault revenue & performance</p>
@@ -101,26 +101,26 @@ function AdminSalesReport() {
       )}
 
       {/* Summary cards */}
-      <div style={styles.summaryGrid}>
+      <div className="summaryGrid" style={styles.summaryGrid}>
         {[
           { label: 'Total Revenue', value: `Rs. ${totalRevenue.toLocaleString()}`, icon: '💰', color: '#059669', bg: 'rgba(16,185,129,0.10)' },
           { label: 'Completed Orders', value: totalOrders, icon: '✅', color: '#7c3aed', bg: 'rgba(124,58,237,0.10)' },
           { label: 'Avg. Order Value', value: `Rs. ${avgOrder.toLocaleString()}`, icon: '📊', color: '#2563eb', bg: 'rgba(37,99,235,0.10)' },
           { label: 'Cancellation Rate', value: `${cancelRate}%`, icon: '❌', color: '#dc2626', bg: 'rgba(220,38,38,0.10)' },
         ].map((card, i) => (
-          <div key={i} style={styles.summaryCard}>
-            <div style={{ ...styles.cardIcon, background: card.bg, color: card.color }}>{card.icon}</div>
-            <div style={{ ...styles.cardValue, color: card.color }}>{card.value}</div>
-            <div style={styles.cardLabel}>{card.label}</div>
+          <div key={i} className="summaryCard" style={styles.summaryCard}>
+            <div className="cardIcon" style={{ ...styles.cardIcon, background: card.bg, color: card.color }}>{card.icon}</div>
+            <div className="cardValue" style={{ ...styles.cardValue, color: card.color }}>{card.value}</div>
+            <div className="cardLabel" style={styles.cardLabel}>{card.label}</div>
           </div>
         ))}
       </div>
 
       {/* Bar Chart */}
-      <div style={styles.chartCard}>
-        <div style={styles.chartHeader}>
+      <div className="chartCard" style={styles.chartCard}>
+        <div className="chartHeader" style={styles.chartHeader}>
           <h3 style={styles.cardTitle}>📈 Revenue Trend</h3>
-          <div style={styles.toggleRow}>
+          <div className="toggleRow" style={styles.toggleRow}>
             <button
               onClick={() => setView('daily')}
               style={{ ...styles.toggleBtn, ...(view === 'daily' ? styles.toggleActive : {}) }}
@@ -135,11 +135,11 @@ function AdminSalesReport() {
         {chartData.length === 0 ? (
           <p style={styles.emptyChart}>No sales data available.</p>
         ) : (
-          <div style={styles.barChart}>
+          <div className="barChart" style={styles.barChart}>
             {chartData.map((d, i) => (
               <div key={i} style={styles.barGroup}>
                 <div style={styles.barAmountLabel}>Rs. {(d.value / 1000).toFixed(0)}k</div>
-                <div style={styles.barWrap}>
+                <div className="barWrap" style={styles.barWrap}>
                   <div
                     style={{
                       ...styles.bar,
@@ -150,7 +150,7 @@ function AdminSalesReport() {
                     }}
                   />
                 </div>
-                <div style={styles.barLabel}>{d.label}</div>
+                <div className="barLabel" style={styles.barLabel}>{d.label}</div>
               </div>
             ))}
           </div>
@@ -158,22 +158,22 @@ function AdminSalesReport() {
       </div>
 
       {/* Bottom row */}
-      <div style={styles.bottomGrid}>
+      <div className="bottomGrid" style={styles.bottomGrid}>
 
         {/* Top Products */}
-        <div style={styles.card}>
+        <div className="card" style={styles.card}>
           <h3 style={styles.cardTitle}>🏆 Best Selling Products</h3>
           {topProducts.length === 0 ? (
             <p style={styles.emptyChart}>No product data yet.</p>
           ) : (
-            <div style={styles.rankList}>
+            <div className="rankList" style={styles.rankList}>
               {topProducts.map((p, i) => (
                 <div key={i} style={styles.rankRow}>
                   <div style={{ ...styles.rankNum, background: i === 0 ? '#fef3c7' : i === 1 ? '#f1f5f9' : '#fff7ed', color: i === 0 ? '#d97706' : '#64748b' }}>
                     {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`}
                   </div>
-                  <div style={styles.rankName}>{p.name}</div>
-                  <div style={styles.rankCount}>{p.count} sold</div>
+                  <div className="rankName" style={styles.rankName}>{p.name}</div>
+                  <div className="rankCount" style={styles.rankCount}>{p.count} sold</div>
                 </div>
               ))}
             </div>
@@ -181,9 +181,9 @@ function AdminSalesReport() {
         </div>
 
         {/* Order Status Breakdown */}
-        <div style={styles.card}>
+        <div className="card" style={styles.card}>
           <h3 style={styles.cardTitle}>📋 Order Status Breakdown</h3>
-          <div style={styles.statusBreakdown}>
+          <div className="statusBreakdown" style={styles.statusBreakdown}>
             {Object.entries(statusCount).map(([status, count], i) => {
               const colors = {
                 DELIVERED: '#059669', CONFIRMED: '#2563eb',
@@ -196,7 +196,7 @@ function AdminSalesReport() {
                     <span style={{ ...styles.statusDot, background: colors[status] || '#94a3b8' }} />
                     <span style={styles.statusName}>{status}</span>
                   </div>
-                  <div style={styles.statusBarWrap}>
+                  <div className="statusBarWrap" style={styles.statusBarWrap}>
                     <div style={{ ...styles.statusBar, width: `${pct}%`, background: colors[status] || '#94a3b8' }} />
                   </div>
                   <div style={styles.statusCount}>{count} ({pct}%)</div>
