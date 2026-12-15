@@ -101,3 +101,17 @@
 .kv-login-page .login-form-panel h1,
 .kv-login-page .login-form-panel h2,
 .kv-login-page .login-form-panel label { color: var(--kv-ink) !important; }
+
+.kv-login-page .login-form-panel input {
+  min-height: 50px !important; border: 1px solid var(--kv-line) !important;
+  border-radius: 3px !important; background: #fbfaf6 !important;
+  color: var(--kv-ink) !important; box-shadow: none !important;
+}
+.kv-login-page .login-form-panel input:focus { border-color: var(--kv-olive) !important; box-shadow: 0 0 0 3px rgba(105,115,78,.13) !important; }
+.kv-login-page .login-form-panel button[type="submit"] {
+  border-radius: 3px !important; background: var(--kv-ink) !important;
+  color: white !important; box-shadow: none !important;
+}
+.kv-login-page .btn-google { border-radius: 3px !important; border-color: var(--kv-line) !important; background: #fffefa !important; color: var(--kv-ink) !important; }
+.kv-login-page .noise-overlay,
+.kv-login-page > div[style*="position: fixed"] { opacity: .12 !important; }
