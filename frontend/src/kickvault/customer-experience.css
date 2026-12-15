@@ -140,3 +140,15 @@
 .kv-orders-page .tracking-step-ultra strong { color: var(--kv-ink) !important; }
 .kv-orders-page .tracking-step-ultra p { color: var(--kv-muted) !important; }
 .kv-orders-page button { border-radius: 3px !important; box-shadow: none !important; }
+
+.kv-orders-page .order-body-grid { background: #fffefa !important; }
+.kv-orders-page .ultra-order-card [style*="rgba(15, 20, 35"] { background: #fffefa !important; }
+.kv-orders-page .ultra-order-card [style*="rgba(255,255,255,0.02)"],
+.kv-orders-page .ultra-order-card [style*="rgba(255,255,255,0.03)"] {
+  background: #f7f5ef !important; border-color: var(--kv-line) !important;
+}
+.kv-orders-page .ultra-order-card [style*="color: #fff"],
+.kv-orders-page .ultra-order-card [style*="color: '#fff'"] { color: var(--kv-ink) !important; }
+.kv-orders-page .ultra-order-card [style*="rgba(255,255,255,0.04)"] { background: #eeece4 !important; }
+.kv-orders-page .ultra-order-card [style*="rgba(255,255,255,0.05)"] { background: var(--kv-line) !important; }
+.kv-orders-page .ultra-order-card [style*="rgba(255,107,0"] { border-color: rgba(105,115,78,.22) !important; }
