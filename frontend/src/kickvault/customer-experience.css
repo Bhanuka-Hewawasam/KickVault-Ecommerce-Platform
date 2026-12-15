@@ -81,3 +81,23 @@
 .kv-auth-page .alert { border-radius: 3px !important; font-size: 13px !important; }
 .kv-auth-page .timeline-list span,
 .kv-auth-page .showcase-grid div { border-radius: 3px !important; background: rgba(105,115,78,.08) !important; border-color: rgba(105,115,78,.14) !important; color: var(--kv-ink) !important; }
+
+.kv-login-page {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  overflow-x: hidden !important; background: var(--kv-paper) !important; color: var(--kv-ink) !important;
+}
+.kv-login-page .login-shell {
+  width: min(1180px, calc(100% - 32px)) !important; min-height: 650px !important;
+  margin: 24px auto !important; border-radius: 6px !important;
+  border: 1px solid var(--kv-line) !important; background: var(--kv-card) !important;
+  box-shadow: var(--kv-shadow) !important; backdrop-filter: none !important;
+}
+.kv-login-page .login-showcase { background: #252820 !important; }
+.kv-login-page .login-showcase h1,
+.kv-login-page .login-showcase h2,
+.kv-login-page .login-showcase p { color: #fffefa !important; }
+.kv-login-page .login-showcase [style*="255,107,0"] { border-color: rgba(255,254,250,.2) !important; }
+.kv-login-page .login-form-panel { background: var(--kv-card) !important; color: var(--kv-ink) !important; }
+.kv-login-page .login-form-panel h1,
+.kv-login-page .login-form-panel h2,
+.kv-login-page .login-form-panel label { color: var(--kv-ink) !important; }
