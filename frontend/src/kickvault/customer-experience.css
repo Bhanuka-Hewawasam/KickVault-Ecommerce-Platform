@@ -23,3 +23,27 @@
   gap: clamp(28px, 5vw, 76px) !important;
 }
 .kv-auth-page .auth-shell.reverse { grid-template-columns: minmax(360px, .86fr) minmax(0, 1fr) !important; }
+
+.kv-auth-page .auth-card {
+  max-width: 500px !important;
+  padding: clamp(26px, 4vw, 48px) !important;
+  border: 1px solid rgba(44,48,36,.08) !important;
+  border-radius: 8px !important;
+  background: var(--kv-card) !important;
+  box-shadow: var(--kv-shadow) !important;
+}
+.kv-auth-page .brand-mark {
+  width: 54px !important; height: 54px !important;
+  margin-bottom: 26px !important; border-radius: 4px !important;
+  color: var(--kv-card) !important; background: var(--kv-olive) !important;
+  box-shadow: none !important; font-size: 25px !important;
+}
+.kv-auth-page .auth-card h2 {
+  color: var(--kv-ink) !important; font-size: clamp(29px, 4vw, 38px) !important;
+  line-height: 1.05 !important; letter-spacing: -.055em !important;
+}
+.kv-auth-page .muted { color: var(--kv-muted) !important; margin: 12px 0 30px !important; }
+.kv-auth-page .auth-showcase { padding: clamp(12px, 2vw, 32px) !important; color: var(--kv-ink) !important; }
+.kv-auth-page .auth-showcase h1 { color: var(--kv-ink) !important; letter-spacing: -.065em !important; line-height: .98 !important; }
+.kv-auth-page .auth-showcase p { color: var(--kv-muted) !important; }
+.kv-auth-page .eyebrow { color: var(--kv-olive-dark) !important; background: rgba(105,115,78,.10) !important; border: 1px solid rgba(105,115,78,.18) !important; }
