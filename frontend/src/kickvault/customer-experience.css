@@ -1,0 +1,25 @@
+/* KickVault Day 05 — customer account and order experience */
+:root {
+  --kv-paper: #f4f1e9;
+  --kv-card: #fffefa;
+  --kv-ink: #252820;
+  --kv-muted: #77796e;
+  --kv-line: #e5e1d7;
+  --kv-olive: #69734e;
+  --kv-olive-dark: #4e5938;
+  --kv-shadow: 0 24px 70px rgba(38, 40, 31, .10);
+}
+.kv-auth-page {
+  min-height: 100vh !important;
+  padding: clamp(18px, 4vw, 56px) !important;
+  color: var(--kv-ink) !important;
+  background: var(--kv-paper) !important;
+  background-image: radial-gradient(circle at 8% 12%, rgba(105,115,78,.13), transparent 28%), radial-gradient(circle at 92% 88%, rgba(105,115,78,.10), transparent 30%) !important;
+}
+.kv-auth-page .orb { display: none !important; }
+.kv-auth-page .auth-shell {
+  width: min(1120px, 100%) !important;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .86fr) !important;
+  gap: clamp(28px, 5vw, 76px) !important;
+}
+.kv-auth-page .auth-shell.reverse { grid-template-columns: minmax(360px, .86fr) minmax(0, 1fr) !important; }
