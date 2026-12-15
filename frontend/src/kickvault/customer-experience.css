@@ -47,3 +47,19 @@
 .kv-auth-page .auth-showcase h1 { color: var(--kv-ink) !important; letter-spacing: -.065em !important; line-height: .98 !important; }
 .kv-auth-page .auth-showcase p { color: var(--kv-muted) !important; }
 .kv-auth-page .eyebrow { color: var(--kv-olive-dark) !important; background: rgba(105,115,78,.10) !important; border: 1px solid rgba(105,115,78,.18) !important; }
+
+.kv-auth-page .field { gap: 9px !important; }
+.kv-auth-page .field span { color: #4b4e43 !important; font-size: 12px !important; letter-spacing: .06em !important; text-transform: uppercase !important; }
+.kv-auth-page .field input {
+  min-height: 52px !important; padding: 14px 16px !important;
+  border: 1px solid var(--kv-line) !important; border-radius: 3px !important;
+  background: #fbfaf6 !important; color: var(--kv-ink) !important;
+  box-shadow: none !important;
+}
+.kv-auth-page .field input:focus {
+  border-color: var(--kv-olive) !important;
+  box-shadow: 0 0 0 3px rgba(105,115,78,.13) !important;
+  background: white !important;
+}
+.kv-auth-page .field input::placeholder { color: #a3a397 !important; }
+.kv-auth-page .form-stack { gap: 17px !important; }
