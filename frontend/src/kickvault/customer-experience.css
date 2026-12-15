@@ -129,3 +129,14 @@
 .kv-orders-page .ultra-order-card::before { display: none !important; }
 .kv-orders-page .ultra-order-card:hover { box-shadow: 0 22px 54px rgba(38,40,31,.11) !important; }
 .kv-orders-page .status-ultra { border-radius: 3px !important; letter-spacing: .08em !important; }
+
+.kv-orders-page .tracking-step-ultra { gap: 14px !important; }
+.kv-orders-page .tracking-dot-ultra { width: 36px !important; height: 36px !important; box-shadow: none !important; animation: none !important; }
+.kv-orders-page .tracking-dot-ultra.done { background: var(--kv-olive) !important; color: white !important; }
+.kv-orders-page .tracking-dot-ultra.current { background: var(--kv-ink) !important; color: white !important; }
+.kv-orders-page .tracking-dot-ultra.pending { border-color: #d8d5ca !important; background: #f5f3ed !important; color: #898b80 !important; }
+.kv-orders-page .tracking-step-ultra:not(:last-child)::after { left: 17px !important; background: #dedbd1 !important; }
+.kv-orders-page .tracking-step-ultra.done:not(:last-child)::after { background: var(--kv-olive) !important; }
+.kv-orders-page .tracking-step-ultra strong { color: var(--kv-ink) !important; }
+.kv-orders-page .tracking-step-ultra p { color: var(--kv-muted) !important; }
+.kv-orders-page button { border-radius: 3px !important; box-shadow: none !important; }
