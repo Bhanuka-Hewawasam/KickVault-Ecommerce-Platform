@@ -152,3 +152,17 @@
 .kv-orders-page .ultra-order-card [style*="rgba(255,255,255,0.04)"] { background: #eeece4 !important; }
 .kv-orders-page .ultra-order-card [style*="rgba(255,255,255,0.05)"] { background: var(--kv-line) !important; }
 .kv-orders-page .ultra-order-card [style*="rgba(255,107,0"] { border-color: rgba(105,115,78,.22) !important; }
+
+.kv-orders-page .stats-grid { gap: 14px !important; }
+.kv-orders-page .stats-grid > div {
+  border: 1px solid var(--kv-line) !important; border-radius: 4px !important;
+  background: var(--kv-card) !important; box-shadow: 0 10px 28px rgba(38,40,31,.05) !important;
+}
+.kv-orders-page footer { padding: 30px clamp(20px,5vw,64px) !important; background: #252820 !important; }
+.kv-orders-page footer span { color: rgba(255,254,250,.65) !important; }
+.kv-orders-page footer [style*="color: #ff6b00"] { color: #c8cfad !important; }
+.kv-orders-page .status-ultra.pending { color: #856b2c !important; background: #f5eedc !important; border-color: #e7d9b6 !important; }
+.kv-orders-page .status-ultra.confirmed { color: #52647a !important; background: #e9eef3 !important; border-color: #d3dde7 !important; }
+.kv-orders-page .status-ultra.shipped { color: #655c7c !important; background: #efebf5 !important; border-color: #ddd5ea !important; }
+.kv-orders-page .status-ultra.delivered { color: var(--kv-olive-dark) !important; background: #edf0e6 !important; border-color: #d9dfca !important; }
+.kv-orders-page .status-ultra.cancelled { color: #9a4d43 !important; background: #f7eae7 !important; border-color: #ebd2cc !important; }
