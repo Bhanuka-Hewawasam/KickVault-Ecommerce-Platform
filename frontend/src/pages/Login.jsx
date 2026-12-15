@@ -98,7 +98,7 @@ function Login() {
   ];
 
   return (
-    <main className="kv-page" style={{
+    <main className="kv-page kv-auth-page kv-login-page" style={{
       backgroundColor: '#050508',
       minHeight: '100vh',
       fontFamily: "'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif",
