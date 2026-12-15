@@ -115,3 +115,17 @@
 .kv-login-page .btn-google { border-radius: 3px !important; border-color: var(--kv-line) !important; background: #fffefa !important; color: var(--kv-ink) !important; }
 .kv-login-page .noise-overlay,
 .kv-login-page > div[style*="position: fixed"] { opacity: .12 !important; }
+
+.kv-orders-page {
+  min-height: 100vh !important; padding: 0 !important;
+  overflow-x: hidden !important; color: var(--kv-ink) !important;
+  background: var(--kv-paper) !important;
+}
+.kv-orders-page .ultra-order-card {
+  border: 1px solid var(--kv-line) !important; border-radius: 5px !important;
+  background: var(--kv-card) !important; color: var(--kv-ink) !important;
+  box-shadow: 0 16px 44px rgba(38,40,31,.07) !important; backdrop-filter: none !important;
+}
+.kv-orders-page .ultra-order-card::before { display: none !important; }
+.kv-orders-page .ultra-order-card:hover { box-shadow: 0 22px 54px rgba(38,40,31,.11) !important; }
+.kv-orders-page .status-ultra { border-radius: 3px !important; letter-spacing: .08em !important; }
