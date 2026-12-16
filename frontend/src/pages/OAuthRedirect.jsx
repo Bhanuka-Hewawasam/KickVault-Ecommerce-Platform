@@ -34,7 +34,7 @@ function OAuth2Redirect() {
       minHeight: '100vh', background: '#050508', color: '#fff',
       fontSize: '18px', gap: '12px'
     }}>
-      <div style={{
+      <div className="kv-oauth-spinner" aria-hidden="true" style={{
         width: '24px', height: '24px',
         border: '3px solid rgba(255,107,0,0.3)',
         borderTop: '3px solid #ff6b00',
