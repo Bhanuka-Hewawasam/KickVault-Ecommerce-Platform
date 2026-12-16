@@ -71,3 +71,7 @@
 .kv-admin .kv-admin-page [class*="status"] { border-radius:3px !important; font-weight:700 !important; letter-spacing:.025em !important; }
 .kv-admin .kv-admin-page [class*="filter"] { gap:8px !important; }
 .kv-admin .kv-admin-page [class*="search"] input { min-height:42px !important; }
+
+.kv-admin .kv-admin-page img { border-radius:3px !important; object-fit:cover !important; }
+.kv-admin .kv-admin-page [class*="avatar"] { border-radius:50% !important; }
+.kv-admin .kv-admin-page [class*="empty"] { border:1px dashed #d8d5ca !important; border-radius:4px !important; background:#faf9f4 !important; }
