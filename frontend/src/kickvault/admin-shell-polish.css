@@ -56,3 +56,8 @@
 .kv-admin [class*="success"] { --admin-state:#65734b; }
 .kv-admin [class*="error"] { --admin-state:#a65345; }
 .kv-admin [class*="warning"] { --admin-state:#9a7838; }
+
+.kv-admin [class*="chart"] { border-radius:4px !important; }
+.kv-admin [class*="bar"] { border-radius:2px 2px 0 0 !important; }
+.kv-admin [class*="metric"],.kv-admin [class*="stat"] { border-radius:4px !important; }
+.kv-admin [class*="metric"] strong,.kv-admin [class*="stat"] strong { color:var(--kv-ink) !important; letter-spacing:-.04em !important; }
