@@ -48,9 +48,9 @@ function AdminPanel() {
   };
 
   return (
-    <div className="kv-admin" style={styles.root}>
+    <div className="kv-admin kv-admin-shell" style={styles.root}>
       {/* Sidebar */}
-      <aside style={{ ...styles.sidebar, width: sidebarOpen ? '240px' : '70px' }}>
+      <aside className="kv-admin-sidebar" style={{ ...styles.sidebar, width: sidebarOpen ? '240px' : '70px' }}>
         {/* Brand */}
         <div style={styles.brand}>
           <div style={styles.brandIcon}>👟</div>
@@ -63,7 +63,7 @@ function AdminPanel() {
         </div>
 
         {/* Nav */}
-        <nav style={styles.nav}>
+        <nav className="kv-admin-navigation" aria-label="Admin sections" style={styles.nav}>
           {tabs.map(tab => (
             <button
               key={tab.key}
@@ -101,7 +101,7 @@ function AdminPanel() {
       {/* Main */}
       <div style={styles.main}>
         {/* Top bar */}
-        <header style={styles.topbar}>
+        <header className="kv-admin-topbar" style={styles.topbar}>
           <div style={styles.topbarLeft}>
             <button onClick={() => setSidebarOpen(!sidebarOpen)} style={styles.menuBtn}>
               {sidebarOpen ? '◀' : '▶'}
@@ -121,7 +121,7 @@ function AdminPanel() {
         </header>
 
         {/* Content */}
-        <div style={styles.content}>
+        <div className="kv-admin-content" style={styles.content}>
           {renderContent()}
         </div>
       </div>
