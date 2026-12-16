@@ -50,7 +50,7 @@ function ForgotPassword() {
   };
 
   return (
-    <main className="kv-page auth-page">
+    <main className="kv-page auth-page kv-auth-page kv-forgot-page">
       <div className="orb orb-one" />
       <div className="orb orb-two" />
       <section className="auth-shell" style={{ justifyContent: 'center' }}>
