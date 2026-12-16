@@ -75,3 +75,6 @@
 .kv-admin .kv-admin-page img { border-radius:3px !important; object-fit:cover !important; }
 .kv-admin .kv-admin-page [class*="avatar"] { border-radius:50% !important; }
 .kv-admin .kv-admin-page [class*="empty"] { border:1px dashed #d8d5ca !important; border-radius:4px !important; background:#faf9f4 !important; }
+
+.kv-admin .kv-admin-page [class*="pagination"] button { min-width:36px !important; min-height:36px !important; border:1px solid #e5e1d7 !important; background:#fffefa !important; }
+.kv-admin .kv-admin-page [class*="pagination"] button[aria-current="page"] { background:#252820 !important; color:#fffefa !important; border-color:#252820 !important; }
