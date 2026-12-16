@@ -29,3 +29,13 @@
 .kv-admin header span { color:var(--kv-muted) !important; font-size:12px !important; letter-spacing:.03em !important; }
 .kv-admin > div > div { padding:clamp(18px,3vw,36px) !important; }
 .kv-admin button { font-family:inherit !important; }
+
+.kv-admin button:focus-visible,
+.kv-admin a:focus-visible,
+.kv-admin input:focus-visible,
+.kv-admin select:focus-visible,
+.kv-admin textarea:focus-visible {
+  outline:3px solid rgba(105,115,78,.28) !important; outline-offset:2px !important;
+}
+.kv-admin input,.kv-admin select,.kv-admin textarea { border-radius:3px !important; border-color:var(--kv-line) !important; background:#fffefa !important; color:var(--kv-ink) !important; box-shadow:none !important; }
+.kv-admin input:focus,.kv-admin select:focus,.kv-admin textarea:focus { border-color:var(--kv-olive) !important; }
