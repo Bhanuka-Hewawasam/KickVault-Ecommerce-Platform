@@ -61,3 +61,8 @@
 .kv-admin [class*="bar"] { border-radius:2px 2px 0 0 !important; }
 .kv-admin [class*="metric"],.kv-admin [class*="stat"] { border-radius:4px !important; }
 .kv-admin [class*="metric"] strong,.kv-admin [class*="stat"] strong { color:var(--kv-ink) !important; letter-spacing:-.04em !important; }
+
+.kv-admin .kv-admin-page h1,.kv-admin .kv-admin-page h2 { color:#252820 !important; letter-spacing:-.045em !important; }
+.kv-admin .kv-admin-page p { color:#77796e; }
+.kv-admin .kv-admin-page button { border-radius:3px !important; }
+.kv-admin .kv-admin-page [class*="card"] { border-color:#e5e1d7 !important; box-shadow:0 12px 34px rgba(38,40,31,.055) !important; }
