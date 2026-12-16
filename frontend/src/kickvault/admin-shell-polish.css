@@ -1,0 +1,9 @@
+/* Day 06 — administrative shell, recovery states and routing polish */
+.kv-admin {
+  --kv-paper:#f4f1e9; --kv-card:#fffefa; --kv-ink:#252820; --kv-muted:#77796e;
+  --kv-line:#e5e1d7; --kv-olive:#69734e; --kv-olive-dark:#4e5938;
+  min-height:100vh !important; color:var(--kv-ink) !important; background:var(--kv-paper) !important;
+  font-family:Inter,system-ui,sans-serif !important;
+}
+.kv-admin > aside { background:#252820 !important; border-right:1px solid rgba(255,255,255,.08) !important; box-shadow:8px 0 28px rgba(37,40,32,.06) !important; }
+.kv-admin > aside > div:first-child { min-height:82px !important; padding:22px 18px !important; border-bottom-color:rgba(255,255,255,.12) !important; }
