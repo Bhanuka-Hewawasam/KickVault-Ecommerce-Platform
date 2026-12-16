@@ -63,7 +63,7 @@ function AdminPanel() {
         </div>
 
         {/* Nav */}
-        <nav className="kv-admin-navigation" aria-label="Admin sections" style={styles.nav}>
+        <nav id="kickvault-admin-navigation" className="kv-admin-navigation" aria-label="Admin sections" style={styles.nav}>
           {tabs.map(tab => (
             <button
               key={tab.key}
@@ -103,7 +103,7 @@ function AdminPanel() {
         {/* Top bar */}
         <header className="kv-admin-topbar" style={styles.topbar}>
           <div style={styles.topbarLeft}>
-            <button onClick={() => setSidebarOpen(!sidebarOpen)} style={styles.menuBtn}>
+            <button onClick={() => setSidebarOpen(!sidebarOpen)} aria-label={sidebarOpen ? "Collapse admin navigation" : "Expand admin navigation"} aria-expanded={sidebarOpen} aria-controls="kickvault-admin-navigation" style={styles.menuBtn}>
               {sidebarOpen ? '◀' : '▶'}
             </button>
             <div>
