@@ -44,3 +44,9 @@
 .kv-admin th { padding:14px 16px !important; color:#77796e !important; background:#f7f5ef !important; border-bottom:1px solid var(--kv-line) !important; font-size:10px !important; letter-spacing:.1em !important; text-transform:uppercase !important; }
 .kv-admin td { padding:15px 16px !important; color:#45483d !important; border-bottom:1px solid #eeece4 !important; font-size:13px !important; }
 .kv-admin tbody tr:hover td { background:#faf9f4 !important; }
+
+.kv-admin [role="dialog"],
+.kv-admin .modal,
+.kv-admin [class*="modal"] { border:1px solid var(--kv-line) !important; border-radius:5px !important; background:var(--kv-card) !important; color:var(--kv-ink) !important; box-shadow:0 28px 90px rgba(30,32,25,.20) !important; }
+.kv-admin [class*="overlay"],
+.kv-admin [class*="backdrop"] { background:rgba(27,29,23,.55) !important; backdrop-filter:blur(5px) !important; }
