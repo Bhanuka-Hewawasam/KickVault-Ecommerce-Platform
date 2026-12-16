@@ -39,3 +39,8 @@
 }
 .kv-admin input,.kv-admin select,.kv-admin textarea { border-radius:3px !important; border-color:var(--kv-line) !important; background:#fffefa !important; color:var(--kv-ink) !important; box-shadow:none !important; }
 .kv-admin input:focus,.kv-admin select:focus,.kv-admin textarea:focus { border-color:var(--kv-olive) !important; }
+
+.kv-admin table { border-collapse:separate !important; border-spacing:0 !important; width:100% !important; }
+.kv-admin th { padding:14px 16px !important; color:#77796e !important; background:#f7f5ef !important; border-bottom:1px solid var(--kv-line) !important; font-size:10px !important; letter-spacing:.1em !important; text-transform:uppercase !important; }
+.kv-admin td { padding:15px 16px !important; color:#45483d !important; border-bottom:1px solid #eeece4 !important; font-size:13px !important; }
+.kv-admin tbody tr:hover td { background:#faf9f4 !important; }
