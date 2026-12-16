@@ -7,3 +7,8 @@
 }
 .kv-admin > aside { background:#252820 !important; border-right:1px solid rgba(255,255,255,.08) !important; box-shadow:8px 0 28px rgba(37,40,32,.06) !important; }
 .kv-admin > aside > div:first-child { min-height:82px !important; padding:22px 18px !important; border-bottom-color:rgba(255,255,255,.12) !important; }
+
+.kv-admin > aside [style*="linear-gradient"] { background:var(--kv-olive) !important; border-radius:4px !important; box-shadow:none !important; }
+.kv-admin > aside nav { padding:20px 12px !important; gap:7px !important; }
+.kv-admin > aside nav button { min-height:46px !important; border-radius:4px !important; border:1px solid transparent !important; color:rgba(255,254,250,.68) !important; transition:background .18s ease,color .18s ease !important; }
+.kv-admin > aside nav button:hover { background:rgba(255,255,255,.08) !important; color:#fffefa !important; }
