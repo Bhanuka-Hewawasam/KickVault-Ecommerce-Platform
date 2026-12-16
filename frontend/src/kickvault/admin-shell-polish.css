@@ -24,3 +24,8 @@
 .kv-admin header { min-height:78px !important; padding:16px clamp(18px,3vw,36px) !important; background:rgba(255,254,250,.94) !important; border-bottom:1px solid var(--kv-line) !important; backdrop-filter:blur(14px) !important; }
 .kv-admin header h2 { color:var(--kv-ink) !important; font-size:20px !important; font-weight:750 !important; letter-spacing:-.04em !important; }
 .kv-admin header button { border:1px solid var(--kv-line) !important; border-radius:4px !important; background:#fffefa !important; color:var(--kv-ink) !important; }
+
+.kv-admin header button:hover { border-color:var(--kv-olive) !important; background:#f2f3eb !important; }
+.kv-admin header span { color:var(--kv-muted) !important; font-size:12px !important; letter-spacing:.03em !important; }
+.kv-admin > div > div { padding:clamp(18px,3vw,36px) !important; }
+.kv-admin button { font-family:inherit !important; }
