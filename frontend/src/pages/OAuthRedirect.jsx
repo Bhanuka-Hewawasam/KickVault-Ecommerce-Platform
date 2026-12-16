@@ -29,7 +29,7 @@ function OAuth2Redirect() {
   }, [navigate, searchParams]);
 
   return (
-    <div style={{
+    <div className="kv-oauth-redirect" role="status" aria-live="polite" style={{
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       minHeight: '100vh', background: '#050508', color: '#fff',
       fontSize: '18px', gap: '12px'
