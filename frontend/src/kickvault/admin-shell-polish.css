@@ -1,0 +1,84 @@
+/* Day 06 — administrative shell, recovery states and routing polish */
+.kv-admin {
+  --kv-paper:#f4f1e9; --kv-card:#fffefa; --kv-ink:#252820; --kv-muted:#77796e;
+  --kv-line:#e5e1d7; --kv-olive:#69734e; --kv-olive-dark:#4e5938;
+  min-height:100vh !important; color:var(--kv-ink) !important; background:var(--kv-paper) !important;
+  font-family:Inter,system-ui,sans-serif !important;
+}
+.kv-admin > aside { background:#252820 !important; border-right:1px solid rgba(255,255,255,.08) !important; box-shadow:8px 0 28px rgba(37,40,32,.06) !important; }
+.kv-admin > aside > div:first-child { min-height:82px !important; padding:22px 18px !important; border-bottom-color:rgba(255,255,255,.12) !important; }
+
+.kv-admin > aside [style*="linear-gradient"] { background:var(--kv-olive) !important; border-radius:4px !important; box-shadow:none !important; }
+.kv-admin > aside nav { padding:20px 12px !important; gap:7px !important; }
+.kv-admin > aside nav button { min-height:46px !important; border-radius:4px !important; border:1px solid transparent !important; color:rgba(255,254,250,.68) !important; transition:background .18s ease,color .18s ease !important; }
+.kv-admin > aside nav button:hover { background:rgba(255,255,255,.08) !important; color:#fffefa !important; }
+
+.kv-admin > aside nav button[style*="linear-gradient"],
+.kv-admin > aside nav button[style*="rgba(124,58,237"] {
+  background:rgba(105,115,78,.28) !important; border-color:rgba(200,207,173,.22) !important; color:#fffefa !important;
+}
+.kv-admin > aside > div:last-child { border-top-color:rgba(255,255,255,.12) !important; padding:16px 12px 20px !important; }
+.kv-admin > aside button[title="Logout"] { min-height:44px !important; border:1px solid rgba(230,170,150,.18) !important; border-radius:4px !important; background:rgba(160,80,65,.15) !important; color:#e5b5a9 !important; }
+
+.kv-admin > div { min-width:0 !important; background:var(--kv-paper) !important; }
+.kv-admin header { min-height:78px !important; padding:16px clamp(18px,3vw,36px) !important; background:rgba(255,254,250,.94) !important; border-bottom:1px solid var(--kv-line) !important; backdrop-filter:blur(14px) !important; }
+.kv-admin header h2 { color:var(--kv-ink) !important; font-size:20px !important; font-weight:750 !important; letter-spacing:-.04em !important; }
+.kv-admin header button { border:1px solid var(--kv-line) !important; border-radius:4px !important; background:#fffefa !important; color:var(--kv-ink) !important; }
+
+.kv-admin header button:hover { border-color:var(--kv-olive) !important; background:#f2f3eb !important; }
+.kv-admin header span { color:var(--kv-muted) !important; font-size:12px !important; letter-spacing:.03em !important; }
+.kv-admin > div > div { padding:clamp(18px,3vw,36px) !important; }
+.kv-admin button { font-family:inherit !important; }
+
+.kv-admin button:focus-visible,
+.kv-admin a:focus-visible,
+.kv-admin input:focus-visible,
+.kv-admin select:focus-visible,
+.kv-admin textarea:focus-visible {
+  outline:3px solid rgba(105,115,78,.28) !important; outline-offset:2px !important;
+}
+.kv-admin input,.kv-admin select,.kv-admin textarea { border-radius:3px !important; border-color:var(--kv-line) !important; background:#fffefa !important; color:var(--kv-ink) !important; box-shadow:none !important; }
+.kv-admin input:focus,.kv-admin select:focus,.kv-admin textarea:focus { border-color:var(--kv-olive) !important; }
+
+.kv-admin table { border-collapse:separate !important; border-spacing:0 !important; width:100% !important; }
+.kv-admin th { padding:14px 16px !important; color:#77796e !important; background:#f7f5ef !important; border-bottom:1px solid var(--kv-line) !important; font-size:10px !important; letter-spacing:.1em !important; text-transform:uppercase !important; }
+.kv-admin td { padding:15px 16px !important; color:#45483d !important; border-bottom:1px solid #eeece4 !important; font-size:13px !important; }
+.kv-admin tbody tr:hover td { background:#faf9f4 !important; }
+
+.kv-admin [role="dialog"],
+.kv-admin .modal,
+.kv-admin [class*="modal"] { border:1px solid var(--kv-line) !important; border-radius:5px !important; background:var(--kv-card) !important; color:var(--kv-ink) !important; box-shadow:0 28px 90px rgba(30,32,25,.20) !important; }
+.kv-admin [class*="overlay"],
+.kv-admin [class*="backdrop"] { background:rgba(27,29,23,.55) !important; backdrop-filter:blur(5px) !important; }
+
+.kv-admin [class*="toast"],
+.kv-admin [class*="notification"] { border:1px solid var(--kv-line) !important; border-radius:4px !important; box-shadow:0 16px 40px rgba(37,40,32,.12) !important; }
+.kv-admin [class*="success"] { --admin-state:#65734b; }
+.kv-admin [class*="error"] { --admin-state:#a65345; }
+.kv-admin [class*="warning"] { --admin-state:#9a7838; }
+
+.kv-admin [class*="chart"] { border-radius:4px !important; }
+.kv-admin [class*="bar"] { border-radius:2px 2px 0 0 !important; }
+.kv-admin [class*="metric"],.kv-admin [class*="stat"] { border-radius:4px !important; }
+.kv-admin [class*="metric"] strong,.kv-admin [class*="stat"] strong { color:var(--kv-ink) !important; letter-spacing:-.04em !important; }
+
+.kv-admin .kv-admin-page h1,.kv-admin .kv-admin-page h2 { color:#252820 !important; letter-spacing:-.045em !important; }
+.kv-admin .kv-admin-page p { color:#77796e; }
+.kv-admin .kv-admin-page button { border-radius:3px !important; }
+.kv-admin .kv-admin-page [class*="card"] { border-color:#e5e1d7 !important; box-shadow:0 12px 34px rgba(38,40,31,.055) !important; }
+
+.kv-admin .kv-admin-page [class*="badge"],
+.kv-admin .kv-admin-page [class*="status"] { border-radius:3px !important; font-weight:700 !important; letter-spacing:.025em !important; }
+.kv-admin .kv-admin-page [class*="filter"] { gap:8px !important; }
+.kv-admin .kv-admin-page [class*="search"] input { min-height:42px !important; }
+
+.kv-admin .kv-admin-page img { border-radius:3px !important; object-fit:cover !important; }
+.kv-admin .kv-admin-page [class*="avatar"] { border-radius:50% !important; }
+.kv-admin .kv-admin-page [class*="empty"] { border:1px dashed #d8d5ca !important; border-radius:4px !important; background:#faf9f4 !important; }
+
+.kv-admin .kv-admin-page [class*="pagination"] button { min-width:36px !important; min-height:36px !important; border:1px solid #e5e1d7 !important; background:#fffefa !important; }
+.kv-admin .kv-admin-page [class*="pagination"] button[aria-current="page"] { background:#252820 !important; color:#fffefa !important; border-color:#252820 !important; }
+
+.kv-admin .kv-admin-page [class*="loading"] { color:#69734e !important; }
+.kv-admin .kv-admin-page [class*="skeleton"] { background:linear-gradient(90deg,#eeece4,#f8f7f2,#eeece4) !important; border-radius:3px !important; }
+.kv-admin .kv-admin-page [class*="divider"] { border-color:#e5e1d7 !important; }
