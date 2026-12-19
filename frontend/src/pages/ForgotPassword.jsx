@@ -71,7 +71,7 @@ function ForgotPassword() {
           )}
 
           {step === 1 ? (
-            <form onSubmit={requestOtp} className="form-stack">
+            <form onSubmit={requestOtp} className="form-stack" aria-busy={loading}>
               <label className="field">
                 <span>Email Address</span>
                 <input
@@ -89,7 +89,7 @@ function ForgotPassword() {
               </button>
             </form>
           ) : (
-            <form onSubmit={resetPassword} className="form-stack">
+            <form onSubmit={resetPassword} className="form-stack" aria-busy={loading}>
               <label className="field">
                 <span>OTP Code</span>
                 <input
