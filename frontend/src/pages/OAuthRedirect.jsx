@@ -29,20 +29,10 @@ function OAuth2Redirect() {
   }, [navigate, searchParams]);
 
   return (
-    <div className="kv-oauth-redirect" role="status" aria-live="polite" style={{
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      minHeight: '100vh', background: '#050508', color: '#fff',
-      fontSize: '18px', gap: '12px'
-    }}>
-      <div className="kv-oauth-spinner" aria-hidden="true" style={{
-        width: '24px', height: '24px',
-        border: '3px solid rgba(255,107,0,0.3)',
-        borderTop: '3px solid #ff6b00',
-        borderRadius: '50%',
-        animation: 'spin 0.8s linear infinite'
-      }} />
-      Redirecting...
-    </div>
+    <main className="kv-oauth-redirect" role="status" aria-live="polite">
+      <span className="kv-oauth-spinner" aria-hidden="true" />
+      <span>Securing your session...</span>
+    </main>
   );
 }
 
