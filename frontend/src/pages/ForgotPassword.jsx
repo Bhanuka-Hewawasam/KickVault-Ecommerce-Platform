@@ -61,11 +61,11 @@ function ForgotPassword() {
             {step === 1 ? 'Enter your account email to receive an OTP.' : 'Enter the OTP and your new password.'}
           </p>
 
-          {error && <div className="alert alert-error">{error}</div>}
-          {msg && <div className="alert alert-success">{msg}</div>}
+          {error && <div className="alert alert-error" role="alert" aria-live="assertive">{error}</div>}
+          {msg && <div className="alert alert-success" role="status" aria-live="polite">{msg}</div>}
 
           {demoOtp && (
-            <div className="alert alert-success" style={{ fontWeight: 700 }}>
+            <div className="alert alert-success" role="status" aria-live="polite" style={{ fontWeight: 700 }}>
               Demo OTP: {demoOtp}
             </div>
           )}
