@@ -76,6 +76,8 @@ function ForgotPassword() {
                 <span>Email Address</span>
                 <input
                   type="email"
+                  autoComplete="email"
+                  inputMode="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
@@ -92,6 +94,8 @@ function ForgotPassword() {
                 <span>OTP Code</span>
                 <input
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="6-digit OTP"
@@ -103,6 +107,7 @@ function ForgotPassword() {
                 <span>New Password</span>
                 <input
                   type="password"
+                  autoComplete="new-password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="New password"
@@ -113,6 +118,7 @@ function ForgotPassword() {
                 <span>Confirm New Password</span>
                 <input
                   type="password"
+                  autoComplete="new-password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm new password"
