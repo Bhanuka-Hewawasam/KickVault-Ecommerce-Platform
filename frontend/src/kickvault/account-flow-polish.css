@@ -102,3 +102,16 @@
 .kv-not-found-card .nav-btn:focus-visible {
   outline:3px solid rgba(105,115,78,.28); outline-offset:4px;
 }
+
+/* Form validation and browser autofill finish */
+.kv-auth-page input:-webkit-autofill,
+.kv-auth-page input:-webkit-autofill:hover,
+.kv-auth-page input:-webkit-autofill:focus {
+  -webkit-text-fill-color:var(--kv-ink)!important;
+  -webkit-box-shadow:0 0 0 1000px #fffefa inset!important;
+  transition:background-color 9999s ease-out 0s;
+}
+.kv-auth-page form[aria-busy="true"] { cursor:progress; }
+.kv-auth-page .field input:invalid:not(:placeholder-shown) { border-color:#b66a5d!important; }
+.kv-auth-page .field input:valid:not(:placeholder-shown) { border-color:#aeb79a!important; }
+.kv-not-found-card .nav-btn:active { transform:translateY(0); }
