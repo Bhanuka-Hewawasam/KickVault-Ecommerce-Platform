@@ -25,7 +25,8 @@ function Login() {
   const [activeFeature, setActiveFeature] = useState(0);
 
   useEffect(() => {
-    setTimeout(() => setHeroLoaded(true), 100);
+    const revealTimer = setTimeout(() => setHeroLoaded(true), 100);
+    return () => clearTimeout(revealTimer);
   }, []);
 
   useEffect(() => {
