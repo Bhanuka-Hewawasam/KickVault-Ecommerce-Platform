@@ -603,7 +603,7 @@ function Login() {
 
           {/* ═══ FORMS ═══ */}
           {!otpStep ? (
-            <form onSubmit={handleLogin} style={{
+            <form onSubmit={handleLogin} aria-busy={loading} style={{
               display: 'flex', flexDirection: 'column', gap: '22px',
             }}>
               {/* Email Field */}
@@ -732,7 +732,7 @@ function Login() {
             </form>
           ) : (
             /* ═══ OTP FORM ═══ */
-            <form onSubmit={handleVerifyOtp} style={{
+            <form onSubmit={handleVerifyOtp} aria-busy={loading} style={{
               display: 'flex', flexDirection: 'column', gap: '22px',
             }}>
               {demoOtp && (
