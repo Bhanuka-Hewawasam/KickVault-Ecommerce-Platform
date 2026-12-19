@@ -89,3 +89,16 @@
     animation-iteration-count:1!important; transition-duration:.01ms!important;
   }
 }
+
+/* Recovery action link and hierarchy */
+.kv-not-found-eyebrow {
+  margin:0 auto 12px!important; color:var(--kv-olive)!important;
+  font-size:10px!important; font-weight:800; letter-spacing:.16em;
+}
+.kv-not-found-card .nav-btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  text-decoration:none; transition:background .2s ease,border-color .2s ease;
+}
+.kv-not-found-card .nav-btn:focus-visible {
+  outline:3px solid rgba(105,115,78,.28); outline-offset:4px;
+}
