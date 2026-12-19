@@ -64,6 +64,7 @@ function Register() {
               <input
                 type="text"
                 name="fullName"
+                autoComplete="name"
                 value={formData.fullName}
                 onChange={handleChange}
                 placeholder="Enter your full name"
@@ -76,6 +77,8 @@ function Register() {
               <input
                 type="email"
                 name="email"
+                autoComplete="email"
+                inputMode="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Enter your email"
@@ -88,6 +91,7 @@ function Register() {
               <input
                 type="password"
                 name="password"
+                autoComplete="new-password"
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="At least 6 characters"
@@ -113,8 +117,10 @@ function Register() {
             <label className="field">
               <span>Phone</span>
               <input
-                type="text"
+                type="tel"
                 name="phone"
+                autoComplete="tel"
+                inputMode="tel"
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="Enter your phone number"
