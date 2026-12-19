@@ -115,3 +115,16 @@
 .kv-auth-page .field input:invalid:not(:placeholder-shown) { border-color:#b66a5d!important; }
 .kv-auth-page .field input:valid:not(:placeholder-shown) { border-color:#aeb79a!important; }
 .kv-not-found-card .nav-btn:active { transform:translateY(0); }
+
+/* Narrow-device spacing and touch target refinement */
+@media(max-width:380px) {
+  .kv-auth-page .auth-card { padding:20px 16px!important; }
+  .kv-auth-page .showcase-grid { grid-template-columns:1fr!important; }
+  .kv-auth-page .showcase-grid div { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .kv-auth-page .showcase-grid strong { margin:0!important; }
+  .kv-not-found { padding:14px!important; }
+  .kv-not-found-card { padding:30px 20px!important; }
+}
+.kv-auth-page button,
+.kv-auth-page .switch-link a,
+.kv-not-found-card .nav-btn { touch-action:manipulation; }
