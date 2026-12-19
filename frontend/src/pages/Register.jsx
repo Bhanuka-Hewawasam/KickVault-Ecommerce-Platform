@@ -56,7 +56,7 @@ function Register() {
           <h2>Create Account</h2>
           <p className="muted">Join KickVault and start shopping today.</p>
 
-          {error && <div className="alert alert-error">{error}</div>}
+          {error && <div className="alert alert-error" role="alert" aria-live="assertive">{error}</div>}
 
           <form onSubmit={handleRegister} className="form-stack">
             <label className="field">
@@ -106,6 +106,7 @@ function Register() {
               <input
                 type="password"
                 name="confirmPassword"
+                autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Type the password again"
