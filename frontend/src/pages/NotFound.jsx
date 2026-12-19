@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom';
 
 function NotFound() {
-  const navigate = useNavigate();
-
   return (
     <main className="kv-not-found" aria-labelledby="not-found-title">
       <section className="kv-not-found-card empty-panel glass-card reveal-up" style={{ marginTop: '80px' }}>
