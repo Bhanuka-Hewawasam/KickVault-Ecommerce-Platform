@@ -58,7 +58,7 @@ function Register() {
 
           {error && <div className="alert alert-error" role="alert" aria-live="assertive">{error}</div>}
 
-          <form onSubmit={handleRegister} className="form-stack">
+          <form onSubmit={handleRegister} className="form-stack" aria-busy={loading}>
             <label className="field">
               <span>Full Name</span>
               <input
