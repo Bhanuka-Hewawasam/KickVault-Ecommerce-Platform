@@ -586,7 +586,7 @@ function Login() {
 
           {/* Error Alert */}
           {error && (
-            <div style={{
+            <div role="alert" aria-live="assertive" style={{
               background: 'rgba(239,68,68,0.08)',
               border: '1px solid rgba(239,68,68,0.2)',
               color: '#f87171',
