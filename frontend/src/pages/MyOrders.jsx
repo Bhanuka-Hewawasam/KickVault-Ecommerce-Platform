@@ -905,7 +905,13 @@ function MyOrders() {
                           ) : (
                             <>
                               {/* Progress Bar */}
-                              <div style={{
+                              <div
+                                role="progressbar"
+                                aria-label="Order progress"
+                                aria-valuemin={0}
+                                aria-valuemax={STATUS_STEPS.length}
+                                aria-valuenow={currentStep + 1}
+                                style={{
                                 background: 'rgba(255,255,255,0.04)',
                                 borderRadius: '10px',
                                 height: '8px',
