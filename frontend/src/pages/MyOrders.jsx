@@ -764,6 +764,8 @@ function MyOrders() {
                     <div
                       id={'order-details-' + order.id}
                       className="kv-order-details"
+                      role="region"
+                      aria-label={"Details for order " + order.id}
                       style={{
                       borderTop: '1px solid rgba(255,255,255,0.04)',
                       animation: 'revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
