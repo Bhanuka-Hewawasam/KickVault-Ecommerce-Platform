@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from '../services/api';
-import { formatCardNumber, formatExpiry, validateCard } from '../utils/card';
 
 function Cart() {
   const [cartItems, setCartItems] = useState([]);
