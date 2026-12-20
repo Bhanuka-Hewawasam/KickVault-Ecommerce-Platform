@@ -113,7 +113,7 @@ function Cart() {
       </section>
 
       {orderMsg && (
-        <div className={`alert ${orderError ? 'alert-error' : 'alert-success'} floating-alert`}>{orderMsg}</div>
+        <div className={`alert ${orderError ? 'alert-error' : 'alert-success'} floating-alert`} role={orderError ? "alert" : "status"} aria-live={orderError ? "assertive" : "polite"}>{orderMsg}</div>
       )}
 
       {loading ? (
