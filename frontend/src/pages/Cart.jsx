@@ -89,12 +89,12 @@ function Cart() {
   };
 
   return (
-    <main className="kv-page shop-page cart-page">
-      <nav className="top-nav">
+    <main className="kv-page shop-page cart-page" aria-labelledby="kv-cart-title">
+      <nav className="top-nav" aria-label="Cart navigation">
         <div className="nav-brand">
           <div className="brand-icon">🛒</div>
           <div>
-            <h1>Your Cart</h1>
+            <h1 id="kv-cart-title">Your Cart</h1>
             <span>Review order items</span>
           </div>
         </div>
@@ -166,7 +166,7 @@ function Cart() {
             ))}
           </div>
 
-          <aside className="summary-card glass-card">
+          <aside className="summary-card glass-card" aria-label="Order summary">
             <h3>Order Summary</h3>
             <div className="summary-line"><span>Items ({cartItems.length})</span><strong>Rs. {getTotal()}</strong></div>
             <div className="summary-line"><span>Delivery</span><strong className="green-text">Free</strong></div>
