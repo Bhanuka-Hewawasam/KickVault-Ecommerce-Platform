@@ -58,13 +58,7 @@ function Cart() {
   };
 
   const handleChange = (e) => {
-    const { name } = e.target;
-    let { value } = e.target;
-    if (name === 'cardNumber') value = formatCardNumber(value);
-    if (name === 'expiry') value = formatExpiry(value);
-    if (name === 'cvv') value = value.replace(/\D/g, '').slice(0, 3);
-    setCardError('');
-    setForm({ ...form, [name]: value });
+    setForm((prev) => ({ ...prev, address: e.target.value }));
   };
 
   const handleConfirmOrder = async (e) => {
