@@ -182,74 +182,21 @@ function Cart() {
           <div className="modal-card glass-card" onClick={(e) => e.stopPropagation()}>
             <h3>Checkout</h3>
             <form onSubmit={handleConfirmOrder} className="form-stack">
-              {cardError && <div className="alert alert-error">{cardError}</div>}
+              <p className="kv-checkout-note" role="note">
+                This demo records your order and delivery address only. Online card payments are not processed.
+              </p>
               <label className="field">
                 <span>Shipping Address</span>
-                <input
-                  type="text"
+                <textarea
                   name="address"
                   value={form.address}
                   onChange={handleChange}
-                  placeholder="Enter your delivery address"
+                  placeholder="Enter your full delivery address"
+                  autoComplete="street-address"
+                  rows={3}
                   required
                 />
               </label>
-
-              <label className="field">
-                <span>Name on Card</span>
-                <input
-                  type="text"
-                  name="cardName"
-                  value={form.cardName}
-                  onChange={handleChange}
-                  placeholder="John Doe"
-                  required
-                />
-              </label>
-
-              <label className="field">
-                <span>Card Number</span>
-                <input
-                  type="text"
-                  name="cardNumber"
-                  value={form.cardNumber}
-                  onChange={handleChange}
-                  placeholder="1234 5678 9012 3456"
-                  inputMode="numeric"
-                  autoComplete="cc-number"
-                  maxLength={19}
-                  required
-                />
-              </label>
-
-              <div style={{ display: 'flex', gap: '12px' }}>
-                <label className="field" style={{ flex: 1 }}>
-                  <span>Expiry</span>
-                  <input
-                    type="text"
-                    name="expiry"
-                    value={form.expiry}
-                    onChange={handleChange}
-                    placeholder="MM/YY"
-                    maxLength={5}
-                    required
-                  />
-                </label>
-                <label className="field" style={{ flex: 1 }}>
-                  <span>CVV</span>
-                  <input
-                    type="text"
-                    name="cvv"
-                    value={form.cvv}
-                    onChange={handleChange}
-                    placeholder="123"
-                    inputMode="numeric"
-                    autoComplete="cc-csc"
-                    maxLength={3}
-                    required
-                  />
-                </label>
-              </div>
 
               <div className="summary-total" style={{ margin: '8px 0' }}>
                 <span>Total</span><strong>Rs. {getTotal()}</strong>
