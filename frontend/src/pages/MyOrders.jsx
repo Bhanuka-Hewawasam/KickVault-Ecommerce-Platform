@@ -527,7 +527,7 @@ function MyOrders() {
             <span style={{
               fontSize: '12px', fontWeight: '800', color: '#4ade80',
               textTransform: 'uppercase', letterSpacing: '2px',
-            }}>Live Tracking Active</span>
+            }}>Order Status Updates</span>
           </div>
 
           <h2 className="hero-title-orders" style={{
@@ -544,7 +544,7 @@ function MyOrders() {
             }}>Allocations</span>
             <br />
             <span style={{ color: '#94a3b8', fontWeight: '300', fontStyle: 'italic', fontSize: '38px' }}>
-              Tracked & Secured.
+              Orders & Updates.
             </span>
           </h2>
 
@@ -552,7 +552,7 @@ function MyOrders() {
             color: '#64748b', fontSize: '16px', lineHeight: 1.7,
             maxWidth: '480px', fontWeight: '400', margin: 0,
           }}>
-            Real-time tracking for every order in your vault. Monitor status, view details, and stay updated.
+            Review the latest order status, check your items, and follow each step of the delivery journey.
           </p>
         </div>
       </section>
