@@ -63,11 +63,6 @@ function Cart() {
 
   const handleConfirmOrder = async (e) => {
     e.preventDefault();
-    const problem = validateCard(form);
-    if (problem) {
-      setCardError(problem);
-      return;
-    }
     setPlacing(true);
     try {
       await API.post('/orders/place', {
