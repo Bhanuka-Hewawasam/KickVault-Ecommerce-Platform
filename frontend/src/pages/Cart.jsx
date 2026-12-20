@@ -9,17 +9,12 @@ function Cart() {
   const [orderError, setOrderError] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
   const [placing, setPlacing] = useState(false);
-  const [cardError, setCardError] = useState('');
   const navigate = useNavigate();
 
   const userId = localStorage.getItem('userId');
 
   const [form, setForm] = useState({
     address: '',
-    cardName: '',
-    cardNumber: '',
-    expiry: '',
-    cvv: '',
   });
 
   const fetchCart = useCallback(async () => {
