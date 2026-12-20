@@ -25,7 +25,8 @@ function Login() {
   const [activeFeature, setActiveFeature] = useState(0);
 
   useEffect(() => {
-    setTimeout(() => setHeroLoaded(true), 100);
+    const revealTimer = setTimeout(() => setHeroLoaded(true), 100);
+    return () => clearTimeout(revealTimer);
   }, []);
 
   useEffect(() => {
@@ -585,7 +586,7 @@ function Login() {
 
           {/* Error Alert */}
           {error && (
-            <div style={{
+            <div role="alert" aria-live="assertive" style={{
               background: 'rgba(239,68,68,0.08)',
               border: '1px solid rgba(239,68,68,0.2)',
               color: '#f87171',
@@ -602,7 +603,7 @@ function Login() {
 
           {/* ═══ FORMS ═══ */}
           {!otpStep ? (
-            <form onSubmit={handleLogin} style={{
+            <form onSubmit={handleLogin} aria-busy={loading} style={{
               display: 'flex', flexDirection: 'column', gap: '22px',
             }}>
               {/* Email Field */}
@@ -618,6 +619,8 @@ function Login() {
                 <div style={{ position: 'relative' }}>
                   <input
                     type="email"
+                    autoComplete="email"
+                    inputMode="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     onFocus={() => setFocusedField('email')}
@@ -659,6 +662,7 @@ function Login() {
                 </label>
                 <input
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   onFocus={() => setFocusedField('password')}
@@ -728,7 +732,7 @@ function Login() {
             </form>
           ) : (
             /* ═══ OTP FORM ═══ */
-            <form onSubmit={handleVerifyOtp} style={{
+            <form onSubmit={handleVerifyOtp} aria-busy={loading} style={{
               display: 'flex', flexDirection: 'column', gap: '22px',
             }}>
               {demoOtp && (
@@ -766,6 +770,8 @@ function Login() {
                 </label>
                 <input
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   onFocus={() => setFocusedField('otp')}

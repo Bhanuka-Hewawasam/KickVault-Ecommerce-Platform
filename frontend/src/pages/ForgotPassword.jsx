@@ -61,21 +61,23 @@ function ForgotPassword() {
             {step === 1 ? 'Enter your account email to receive an OTP.' : 'Enter the OTP and your new password.'}
           </p>
 
-          {error && <div className="alert alert-error">{error}</div>}
-          {msg && <div className="alert alert-success">{msg}</div>}
+          {error && <div className="alert alert-error" role="alert" aria-live="assertive">{error}</div>}
+          {msg && <div className="alert alert-success" role="status" aria-live="polite">{msg}</div>}
 
           {demoOtp && (
-            <div className="alert alert-success" style={{ fontWeight: 700 }}>
+            <div className="alert alert-success" role="status" aria-live="polite" style={{ fontWeight: 700 }}>
               Demo OTP: {demoOtp}
             </div>
           )}
 
           {step === 1 ? (
-            <form onSubmit={requestOtp} className="form-stack">
+            <form onSubmit={requestOtp} className="form-stack" aria-busy={loading}>
               <label className="field">
                 <span>Email Address</span>
                 <input
                   type="email"
+                  autoComplete="email"
+                  inputMode="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
@@ -87,11 +89,13 @@ function ForgotPassword() {
               </button>
             </form>
           ) : (
-            <form onSubmit={resetPassword} className="form-stack">
+            <form onSubmit={resetPassword} className="form-stack" aria-busy={loading}>
               <label className="field">
                 <span>OTP Code</span>
                 <input
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="6-digit OTP"
@@ -103,6 +107,7 @@ function ForgotPassword() {
                 <span>New Password</span>
                 <input
                   type="password"
+                  autoComplete="new-password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="New password"
@@ -113,6 +118,7 @@ function ForgotPassword() {
                 <span>Confirm New Password</span>
                 <input
                   type="password"
+                  autoComplete="new-password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm new password"

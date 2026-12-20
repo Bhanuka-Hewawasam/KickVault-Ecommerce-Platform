@@ -8,6 +8,7 @@ import './kickvault/purchase-experience.css';
 import './kickvault/admin-workspace.css';
 import './kickvault/customer-experience.css';
 import './kickvault/admin-shell-polish.css';
+import './kickvault/account-flow-polish.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

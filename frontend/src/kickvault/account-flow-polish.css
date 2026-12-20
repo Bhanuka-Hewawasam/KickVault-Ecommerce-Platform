@@ -1,0 +1,130 @@
+/* KickVault Day 07 — account flow, recovery and responsive finishing */
+.kv-not-found {
+  --kv-paper:#f4f1e9; --kv-card:#fffefa; --kv-ink:#252820;
+  --kv-muted:#77796e; --kv-line:#e5e1d7; --kv-olive:#69734e;
+  min-height:100svh; display:grid; place-items:center;
+  padding:clamp(20px,5vw,64px); color:var(--kv-ink);
+  background:radial-gradient(circle at 12% 14%,rgba(105,115,78,.12),transparent 30%),var(--kv-paper);
+}
+.kv-not-found-card {
+  width:min(680px,100%); margin:0!important; padding:clamp(30px,6vw,72px)!important;
+  border:1px solid var(--kv-line)!important; border-radius:6px!important;
+  background:var(--kv-card)!important; box-shadow:0 28px 80px rgba(38,40,31,.09)!important;
+  text-align:center;
+}
+.kv-error-code {
+  color:var(--kv-olive); font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(88px,19vw,176px); font-weight:800; line-height:.82;
+  letter-spacing:-.095em; margin:0 0 30px;
+}
+.kv-not-found-card h2 { color:var(--kv-ink)!important; font-size:clamp(28px,4vw,42px); letter-spacing:-.06em; }
+.kv-not-found-card p { max-width:420px; margin:14px auto 28px; color:var(--kv-muted); line-height:1.75; }
+.kv-not-found-card .nav-btn {
+  min-height:50px; padding:0 24px; border:1px solid var(--kv-ink);
+  border-radius:3px; background:var(--kv-ink); color:#fff; box-shadow:none;
+}
+.kv-not-found-card .nav-btn:hover { background:var(--kv-olive); border-color:var(--kv-olive); }
+
+.kv-oauth-redirect {
+  --kv-paper:#f4f1e9; --kv-card:#fffefa; --kv-ink:#252820; --kv-olive:#69734e;
+  flex-direction:column!important; gap:18px!important; min-height:100svh!important;
+  background:var(--kv-paper)!important; color:var(--kv-ink)!important;
+  font-size:14px!important; font-weight:700; letter-spacing:.02em;
+}
+.kv-oauth-redirect::after {
+  content:'SECURE ACCOUNT CONNECTION'; color:#77796e; font-size:10px;
+  font-weight:700; letter-spacing:.16em;
+}
+.kv-oauth-spinner {
+  width:34px!important; height:34px!important; border-radius:50%!important;
+  border:3px solid #e5e1d7!important; border-top-color:var(--kv-olive)!important;
+  animation:kv-account-spin .75s linear infinite!important;
+}
+@keyframes kv-account-spin { to { transform:rotate(360deg); } }
+
+.kv-auth-page .auth-shell { align-items:stretch!important; }
+.kv-auth-page .auth-showcase { display:flex; flex-direction:column; justify-content:center; }
+.kv-auth-page .auth-showcase h1 { max-width:680px; }
+.kv-auth-page .auth-card { align-self:center; }
+.kv-auth-page input,
+.kv-auth-page button,
+.kv-auth-page a { -webkit-tap-highlight-color:transparent; }
+.kv-auth-page input:focus-visible,
+.kv-auth-page button:focus-visible,
+.kv-auth-page a:focus-visible {
+  outline:3px solid rgba(105,115,78,.28)!important; outline-offset:3px!important;
+}
+.kv-auth-page button:disabled { cursor:not-allowed!important; opacity:.62; transform:none!important; }
+.kv-auth-page input:disabled { cursor:not-allowed; opacity:.7; }
+.kv-auth-page input::placeholder { color:#a3a397!important; }
+.kv-auth-page .form-stack button[type="submit"] { width:100%; }
+.kv-auth-page .switch-link { line-height:1.7; }
+.kv-auth-page .alert { line-height:1.55; overflow-wrap:anywhere; }
+
+@media(max-width:900px) {
+  .kv-auth-page .auth-shell,
+  .kv-auth-page .auth-shell.reverse { grid-template-columns:minmax(0,1fr)!important; gap:24px!important; }
+  .kv-auth-page .auth-showcase { padding:10px 4px!important; }
+  .kv-auth-page .auth-showcase h1 { max-width:760px; font-size:clamp(38px,8vw,62px)!important; }
+  .kv-auth-page .auth-card { width:min(560px,100%)!important; max-width:560px!important; }
+}
+@media(max-width:560px) {
+  .kv-auth-page { padding:18px 14px!important; }
+  .kv-auth-page .auth-shell { gap:16px!important; }
+  .kv-auth-page .auth-showcase { padding:8px 2px!important; }
+  .kv-auth-page .auth-showcase h1 { font-size:clamp(34px,10vw,48px)!important; }
+  .kv-auth-page .auth-showcase p { font-size:14px!important; line-height:1.65!important; }
+  .kv-auth-page .auth-card { padding:24px 20px!important; }
+  .kv-auth-page .showcase-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:8px!important; margin-top:20px!important; }
+  .kv-auth-page .showcase-grid div { padding:12px 8px!important; }
+  .kv-auth-page .showcase-grid strong { font-size:18px!important; }
+  .kv-auth-page .showcase-grid span { font-size:10px!important; }
+  .kv-auth-page .timeline-list { margin-top:18px!important; gap:8px!important; }
+  .kv-auth-page .timeline-list span { padding:13px 15px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .kv-oauth-spinner { animation:none!important; }
+  .kv-not-found *, .kv-auth-page *, .kv-oauth-redirect * {
+    scroll-behavior:auto!important; animation-duration:.01ms!important;
+    animation-iteration-count:1!important; transition-duration:.01ms!important;
+  }
+}
+
+/* Recovery action link and hierarchy */
+.kv-not-found-eyebrow {
+  margin:0 auto 12px!important; color:var(--kv-olive)!important;
+  font-size:10px!important; font-weight:800; letter-spacing:.16em;
+}
+.kv-not-found-card .nav-btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  text-decoration:none; transition:background .2s ease,border-color .2s ease;
+}
+.kv-not-found-card .nav-btn:focus-visible {
+  outline:3px solid rgba(105,115,78,.28); outline-offset:4px;
+}
+
+/* Form validation and browser autofill finish */
+.kv-auth-page input:-webkit-autofill,
+.kv-auth-page input:-webkit-autofill:hover,
+.kv-auth-page input:-webkit-autofill:focus {
+  -webkit-text-fill-color:var(--kv-ink)!important;
+  -webkit-box-shadow:0 0 0 1000px #fffefa inset!important;
+  transition:background-color 9999s ease-out 0s;
+}
+.kv-auth-page form[aria-busy="true"] { cursor:progress; }
+.kv-auth-page .field input:invalid:not(:placeholder-shown) { border-color:#b66a5d!important; }
+.kv-auth-page .field input:valid:not(:placeholder-shown) { border-color:#aeb79a!important; }
+.kv-not-found-card .nav-btn:active { transform:translateY(0); }
+
+/* Narrow-device spacing and touch target refinement */
+@media(max-width:380px) {
+  .kv-auth-page .auth-card { padding:20px 16px!important; }
+  .kv-auth-page .showcase-grid { grid-template-columns:1fr!important; }
+  .kv-auth-page .showcase-grid div { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .kv-auth-page .showcase-grid strong { margin:0!important; }
+  .kv-not-found { padding:14px!important; }
+  .kv-not-found-card { padding:30px 20px!important; }
+}
+.kv-auth-page button,
+.kv-auth-page .switch-link a,
+.kv-not-found-card .nav-btn { touch-action:manipulation; }

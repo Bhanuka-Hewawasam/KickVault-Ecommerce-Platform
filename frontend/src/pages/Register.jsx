@@ -56,14 +56,15 @@ function Register() {
           <h2>Create Account</h2>
           <p className="muted">Join KickVault and start shopping today.</p>
 
-          {error && <div className="alert alert-error">{error}</div>}
+          {error && <div className="alert alert-error" role="alert" aria-live="assertive">{error}</div>}
 
-          <form onSubmit={handleRegister} className="form-stack">
+          <form onSubmit={handleRegister} className="form-stack" aria-busy={loading}>
             <label className="field">
               <span>Full Name</span>
               <input
                 type="text"
                 name="fullName"
+                autoComplete="name"
                 value={formData.fullName}
                 onChange={handleChange}
                 placeholder="Enter your full name"
@@ -76,6 +77,8 @@ function Register() {
               <input
                 type="email"
                 name="email"
+                autoComplete="email"
+                inputMode="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Enter your email"
@@ -88,6 +91,7 @@ function Register() {
               <input
                 type="password"
                 name="password"
+                autoComplete="new-password"
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="At least 6 characters"
@@ -102,6 +106,7 @@ function Register() {
               <input
                 type="password"
                 name="confirmPassword"
+                autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Type the password again"
@@ -113,8 +118,10 @@ function Register() {
             <label className="field">
               <span>Phone</span>
               <input
-                type="text"
+                type="tel"
                 name="phone"
+                autoComplete="tel"
+                inputMode="tel"
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="Enter your phone number"
