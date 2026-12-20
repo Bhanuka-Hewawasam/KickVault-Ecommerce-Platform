@@ -650,7 +650,7 @@ function MyOrders() {
             <span style={{
               fontSize: '14px', color: '#64748b', fontWeight: '700',
               letterSpacing: '3px', textTransform: 'uppercase',
-            }}>DECRYPTING ORDER DATA...</span>
+            }}>LOADING ORDER HISTORY...</span>
           </div>
         ) : orders.length === 0 ? (
           <div style={{
