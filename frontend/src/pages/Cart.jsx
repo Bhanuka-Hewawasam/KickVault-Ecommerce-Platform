@@ -147,21 +147,21 @@ function Cart() {
                         className="qty-btn"
                         onClick={() => updateQuantity(item, item.quantity - 1)}
                         disabled={item.quantity <= 1}
-                        aria-label="Decrease quantity"
+                        aria-label={`Decrease quantity of ${item.product.name}`}
                       >−</button>
-                      <span className="qty-value">{item.quantity}</span>
+                      <span className="qty-value" aria-live="polite" aria-atomic="true">{item.quantity}</span>
                       <button
                         type="button"
                         className="qty-btn"
                         onClick={() => updateQuantity(item, item.quantity + 1)}
-                        aria-label="Increase quantity"
+                        aria-label={`Increase quantity of ${item.product.name}`}
                       >+</button>
                       {item.selectedSize && <span>Size: {item.selectedSize}</span>}
                     </div>
                     <strong>Rs. {(item.product.price * item.quantity).toFixed(2)}</strong>
                   </div>
                 </div>
-                <button onClick={() => removeItem(item.id)} className="remove-btn" aria-label="Remove item">🗑️</button>
+                <button onClick={() => removeItem(item.id)} className="remove-btn" aria-label={`Remove ${item.product.name} from cart`}>🗑️</button>
               </article>
             ))}
           </div>
