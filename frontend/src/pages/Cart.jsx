@@ -178,10 +178,10 @@ function Cart() {
       )}
 
       {showCheckout && (
-        <div className="modal-overlay" onClick={() => setShowCheckout(false)}>
-          <div className="modal-card glass-card" onClick={(e) => e.stopPropagation()}>
-            <h3>Checkout</h3>
-            <form onSubmit={handleConfirmOrder} className="form-stack">
+        <div className="modal-overlay" onClick={() => !placing && setShowCheckout(false)}>
+          <div className="modal-card glass-card kv-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="kv-checkout-title" onClick={(e) => e.stopPropagation()}>
+            <h3 id="kv-checkout-title">Checkout</h3>
+            <form onSubmit={handleConfirmOrder} className="form-stack" aria-busy={placing}>
               <p className="kv-checkout-note" role="note">
                 This demo records your order and delivery address only. Online card payments are not processed.
               </p>
@@ -203,7 +203,7 @@ function Cart() {
               </div>
 
               <div style={{ display: 'flex', gap: '12px' }}>
-                <button type="button" onClick={() => setShowCheckout(false)} className="nav-btn outline-btn" style={{ flex: 1 }}>
+                <button type="button" onClick={() => setShowCheckout(false)} disabled={placing} className="nav-btn outline-btn" style={{ flex: 1 }}>
                   Cancel
                 </button>
                 <button type="submit" className="primary-btn shine-btn" style={{ flex: 1 }} disabled={placing}>
