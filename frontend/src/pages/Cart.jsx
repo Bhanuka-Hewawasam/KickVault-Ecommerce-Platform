@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from '../services/api';
-import { formatCardNumber, formatExpiry, validateCard } from '../utils/card';
 
 function Cart() {
   const [cartItems, setCartItems] = useState([]);
@@ -10,17 +9,12 @@ function Cart() {
   const [orderError, setOrderError] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
   const [placing, setPlacing] = useState(false);
-  const [cardError, setCardError] = useState('');
   const navigate = useNavigate();
 
   const userId = localStorage.getItem('userId');
 
   const [form, setForm] = useState({
     address: '',
-    cardName: '',
-    cardNumber: '',
-    expiry: '',
-    cvv: '',
   });
 
   const fetchCart = useCallback(async () => {
@@ -64,22 +58,11 @@ function Cart() {
   };
 
   const handleChange = (e) => {
-    const { name } = e.target;
-    let { value } = e.target;
-    if (name === 'cardNumber') value = formatCardNumber(value);
-    if (name === 'expiry') value = formatExpiry(value);
-    if (name === 'cvv') value = value.replace(/\D/g, '').slice(0, 3);
-    setCardError('');
-    setForm({ ...form, [name]: value });
+    setForm((prev) => ({ ...prev, address: e.target.value }));
   };
 
   const handleConfirmOrder = async (e) => {
     e.preventDefault();
-    const problem = validateCard(form);
-    if (problem) {
-      setCardError(problem);
-      return;
-    }
     setPlacing(true);
     try {
       await API.post('/orders/place', {
@@ -106,12 +89,12 @@ function Cart() {
   };
 
   return (
-    <main className="kv-page shop-page cart-page">
-      <nav className="top-nav">
+    <main className="kv-page shop-page cart-page" aria-labelledby="kv-cart-title">
+      <nav className="top-nav" aria-label="Cart navigation">
         <div className="nav-brand">
           <div className="brand-icon">🛒</div>
           <div>
-            <h1>Your Cart</h1>
+            <h1 id="kv-cart-title">Your Cart</h1>
             <span>Review order items</span>
           </div>
         </div>
@@ -125,16 +108,16 @@ function Cart() {
         </div>
         <div className="hero-card small-card">
           <span>Cart Items</span>
-          <strong>{cartItems.length}</strong>
+          <strong aria-live="polite" aria-atomic="true">{cartItems.length}</strong>
         </div>
       </section>
 
       {orderMsg && (
-        <div className={`alert ${orderError ? 'alert-error' : 'alert-success'} floating-alert`}>{orderMsg}</div>
+        <div className={`alert ${orderError ? 'alert-error' : 'alert-success'} floating-alert`} role={orderError ? "alert" : "status"} aria-live={orderError ? "assertive" : "polite"}>{orderMsg}</div>
       )}
 
       {loading ? (
-        <div className="state-card pulse-state">Loading cart...</div>
+        <div className="state-card pulse-state" role="status" aria-live="polite">Loading your cart...</div>
       ) : cartItems.length === 0 ? (
         <section className="empty-panel glass-card reveal-up">
           <div className="empty-icon">🛍️</div>
@@ -164,26 +147,26 @@ function Cart() {
                         className="qty-btn"
                         onClick={() => updateQuantity(item, item.quantity - 1)}
                         disabled={item.quantity <= 1}
-                        aria-label="Decrease quantity"
+                        aria-label={`Decrease quantity of ${item.product.name}`}
                       >−</button>
-                      <span className="qty-value">{item.quantity}</span>
+                      <span className="qty-value" aria-live="polite" aria-atomic="true">{item.quantity}</span>
                       <button
                         type="button"
                         className="qty-btn"
                         onClick={() => updateQuantity(item, item.quantity + 1)}
-                        aria-label="Increase quantity"
+                        aria-label={`Increase quantity of ${item.product.name}`}
                       >+</button>
                       {item.selectedSize && <span>Size: {item.selectedSize}</span>}
                     </div>
                     <strong>Rs. {(item.product.price * item.quantity).toFixed(2)}</strong>
                   </div>
                 </div>
-                <button onClick={() => removeItem(item.id)} className="remove-btn" aria-label="Remove item">🗑️</button>
+                <button onClick={() => removeItem(item.id)} className="remove-btn" aria-label={`Remove ${item.product.name} from cart`}>🗑️</button>
               </article>
             ))}
           </div>
 
-          <aside className="summary-card glass-card">
+          <aside className="summary-card glass-card" aria-label="Order summary">
             <h3>Order Summary</h3>
             <div className="summary-line"><span>Items ({cartItems.length})</span><strong>Rs. {getTotal()}</strong></div>
             <div className="summary-line"><span>Delivery</span><strong className="green-text">Free</strong></div>
@@ -195,85 +178,34 @@ function Cart() {
       )}
 
       {showCheckout && (
-        <div className="modal-overlay" onClick={() => setShowCheckout(false)}>
-          <div className="modal-card glass-card" onClick={(e) => e.stopPropagation()}>
-            <h3>Checkout</h3>
-            <form onSubmit={handleConfirmOrder} className="form-stack">
-              {cardError && <div className="alert alert-error">{cardError}</div>}
+        <div className="modal-overlay" onClick={() => !placing && setShowCheckout(false)}>
+          <div className="modal-card glass-card kv-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="kv-checkout-title" onClick={(e) => e.stopPropagation()}>
+            <h3 id="kv-checkout-title">Checkout</h3>
+            <form onSubmit={handleConfirmOrder} className="form-stack" aria-busy={placing}>
+              <p id="kv-checkout-note" className="kv-checkout-note" role="note">
+                This demo records your order and delivery address only. Online card payments are not processed.
+              </p>
               <label className="field">
                 <span>Shipping Address</span>
-                <input
-                  type="text"
+                <textarea
                   name="address"
+                  id="kv-shipping-address"
+                  aria-describedby="kv-checkout-note"
                   value={form.address}
                   onChange={handleChange}
-                  placeholder="Enter your delivery address"
+                  placeholder="Enter your full delivery address"
+                  autoComplete="street-address"
+                  rows={3}
                   required
                 />
               </label>
-
-              <label className="field">
-                <span>Name on Card</span>
-                <input
-                  type="text"
-                  name="cardName"
-                  value={form.cardName}
-                  onChange={handleChange}
-                  placeholder="John Doe"
-                  required
-                />
-              </label>
-
-              <label className="field">
-                <span>Card Number</span>
-                <input
-                  type="text"
-                  name="cardNumber"
-                  value={form.cardNumber}
-                  onChange={handleChange}
-                  placeholder="1234 5678 9012 3456"
-                  inputMode="numeric"
-                  autoComplete="cc-number"
-                  maxLength={19}
-                  required
-                />
-              </label>
-
-              <div style={{ display: 'flex', gap: '12px' }}>
-                <label className="field" style={{ flex: 1 }}>
-                  <span>Expiry</span>
-                  <input
-                    type="text"
-                    name="expiry"
-                    value={form.expiry}
-                    onChange={handleChange}
-                    placeholder="MM/YY"
-                    maxLength={5}
-                    required
-                  />
-                </label>
-                <label className="field" style={{ flex: 1 }}>
-                  <span>CVV</span>
-                  <input
-                    type="text"
-                    name="cvv"
-                    value={form.cvv}
-                    onChange={handleChange}
-                    placeholder="123"
-                    inputMode="numeric"
-                    autoComplete="cc-csc"
-                    maxLength={3}
-                    required
-                  />
-                </label>
-              </div>
 
               <div className="summary-total" style={{ margin: '8px 0' }}>
                 <span>Total</span><strong>Rs. {getTotal()}</strong>
               </div>
 
               <div style={{ display: 'flex', gap: '12px' }}>
-                <button type="button" onClick={() => setShowCheckout(false)} className="nav-btn outline-btn" style={{ flex: 1 }}>
+                <button type="button" onClick={() => setShowCheckout(false)} disabled={placing} className="nav-btn outline-btn" style={{ flex: 1 }}>
                   Cancel
                 </button>
                 <button type="submit" className="primary-btn shine-btn" style={{ flex: 1 }} disabled={placing}>

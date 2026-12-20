@@ -474,7 +474,7 @@ function MyOrders() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🎬 HERO SECTION WITH VIDEO                 */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-orders-hero" style={{
         position: 'relative', height: '380px',
         margin: '20px 40px', borderRadius: '36px',
         overflow: 'hidden', display: 'flex', alignItems: 'center',
@@ -527,7 +527,7 @@ function MyOrders() {
             <span style={{
               fontSize: '12px', fontWeight: '800', color: '#4ade80',
               textTransform: 'uppercase', letterSpacing: '2px',
-            }}>Live Tracking Active</span>
+            }}>Order Status Updates</span>
           </div>
 
           <h2 className="hero-title-orders" style={{
@@ -544,7 +544,7 @@ function MyOrders() {
             }}>Allocations</span>
             <br />
             <span style={{ color: '#94a3b8', fontWeight: '300', fontStyle: 'italic', fontSize: '38px' }}>
-              Tracked & Secured.
+              Orders & Updates.
             </span>
           </h2>
 
@@ -552,7 +552,7 @@ function MyOrders() {
             color: '#64748b', fontSize: '16px', lineHeight: 1.7,
             maxWidth: '480px', fontWeight: '400', margin: 0,
           }}>
-            Real-time tracking for every order in your vault. Monitor status, view details, and stay updated.
+            Review the latest order status, check your items, and follow each step of the delivery journey.
           </p>
         </div>
       </section>
@@ -635,7 +635,7 @@ function MyOrders() {
         </div>
 
         {loading ? (
-          <div style={{
+          <div role="status" aria-live="polite" style={{
             textAlign: 'center', padding: '120px 0',
             display: 'flex', flexDirection: 'column',
             alignItems: 'center', gap: '24px',
@@ -650,7 +650,7 @@ function MyOrders() {
             <span style={{
               fontSize: '14px', color: '#64748b', fontWeight: '700',
               letterSpacing: '3px', textTransform: 'uppercase',
-            }}>DECRYPTING ORDER DATA...</span>
+            }}>LOADING ORDER HISTORY...</span>
           </div>
         ) : orders.length === 0 ? (
           <div style={{
@@ -696,6 +696,16 @@ function MyOrders() {
                 >
                   {/* ═══ ORDER HEADER ═══ */}
                   <div
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isOpen}
+                    aria-controls={'order-details-' + order.id}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setExpanded(isOpen ? null : order.id);
+                      }
+                    }}
                     onClick={() => setExpanded(isOpen ? null : order.id)}
                     style={{
                       padding: '28px 32px',
@@ -751,7 +761,12 @@ function MyOrders() {
 
                   {/* ═══ ORDER EXPANDED BODY ═══ */}
                   {isOpen && (
-                    <div style={{
+                    <div
+                      id={'order-details-' + order.id}
+                      className="kv-order-details"
+                      role="region"
+                      aria-label={"Details for order " + order.id}
+                      style={{
                       borderTop: '1px solid rgba(255,255,255,0.04)',
                       animation: 'revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
                     }}>
@@ -890,7 +905,13 @@ function MyOrders() {
                           ) : (
                             <>
                               {/* Progress Bar */}
-                              <div style={{
+                              <div
+                                role="progressbar"
+                                aria-label="Order progress"
+                                aria-valuemin={0}
+                                aria-valuemax={STATUS_STEPS.length}
+                                aria-valuenow={currentStep + 1}
+                                style={{
                                 background: 'rgba(255,255,255,0.04)',
                                 borderRadius: '10px',
                                 height: '8px',
