@@ -117,7 +117,7 @@ function Cart() {
       )}
 
       {loading ? (
-        <div className="state-card pulse-state">Loading cart...</div>
+        <div className="state-card pulse-state" role="status" aria-live="polite">Loading your cart...</div>
       ) : cartItems.length === 0 ? (
         <section className="empty-panel glass-card reveal-up">
           <div className="empty-icon">🛍️</div>
