@@ -108,7 +108,7 @@ function Cart() {
         </div>
         <div className="hero-card small-card">
           <span>Cart Items</span>
-          <strong>{cartItems.length}</strong>
+          <strong aria-live="polite" aria-atomic="true">{cartItems.length}</strong>
         </div>
       </section>
 
