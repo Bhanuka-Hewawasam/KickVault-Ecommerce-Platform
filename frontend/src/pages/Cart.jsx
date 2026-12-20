@@ -182,13 +182,15 @@ function Cart() {
           <div className="modal-card glass-card kv-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="kv-checkout-title" onClick={(e) => e.stopPropagation()}>
             <h3 id="kv-checkout-title">Checkout</h3>
             <form onSubmit={handleConfirmOrder} className="form-stack" aria-busy={placing}>
-              <p className="kv-checkout-note" role="note">
+              <p id="kv-checkout-note" className="kv-checkout-note" role="note">
                 This demo records your order and delivery address only. Online card payments are not processed.
               </p>
               <label className="field">
                 <span>Shipping Address</span>
                 <textarea
                   name="address"
+                  id="kv-shipping-address"
+                  aria-describedby="kv-checkout-note"
                   value={form.address}
                   onChange={handleChange}
                   placeholder="Enter your full delivery address"
