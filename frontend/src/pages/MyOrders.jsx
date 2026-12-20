@@ -474,7 +474,7 @@ function MyOrders() {
       {/* ═══════════════════════════════════════════ */}
       {/*  🎬 HERO SECTION WITH VIDEO                 */}
       {/* ═══════════════════════════════════════════ */}
-      <section style={{
+      <section className="kv-orders-hero" style={{
         position: 'relative', height: '380px',
         margin: '20px 40px', borderRadius: '36px',
         overflow: 'hidden', display: 'flex', alignItems: 'center',
@@ -696,6 +696,16 @@ function MyOrders() {
                 >
                   {/* ═══ ORDER HEADER ═══ */}
                   <div
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isOpen}
+                    aria-controls={'order-details-' + order.id}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setExpanded(isOpen ? null : order.id);
+                      }
+                    }}
                     onClick={() => setExpanded(isOpen ? null : order.id)}
                     style={{
                       padding: '28px 32px',
@@ -751,7 +761,10 @@ function MyOrders() {
 
                   {/* ═══ ORDER EXPANDED BODY ═══ */}
                   {isOpen && (
-                    <div style={{
+                    <div
+                      id={'order-details-' + order.id}
+                      className="kv-order-details"
+                      style={{
                       borderTop: '1px solid rgba(255,255,255,0.04)',
                       animation: 'revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
                     }}>
