@@ -635,7 +635,7 @@ function MyOrders() {
         </div>
 
         {loading ? (
-          <div style={{
+          <div role="status" aria-live="polite" style={{
             textAlign: 'center', padding: '120px 0',
             display: 'flex', flexDirection: 'column',
             alignItems: 'center', gap: '24px',
